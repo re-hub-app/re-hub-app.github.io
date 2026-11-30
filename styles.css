@@ -381,6 +381,17 @@ html:not(.js) .panel + .panel { border-top: 1px solid var(--line); }
 .foot__base a:hover { color: var(--accent); }
 
 /* phone menu */
+.nav__end { display: flex; align-items: center; gap: 10px; }
+/* Site-wide motion switch (WCAG 2.3.3). Visible text stays constant; aria-pressed carries the state. */
+.motion-toggle { display: inline-flex; align-items: center; gap: 8px; min-height: 38px; padding: 0 14px; font-size: .875rem; font-weight: 500; color: var(--ink-2); background: transparent; border: 1px solid var(--line-2); border-radius: 999px; cursor: pointer; transition: background-color .2s var(--ease), color .2s, border-color .2s; }
+.motion-toggle::before { content: ""; width: 8px; height: 8px; border-radius: 50%; border: 1.5px solid currentColor; }
+.motion-toggle:hover { color: var(--ink); border-color: var(--ink); }
+.motion-toggle[aria-pressed="true"] { color: var(--white); background: var(--ink); border-color: var(--ink); }
+.motion-toggle[aria-pressed="true"]::before { background: var(--accent-light); border-color: var(--accent-light); }
+.motion-toggle:disabled { cursor: default; opacity: .7; }
+.motion-toggle[hidden] { display: none; }
+.motion-toggle--menu { justify-content: space-between; flex-direction: row-reverse; min-height: 44px; margin-top: 6px; padding: 0 14px; font-size: 1rem; border-radius: var(--r-sm); }
+.motion-toggle:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
 .nav__menu { display: none; position: relative; }
 .nav__menu summary { list-style: none; cursor: pointer; display: inline-flex; align-items: center; min-height: 40px; font-size: .9375rem; font-weight: 500; color: var(--ink); padding: 0 16px; border: 1px solid var(--line-2); border-radius: 999px; background: var(--card); }
 .nav__menu summary::-webkit-details-marker { display: none; }
@@ -441,6 +452,7 @@ html:not(.js) .panel + .panel { border-top: 1px solid var(--line); }
 @media (max-width: 1000px) {
   .nav__links { display: none; }
   .nav__menu { display: block; }
+  .motion-toggle--bar { display: none; }
   .nav__cta { display: none; }
   .hero__in, .stage, .doors, .status, .closing__in, .head--row { grid-template-columns: minmax(0, 1fr); }
   .hero__artefacts { width: min(100%, 34rem); }
@@ -501,3 +513,8 @@ html:not(.js) .panel + .panel { border-top: 1px solid var(--line); }
   html { scroll-behavior: auto; }
   *, *::before, *::after { animation: none !important; transition: none !important; }
 }
+/* Same as reduced motion, chosen with the site's motion switch. */
+html.motion-off { scroll-behavior: auto; }
+.motion-off *, .motion-off *::before, .motion-off *::after { animation: none !important; transition: none !important; }
+.motion-off .reveal { opacity: 1 !important; transform: none !important; }
+.motion-off .nav::after, .motion-off .card::before { display: none; }

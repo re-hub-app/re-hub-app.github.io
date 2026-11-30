@@ -17,7 +17,7 @@
 <meta name="color-scheme" content="light">
 <meta name="theme-color" content="#faf7f1">
 <link rel="stylesheet" href="styles.css">
-<script>document.documentElement.classList.add('js');</script>
+<script>document.documentElement.classList.add('js');try{if(localStorage.getItem('rehub-motion')==='off')document.documentElement.classList.add('motion-off');}catch(e){}</script>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -35,6 +35,8 @@
       <a href="#agents">Agents</a>
       <a href="#themes">Themes</a>
     </nav>
+    <div class="nav__end">
+    <button class="motion-toggle motion-toggle--bar" type="button" aria-pressed="false" data-motion-toggle hidden>Reduce motion</button>
     <a class="btn btn--ink btn--sm nav__cta" href="#status" data-download-nav>Release status</a>
     <details class="nav__menu">
       <summary>Menu</summary>
@@ -45,8 +47,10 @@
         <a href="#agents">Agents</a>
         <a href="#themes">Themes</a>
         <a href="#status" data-download-nav>Release status</a>
+        <button class="motion-toggle motion-toggle--menu" type="button" aria-pressed="false" data-motion-toggle hidden>Reduce motion</button>
       </nav>
     </details>
+    </div>
   </div>
 </header>
 

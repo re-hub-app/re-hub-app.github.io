@@ -1,4 +1,4 @@
-// Re-Hub site: workflow tabs, phone menu, nav border, scroll reveal fallback and card spotlight. No dependencies.
+// Re-Hub site: workflow tabs, phone menu, nav border, scroll reveal fallback, card spotlight and motion switch. No dependencies.
 (function () {
   'use strict';
 
@@ -40,6 +40,9 @@
   function stuck() { nav.classList.toggle('is-stuck', window.scrollY > 8); }
   if (nav) { stuck(); window.addEventListener('scroll', stuck, { passive: true }); }
 
+  var root = document.documentElement;
+  var systemCalm = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)');
+
   // Cursor spotlight on feature cards: fine pointers with motion allowed only.
   var spotQuery = window.matchMedia && window.matchMedia('(hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference)');
   var cardList = document.querySelector('.cards');
@@ -55,7 +58,7 @@
     };
     var track = function (event) { last = event; if (!frame) frame = requestAnimationFrame(paint); };
     var applySpot = function () {
-      var on = spotQuery.matches;
+      var on = spotQuery.matches && !root.classList.contains('motion-off');
       document.documentElement.classList.toggle('spot', on);
       cardList[on ? 'addEventListener' : 'removeEventListener']('pointermove', track, { passive: true });
     };
@@ -63,10 +66,35 @@
     if (spotQuery.addEventListener) spotQuery.addEventListener('change', applySpot);
   }
 
+  // Site-wide motion switch. The head script applies a saved "off" before first paint;
+  // a system reduced-motion setting always wins and disables the switch.
+  var toggles = Array.prototype.slice.call(document.querySelectorAll('[data-motion-toggle]'));
+  var syncToggles = function () {
+    var system = !!(systemCalm && systemCalm.matches);
+    var off = system || root.classList.contains('motion-off');
+    toggles.forEach(function (button) {
+      button.hidden = false;
+      button.setAttribute('aria-pressed', off ? 'true' : 'false');
+      button.disabled = system;
+      button.title = system ? 'Motion is already reduced by your system setting' : '';
+    });
+  };
+  toggles.forEach(function (button) {
+    button.addEventListener('click', function () {
+      var off = !root.classList.contains('motion-off');
+      root.classList.toggle('motion-off', off);
+      try { localStorage.setItem('rehub-motion', off ? 'off' : 'on'); } catch (e) {}
+      syncToggles();
+      if (typeof applySpot === 'function') applySpot();
+    });
+  });
+  syncToggles();
+  if (systemCalm && systemCalm.addEventListener) systemCalm.addEventListener('change', syncToggles);
+
   // Scroll reveal. The hidden start state only applies once .motion is set,
   // so content stays visible if this never runs.
   var reveals = Array.prototype.slice.call(document.querySelectorAll('.reveal'));
-  var calm = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var calm = (systemCalm && systemCalm.matches) || root.classList.contains('motion-off');
   var scrollDriven = window.CSS && CSS.supports && CSS.supports('animation-timeline: view()');
   if (reveals.length && window.IntersectionObserver && !calm && !scrollDriven) {
     var shown = function (node) {
