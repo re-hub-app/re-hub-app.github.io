@@ -14,6 +14,9 @@
 <meta property="og:image" content="https://re-hub-app.github.io/img/web/reader-paper.jpg">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="preload" href="fonts/Inter.ttf" as="font" type="font/ttf" crossorigin>
+<link rel="preload" href="fonts/Lora.ttf" as="font" type="font/ttf" crossorigin>
+<meta name="color-scheme" content="light">
+<meta name="theme-color" content="#faf7f1">
 <link rel="stylesheet" href="styles.css">
 <script>document.documentElement.classList.add('js');</script>
 </head>
@@ -59,7 +62,7 @@
       <h1 id="hero-title">Research that stays <span class="serif">in your folder.</span></h1>
       <p class="lede">Collect sources, link notes and sketch ideas in a keyboard-first desktop workspace. Your library is an ordinary folder of Markdown and SVG files.</p>
       <div class="actions">
-        <a class="btn btn--ink" href="#workflow">See the workflow</a>
+        <a class="btn btn--ink" href="#workflow">See the workflow <span aria-hidden="true">→</span></a>
         <a class="hero__status" href="#status" data-download-nav>Release status</a>
       </div>
     </div>
@@ -107,21 +110,23 @@
 </g>
 </svg>
       </figure>
-      <ul class="hero__cards" aria-label="What Re-Hub does">
-        <li class="hcard">
-          <h2>Collect</h2>
-          <ul><li>Sources and notes</li><li>Saved chats and sketches</li></ul>
-        </li>
-        <li class="hcard">
-          <h2>Connect</h2>
-          <ul><li>Wiki-links and backlinks</li><li>Investigation threads</li></ul>
-        </li>
-        <li class="hcard">
-          <h2>Hand off</h2>
-          <ul><li>Markdown thread export</li><li>CLI and MCP access</li></ul>
-        </li>
-      </ul>
     </div>
+  </div>
+  <div class="wrap">
+    <ul class="hero__cards" aria-label="What Re-Hub does">
+      <li class="hcard">
+        <h2>Collect</h2>
+        <ul><li>Sources and notes</li><li>Saved chats and sketches</li></ul>
+      </li>
+      <li class="hcard">
+        <h2>Connect</h2>
+        <ul><li>Wiki-links and backlinks</li><li>Investigation threads</li></ul>
+      </li>
+      <li class="hcard">
+        <h2>Hand off</h2>
+        <ul><li>Markdown thread export</li><li>CLI and MCP access</li></ul>
+      </li>
+    </ul>
   </div>
 </section>
 
