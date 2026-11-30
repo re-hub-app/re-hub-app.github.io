@@ -199,6 +199,31 @@
   </div>
 </section>
 
+<!-- TICKER: things you type in Re-Hub. script.js clones the list and animates it only
+     when motion is allowed; the Pause button covers WCAG 2.2.2. -->
+<section class="ticker" aria-labelledby="tk-h">
+  <div class="wrap ticker__head">
+    <p class="label" id="tk-h">Things you type in Re-Hub</p>
+    <button class="ticker__pause" type="button" data-ticker-pause hidden>Pause</button>
+  </div>
+  <div class="ticker__view">
+    <div class="ticker__track">
+      <ul class="ticker__list">
+        <li><code>&gt;</code> run a command</li>
+        <li><code>#tag</code> filter by tag</li>
+        <li><code>"exact phrase"</code> match words in order</li>
+        <li><code>type:source</code> only sources</li>
+        <li><code>is:pinned</code> only pinned items</li>
+        <li><code>[[Title]]</code> link two items</li>
+        <li><code>/</code> focus search</li>
+        <li><code>researchhub search</code> from the terminal</li>
+        <li><code>--json</code> output for scripts</li>
+        <li><code>researchhub mcp</code> serve coding agents</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
 <!-- FEATURES -->
 <section class="section section--wash" id="features" aria-labelledby="ft-h">
   <div class="wrap">

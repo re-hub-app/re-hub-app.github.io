@@ -400,6 +400,26 @@ html:not(.js) .panel + .panel { border-top: 1px solid var(--line); }
 .nav__menu nav a { padding: 11px 14px; color: var(--ink); text-decoration: none; font-size: 1rem; border-radius: var(--r-sm); }
 .nav__menu nav a:hover { background: var(--paper-2); }
 
+/* ticker: static wrapped list by default; .is-running (set by script.js) turns it into a loop */
+.ticker { padding: 40px 0 44px; border-block: 1px solid var(--line); background: var(--paper-2); }
+.ticker__head { display: flex; align-items: center; justify-content: space-between; gap: 16px; margin-bottom: 20px; }
+.ticker__pause { display: inline-flex; align-items: center; gap: 8px; min-height: 36px; padding: 0 14px; font-size: .8125rem; font-weight: 500; color: var(--ink-2); background: var(--card); border: 1px solid var(--line-2); border-radius: 999px; cursor: pointer; }
+.ticker__pause::before { content: ""; width: 8px; height: 10px; border-inline: 2.5px solid currentColor; box-sizing: border-box; }
+.ticker.is-paused .ticker__pause::before { width: 0; height: 0; border: 0; border-left: 8px solid currentColor; border-block: 5px solid transparent; }
+.ticker__pause:hover { color: var(--ink); border-color: var(--ink); }
+.ticker__pause:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.ticker__pause[hidden] { display: none; }
+.ticker__view { overflow: hidden; }
+.ticker__track { display: flex; }
+.ticker__list { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px 12px; width: 100%; max-width: calc(var(--max) + var(--gut) * 2); margin-inline: auto; padding-inline: var(--gut); }
+.ticker__list li { display: inline-flex; align-items: baseline; gap: 10px; padding: 10px 16px; font-size: .9375rem; color: var(--ink-2); white-space: nowrap; background: var(--card); border: 1px solid var(--line); border-radius: 999px; }
+.ticker__list code { color: var(--accent); background: none; padding: 0; font-size: .875rem; }
+.ticker.is-running .ticker__view { -webkit-mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent); mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent); }
+.ticker.is-running .ticker__track { width: max-content; animation: ticker 48s linear infinite; }
+.ticker.is-running .ticker__list { flex-wrap: nowrap; width: auto; max-width: none; margin: 0; padding: 0 12px 0 0; }
+.ticker.is-running .ticker__view:hover .ticker__track, .ticker.is-paused .ticker__track, .ticker.is-offscreen .ticker__track { animation-play-state: paused; }
+@keyframes ticker { to { transform: translateX(-50%); } }
+
 /* ---------- motion ---------- */
 @media (prefers-reduced-motion: no-preference) {
   /* hero entrance, CSS only so it never depends on script */

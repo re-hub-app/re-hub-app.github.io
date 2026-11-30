@@ -86,10 +86,45 @@
       try { localStorage.setItem('rehub-motion', off ? 'off' : 'on'); } catch (e) {}
       syncToggles();
       if (typeof applySpot === 'function') applySpot();
+      syncTicker();
     });
   });
   syncToggles();
-  if (systemCalm && systemCalm.addEventListener) systemCalm.addEventListener('change', syncToggles);
+  if (systemCalm && systemCalm.addEventListener) systemCalm.addEventListener('change', function () { syncToggles(); syncTicker(); });
+
+  // Ticker: loops only when motion is allowed and script can offer a Pause button
+  // (WCAG 2.2.2). The clone is aria-hidden so screen readers hear the list once.
+  // It also pauses on hover, on keyboard focus and while scrolled out of view.
+  var ticker = document.querySelector('.ticker');
+  var tickerList = ticker && ticker.querySelector('.ticker__list');
+  var pauseButton = ticker && ticker.querySelector('[data-ticker-pause]');
+  var tickerClone = null;
+  function syncTicker() {
+    if (!ticker || !tickerList || !pauseButton) return;
+    var run = !(systemCalm && systemCalm.matches) && !root.classList.contains('motion-off');
+    if (run && !tickerClone) {
+      tickerClone = tickerList.cloneNode(true);
+      tickerClone.setAttribute('aria-hidden', 'true');
+      tickerList.parentNode.appendChild(tickerClone);
+    } else if (!run && tickerClone) {
+      tickerClone.parentNode.removeChild(tickerClone);
+      tickerClone = null;
+    }
+    ticker.classList.toggle('is-running', run);
+    pauseButton.hidden = !run;
+  }
+  if (pauseButton) {
+    pauseButton.addEventListener('click', function () {
+      var paused = ticker.classList.toggle('is-paused');
+      pauseButton.textContent = paused ? 'Play' : 'Pause';
+    });
+  }
+  if (ticker && window.IntersectionObserver) {
+    new IntersectionObserver(function (entries) {
+      ticker.classList.toggle('is-offscreen', !entries[0].isIntersecting);
+    }).observe(ticker);
+  }
+  syncTicker();
 
   // Scroll reveal. The hidden start state only applies once .motion is set,
   // so content stays visible if this never runs.
