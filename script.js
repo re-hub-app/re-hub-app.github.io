@@ -1,4 +1,4 @@
-// Re-Hub site: workflow tabs, phone menu and nav border. No dependencies.
+// Re-Hub site: workflow tabs, phone menu, nav border and scroll reveal. No dependencies.
 (function () {
   'use strict';
 
@@ -39,6 +39,33 @@
   var nav = document.querySelector('.nav');
   function stuck() { nav.classList.toggle('is-stuck', window.scrollY > 8); }
   if (nav) { stuck(); window.addEventListener('scroll', stuck, { passive: true }); }
+
+  // Scroll reveal. The hidden start state only applies once .motion is set,
+  // so content stays visible if this never runs.
+  var reveals = Array.prototype.slice.call(document.querySelectorAll('.reveal'));
+  var calm = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (reveals.length && window.IntersectionObserver && !calm) {
+    var shown = function (node) {
+      node.classList.add('is-in');
+      // Hand the element back to its own styles once the entrance has played.
+      setTimeout(function () {
+        node.classList.remove('reveal', 'is-in');
+        node.style.transitionDelay = '';
+      }, 1300);
+    };
+    var watcher = new IntersectionObserver(function (entries) {
+      var order = 0;
+      entries.forEach(function (entry) {
+        // Also catch anything already scrolled past, e.g. after an anchor jump.
+        if (!entry.isIntersecting && entry.boundingClientRect.bottom > 0) return;
+        watcher.unobserve(entry.target);
+        entry.target.style.transitionDelay = Math.min(order++, 5) * 70 + 'ms';
+        shown(entry.target);
+      });
+    }, { rootMargin: '0px 0px -8% 0px', threshold: 0.08 });
+    document.documentElement.classList.add('motion');
+    reveals.forEach(function (node) { watcher.observe(node); });
+  }
 })();
 
 // Close the phone menu and move focus to the chosen section.
