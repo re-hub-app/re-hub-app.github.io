@@ -210,7 +210,7 @@ html:not(.js) .panel + .panel { border-top: 1px solid var(--line); }
 /* feature cards: one ruled sheet instead of six boxes */
 /* Bento: 12 columns, spans 6-3-3 then 3-3-6. The first card is the one solid emphasis card. */
 .cards { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: 1px; background: var(--line); border: 1px solid var(--line); border-radius: var(--r-lg); overflow: hidden; box-shadow: var(--shadow-sm); }
-.card { display: flex; flex-direction: column; min-height: 248px; padding: 32px; background: var(--card); transition: background-color .25s var(--ease); }
+.card { position: relative; display: flex; flex-direction: column; min-height: 248px; padding: 32px; background: var(--card); transition: background-color .25s var(--ease); }
 .cards > .card { grid-column: span 3; }
 .cards > .card:nth-child(1), .cards > .card:nth-child(6) { grid-column: span 6; }
 .card.card--solid { background: var(--night); color: var(--night-text); }
@@ -411,6 +411,29 @@ html:not(.js) .panel + .panel { border-top: 1px solid var(--line); }
   .motion .reveal.is-in { opacity: 1; transform: none; }
 
   .js .panel:not([hidden]) img { animation: panel-in .45s var(--ease) both; }
+
+  /* Cursor spotlight on feature cards. script.js sets --mx/--my and .spot only for
+     fine pointers with motion allowed; opacity is the only animated property. */
+  .spot .card::before { content: ""; position: absolute; inset: 0; pointer-events: none; opacity: 0; transition: opacity .3s var(--ease);
+    background: radial-gradient(280px circle at var(--mx, 50%) var(--my, 50%), rgba(166, 58, 20, .09), transparent 70%); }
+  .spot .card--solid::before { background: radial-gradient(280px circle at var(--mx, 50%) var(--my, 50%), rgba(242, 171, 124, .16), transparent 70%); }
+  .spot .card:hover::before { opacity: 1; }
+  .spot .card > * { position: relative; }
+
+  /* Scroll-driven motion where supported (Chrome 115+, Safari 26+, Firefox 159+).
+     script.js skips its IntersectionObserver reveal when this applies. */
+  @supports (animation-timeline: view()) {
+    .reveal { animation: reveal-sd linear both; animation-timeline: view();
+      animation-range: cover calc(var(--i, 0) * 4%) cover calc(22% + var(--i, 0) * 4%); }
+    .cards > .card:nth-child(3n+2), .themes > .theme:nth-child(2n) { --i: 1; }
+    .cards > .card:nth-child(3n) { --i: 2; }
+    @keyframes reveal-sd { from { opacity: 0; transform: translateY(24px); } }
+
+    /* Reading-progress hairline under the sticky nav. */
+    .nav::after { content: ""; position: absolute; left: 0; right: 0; bottom: -1px; height: 2px; background: var(--accent);
+      transform-origin: 0 50%; transform: scaleX(0); animation: read-progress linear both; animation-timeline: scroll(root); }
+    @keyframes read-progress { to { transform: scaleX(1); } }
+  }
   @keyframes panel-in { from { opacity: 0; transform: scale(1.012); } }
 }
 

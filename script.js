@@ -1,4 +1,4 @@
-// Re-Hub site: workflow tabs, phone menu, nav border and scroll reveal. No dependencies.
+// Re-Hub site: workflow tabs, phone menu, nav border, scroll reveal fallback and card spotlight. No dependencies.
 (function () {
   'use strict';
 
@@ -40,11 +40,35 @@
   function stuck() { nav.classList.toggle('is-stuck', window.scrollY > 8); }
   if (nav) { stuck(); window.addEventListener('scroll', stuck, { passive: true }); }
 
+  // Cursor spotlight on feature cards: fine pointers with motion allowed only.
+  var spotQuery = window.matchMedia && window.matchMedia('(hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference)');
+  var cardList = document.querySelector('.cards');
+  if (spotQuery && cardList) {
+    var frame = 0, last = null;
+    var paint = function () {
+      frame = 0;
+      var card = last.target.closest('.card');
+      if (!card) return;
+      var box = card.getBoundingClientRect();
+      card.style.setProperty('--mx', (last.clientX - box.left) + 'px');
+      card.style.setProperty('--my', (last.clientY - box.top) + 'px');
+    };
+    var track = function (event) { last = event; if (!frame) frame = requestAnimationFrame(paint); };
+    var applySpot = function () {
+      var on = spotQuery.matches;
+      document.documentElement.classList.toggle('spot', on);
+      cardList[on ? 'addEventListener' : 'removeEventListener']('pointermove', track, { passive: true });
+    };
+    applySpot();
+    if (spotQuery.addEventListener) spotQuery.addEventListener('change', applySpot);
+  }
+
   // Scroll reveal. The hidden start state only applies once .motion is set,
   // so content stays visible if this never runs.
   var reveals = Array.prototype.slice.call(document.querySelectorAll('.reveal'));
   var calm = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  if (reveals.length && window.IntersectionObserver && !calm) {
+  var scrollDriven = window.CSS && CSS.supports && CSS.supports('animation-timeline: view()');
+  if (reveals.length && window.IntersectionObserver && !calm && !scrollDriven) {
     var shown = function (node) {
       node.classList.add('is-in');
       // Hand the element back to its own styles once the entrance has played.
