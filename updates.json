@@ -1,28 +1,28 @@
 {
-  "version": "0.2.7",
-  "notes": "New in 0.2.7:\n\n- No more lost edits: if an agent or another app saved the note you are editing, Re-Hub asks before it replaces anything.\n- Undo after deleting, and a Trash page to restore items or delete them for good.\n- Security: notes can no longer load images from outside your library.\n- For AI agents: JSON answers, and new tools for links, tags and open questions. Reconnect the MCP server after updating.\n\nmacOS: not notarised, so right-click Re-Hub and choose Open on first launch. Windows: the installer is not signed, so SmartScreen may warn.",
-  "url": "https://github.com/re-hub-app/re-hub-app.github.io/releases/tag/v0.2.7",
+  "version": "0.2.8",
+  "notes": "New in 0.2.8:\n\n- Project docs is redesigned: open a folder of Markdown files to get a folder tree beside a page that is easy to read.\n- Find a file by name, and go through the files with the arrow keys.\n- Links between the files of a project folder work.\n- Installed packages and build output are left out of the list.\n\nmacOS: not notarised, so right-click Re-Hub and choose Open on first launch. Windows: the installer is not signed, so SmartScreen may warn.",
+  "url": "https://github.com/re-hub-app/re-hub-app.github.io/releases/tag/v0.2.8",
   "published": "2026-12-26",
   "downloads": {
     "macos": {
-      "url": "https://github.com/re-hub-app/re-hub-app.github.io/releases/download/v0.2.7/Re-Hub-0.2.7-macos-universal.dmg",
+      "url": "https://github.com/re-hub-app/re-hub-app.github.io/releases/download/v0.2.8/Re-Hub-0.2.8-macos-universal.dmg",
       "label": "macOS 11+ (Apple silicon and Intel)",
-      "size": "16.1 MB"
+      "size": "16.2 MB"
     },
     "windows": {
-      "url": "https://github.com/re-hub-app/re-hub-app.github.io/releases/download/v0.2.7/Re-Hub-0.2.7-windows-x86_64-setup.exe",
+      "url": "https://github.com/re-hub-app/re-hub-app.github.io/releases/download/v0.2.8/Re-Hub-0.2.8-windows-x86_64-setup.exe",
       "label": "Windows 10 and 11 (x86-64)",
       "size": "13.7 MB"
     },
     "linux-deb": {
-      "url": "https://github.com/re-hub-app/re-hub-app.github.io/releases/download/v0.2.7/re-hub_0.2.7_amd64.deb",
+      "url": "https://github.com/re-hub-app/re-hub-app.github.io/releases/download/v0.2.8/re-hub_0.2.8_amd64.deb",
       "label": "Debian / Ubuntu (.deb, amd64)",
-      "size": "7.7 MB"
+      "size": "7.8 MB"
     },
     "linux-appimage": {
-      "url": "https://github.com/re-hub-app/re-hub-app.github.io/releases/download/v0.2.7/Re-Hub-0.2.7-x86_64.AppImage",
+      "url": "https://github.com/re-hub-app/re-hub-app.github.io/releases/download/v0.2.8/Re-Hub-0.2.8-x86_64.AppImage",
       "label": "Linux AppImage (x86-64)",
-      "size": "9.8 MB"
+      "size": "9.9 MB"
     }
   }
 }
