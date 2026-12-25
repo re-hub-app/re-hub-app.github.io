@@ -1,28 +1,28 @@
 {
-  "version": "0.2.4",
-  "notes": "New in 0.2.4:\n\n- Added the Light theme with a white canvas and neutral colours.\n- Added clearer hover, pressed and keyboard focus feedback.\n- Expanded monochrome emoji coverage in text and drawings.\n- Fixed an SVG rendering crash involving combining marks.\n- Includes focus-mode auto-scroll and MCP improvements from 0.2.4.\n\nmacOS: not notarised, so right-click Re-Hub and choose Open on first launch. Windows: the installer is not signed, so SmartScreen may warn.",
-  "url": "https://github.com/re-hub-app/re-hub-app.github.io/releases/tag/v0.2.4",
+  "version": "0.2.6",
+  "notes": "New in 0.2.6:\n\n- Redesigned Home with recent research and open-question summaries.\n- Research notes now have clearer sections and quick links to findings, open questions, and sources.\n- Added a dedicated Open questions page to review, answer, and mark questions complete.\n- Refined typography and the Ink theme.\n\nmacOS builds are not notarised, so right-click Re-Hub and choose Open on first launch. Windows installers are unsigned and may show a SmartScreen warning.",
+  "url": "https://github.com/re-hub-app/re-hub-app.github.io/releases/tag/v0.2.6",
   "published": "2026-12-25",
   "downloads": {
     "macos": {
-      "url": "https://github.com/re-hub-app/re-hub-app.github.io/releases/download/v0.2.4/Re-Hub-0.2.4-macos-universal.dmg",
+      "url": "https://github.com/re-hub-app/re-hub-app.github.io/releases/download/v0.2.6/Re-Hub-0.2.6-macos-universal.dmg",
       "label": "macOS 11+ (Apple silicon and Intel)",
-      "size": "15.8 MB"
+      "size": "16.0 MB"
     },
     "windows": {
-      "url": "https://github.com/re-hub-app/re-hub-app.github.io/releases/download/v0.2.4/Re-Hub-0.2.4-windows-x86_64-setup.exe",
+      "url": "https://github.com/re-hub-app/re-hub-app.github.io/releases/download/v0.2.6/Re-Hub-0.2.6-windows-x86_64-setup.exe",
       "label": "Windows 10 and 11 (x86-64)",
-      "size": "13.4 MB"
+      "size": "13.6 MB"
     },
     "linux-deb": {
-      "url": "https://github.com/re-hub-app/re-hub-app.github.io/releases/download/v0.2.4/re-hub_0.2.4_amd64.deb",
+      "url": "https://github.com/re-hub-app/re-hub-app.github.io/releases/download/v0.2.6/re-hub_0.2.6_amd64.deb",
       "label": "Debian / Ubuntu (.deb, amd64)",
-      "size": "7.6 MB"
+      "size": "7.7 MB"
     },
     "linux-appimage": {
-      "url": "https://github.com/re-hub-app/re-hub-app.github.io/releases/download/v0.2.4/Re-Hub-0.2.4-x86_64.AppImage",
+      "url": "https://github.com/re-hub-app/re-hub-app.github.io/releases/download/v0.2.6/Re-Hub-0.2.6-x86_64.AppImage",
       "label": "Linux AppImage (x86-64)",
-      "size": "9.7 MB"
+      "size": "9.8 MB"
     }
   }
 }
