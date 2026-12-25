@@ -1,6 +1,6 @@
 {
   "version": "0.2.6",
-  "notes": "New in 0.2.6:\n\n- Redesigned Home with recent research and open-question summaries.\n- Research notes now have clearer sections and quick links to findings, open questions, and sources.\n- Added a dedicated Open questions page to review, answer, and mark questions complete.\n- Refined typography and the Ink theme.\n\nmacOS builds are not notarised, so right-click Re-Hub and choose Open on first launch. Windows installers are unsigned and may show a SmartScreen warning.",
+  "notes": "New in 0.2.6:\n\n- Open questions page: read, answer and tick every question from every note in one place.\n- New research-note layout and redesigned Home with the number of open questions.\n- Questions can be ticked while reading a note.\n- Ink theme: warm near-black with an orange accent, set in Inter.\n\nmacOS: not notarised, so right-click Re-Hub and choose Open on first launch. Windows: the installer is not signed, so SmartScreen may warn.",
   "url": "https://github.com/re-hub-app/re-hub-app.github.io/releases/tag/v0.2.6",
   "published": "2026-12-25",
   "downloads": {
