@@ -1,478 +1,311 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" data-theme="paper">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Re-Hub — a research library that stays in your folder</title>
-<meta name="description" content="Re-Hub is a keyboard-first desktop app for research notes, sources, saved chats and sketches. Every item is a plain Markdown or SVG file in a folder you own.">
-<link rel="icon" href="img/icon.svg" type="image/svg+xml">
+<title>Re-Hub: a research library made of plain files</title>
+<meta name="description" content="Re-Hub is a desktop app for notes, saved AI chats, sources and sketches. Everything it saves is a plain Markdown or SVG file in a folder you choose.">
 <link rel="canonical" href="https://re-hub-app.github.io/">
+<link rel="icon" href="img/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="img/icon-128.png">
+<meta name="color-scheme" content="dark">
+<meta name="theme-color" content="#0a0a09">
 <meta property="og:type" content="website">
-<meta property="og:title" content="Re-Hub: research that stays in your folder">
-<meta property="og:description" content="A keyboard-first desktop app for research notes, sources, saved chats and sketches. Every item is a plain Markdown or SVG file in a folder you own.">
+<meta property="og:site_name" content="Re-Hub">
+<meta property="og:title" content="Keep your research. Keep the files.">
+<meta property="og:description" content="A desktop app for notes, saved AI chats, sources and sketches, stored as plain files in a folder you choose.">
 <meta property="og:url" content="https://re-hub-app.github.io/">
-<meta property="og:image" content="https://re-hub-app.github.io/img/web/reader-paper.jpg">
+<meta property="og:image" content="https://re-hub-app.github.io/img/social.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="The Re-Hub reader showing a research note, under the words Keep your research. Keep the files.">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="preload" href="fonts/Inter.ttf" as="font" type="font/ttf" crossorigin>
-<meta name="color-scheme" content="light">
-<meta name="theme-color" content="#faf7f1">
+<link rel="preload" href="fonts/inter.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="styles.css">
-<script>document.documentElement.classList.add('js');try{if(localStorage.getItem('rehub-motion')==='off')document.documentElement.classList.add('motion-off');}catch(e){}</script>
+<script>document.documentElement.classList.add('js');try{if(localStorage.getItem('rehub-motion')==='off')document.documentElement.classList.add('motion-off')}catch(e){}</script>
 </head>
-<body>
+<body id="top">
 <a class="skip" href="#main">Skip to content</a>
+<svg class="sprite" aria-hidden="true" focusable="false"><symbol id="i-list" viewBox="0 0 256 256"><path d="M224,128a8,8,0,0,1-8,8H40a8,8,0,0,1,0-16H216A8,8,0,0,1,224,128ZM40,72H216a8,8,0,0,0,0-16H40a8,8,0,0,0,0,16ZM216,184H40a8,8,0,0,0,0,16H216a8,8,0,0,0,0-16Z"/></symbol><symbol id="i-magnifying-glass" viewBox="0 0 256 256"><path d="M229.66,218.34l-50.07-50.06a88.11,88.11,0,1,0-11.31,11.31l50.06,50.07a8,8,0,0,0,11.32-11.32ZM40,112a72,72,0,1,1,72,72A72.08,72.08,0,0,1,40,112Z"/></symbol><symbol id="i-file-text" viewBox="0 0 256 256"><path d="M213.66,82.34l-56-56A8,8,0,0,0,152,24H56A16,16,0,0,0,40,40V216a16,16,0,0,0,16,16H200a16,16,0,0,0,16-16V88A8,8,0,0,0,213.66,82.34ZM160,51.31,188.69,80H160ZM200,216H56V40h88V88a8,8,0,0,0,8,8h48V216Zm-32-80a8,8,0,0,1-8,8H96a8,8,0,0,1,0-16h64A8,8,0,0,1,168,136Zm0,32a8,8,0,0,1-8,8H96a8,8,0,0,1,0-16h64A8,8,0,0,1,168,168Z"/></symbol><symbol id="i-chat-circle" viewBox="0 0 256 256"><path d="M128,24A104,104,0,0,0,36.18,176.88L24.83,210.93a16,16,0,0,0,20.24,20.24l34.05-11.35A104,104,0,1,0,128,24Zm0,192a87.87,87.87,0,0,1-44.06-11.81,8,8,0,0,0-6.54-.67L40,216,52.47,178.6a8,8,0,0,0-.66-6.54A88,88,0,1,1,128,216Z"/></symbol><symbol id="i-link-simple" viewBox="0 0 256 256"><path d="M165.66,90.34a8,8,0,0,1,0,11.32l-64,64a8,8,0,0,1-11.32-11.32l64-64A8,8,0,0,1,165.66,90.34ZM215.6,40.4a56,56,0,0,0-79.2,0L106.34,70.45a8,8,0,0,0,11.32,11.32l30.06-30a40,40,0,0,1,56.57,56.56l-30.07,30.06a8,8,0,0,0,11.31,11.32L215.6,119.6a56,56,0,0,0,0-79.2ZM138.34,174.22l-30.06,30.06a40,40,0,1,1-56.56-56.57l30.05-30.05a8,8,0,0,0-11.32-11.32L40.4,136.4a56,56,0,0,0,79.2,79.2l30.06-30.07a8,8,0,0,0-11.32-11.31Z"/></symbol><symbol id="i-scribble-loop" viewBox="0 0 256 256"><path d="M253.93,154.63c-1.32-1.46-24.09-26.22-61-40.56-1.72-18.42-8.46-35.17-19.41-47.92C158.87,49,137.58,40,112,40,60.48,40,26.89,86.18,25.49,88.15a8,8,0,0,0,13,9.31C38.8,97.05,68.81,56,112,56c20.77,0,37.86,7.11,49.41,20.57,7.42,8.64,12.44,19.69,14.67,32A140.87,140.87,0,0,0,140.6,104c-26.06,0-47.93,6.81-63.26,19.69C63.78,135.09,56,151,56,167.25A47.59,47.59,0,0,0,69.87,201.3c9.66,9.62,23.06,14.7,38.73,14.7,51.81,0,81.18-42.13,84.49-84.42a161.43,161.43,0,0,1,49,33.79,8,8,0,1,0,11.86-10.74Zm-94.46,21.64C150.64,187.09,134.66,200,108.6,200,83.32,200,72,183.55,72,167.25,72,144.49,93.47,120,140.6,120a124.34,124.34,0,0,1,36.78,5.68C176.93,144.44,170.46,162.78,159.47,176.27Z"/></symbol><symbol id="i-push-pin" viewBox="0 0 256 256"><path d="M235.32,81.37,174.63,20.69a16,16,0,0,0-22.63,0L98.37,74.49c-10.66-3.34-35-7.37-60.4,13.14a16,16,0,0,0-1.29,23.78L85,159.71,42.34,202.34a8,8,0,0,0,11.32,11.32L96.29,171l48.29,48.29A16,16,0,0,0,155.9,224c.38,0,.75,0,1.13,0a15.93,15.93,0,0,0,11.64-6.33c19.64-26.1,17.75-47.32,13.19-60L235.33,104A16,16,0,0,0,235.32,81.37ZM224,92.69h0l-57.27,57.46a8,8,0,0,0-1.49,9.22c9.46,18.93-1.8,38.59-9.34,48.62L48,100.08c12.08-9.74,23.64-12.31,32.48-12.31A40.13,40.13,0,0,1,96.81,91a8,8,0,0,0,9.25-1.51L163.32,32,224,92.68Z"/></symbol><symbol id="i-folder" viewBox="0 0 256 256"><path d="M216,72H131.31L104,44.69A15.86,15.86,0,0,0,92.69,40H40A16,16,0,0,0,24,56V200.62A15.4,15.4,0,0,0,39.38,216H216.89A15.13,15.13,0,0,0,232,200.89V88A16,16,0,0,0,216,72ZM40,56H92.69l16,16H40ZM216,200H40V88H216Z"/></symbol><symbol id="i-apple-logo" viewBox="0 0 256 256"><path d="M223.3,169.59a8.07,8.07,0,0,0-2.8-3.4C203.53,154.53,200,134.64,200,120c0-17.67,13.47-33.06,21.5-40.67a8,8,0,0,0,0-11.62C208.82,55.74,187.82,48,168,48a72.2,72.2,0,0,0-40,12.13,71.56,71.56,0,0,0-90.71,9.09A74.63,74.63,0,0,0,16,123.4a127.06,127.06,0,0,0,40.14,89.73A39.8,39.8,0,0,0,83.59,224h87.68a39.84,39.84,0,0,0,29.12-12.57,125,125,0,0,0,17.82-24.6C225.23,174,224.33,172,223.3,169.59Zm-34.63,30.94a23.76,23.76,0,0,1-17.4,7.47H83.59a23.82,23.82,0,0,1-16.44-6.51A111.14,111.14,0,0,1,32,123,58.5,58.5,0,0,1,48.65,80.47,54.81,54.81,0,0,1,88,64h.78A55.45,55.45,0,0,1,123,76.28a8,8,0,0,0,10,0A55.44,55.44,0,0,1,168,64a70.64,70.64,0,0,1,36,10.35c-13,14.52-20,30.47-20,45.65,0,23.77,7.64,42.73,22.18,55.3A105.82,105.82,0,0,1,188.67,200.53ZM128.23,30A40,40,0,0,1,167,0h1a8,8,0,0,1,0,16h-1a24,24,0,0,0-23.24,18,8,8,0,1,1-15.5-4Z"/></symbol><symbol id="i-windows-logo" viewBox="0 0 256 256"><path d="M208,136H128a8,8,0,0,0-8,8v57.45a8,8,0,0,0,6.57,7.88l80,14.54A7.61,7.61,0,0,0,208,224a8,8,0,0,0,8-8V144A8,8,0,0,0,208,136Zm-8,70.41-64-11.63V152h64ZM96,136H32a8,8,0,0,0-8,8v40a8,8,0,0,0,6.57,7.87l64,11.64a8.54,8.54,0,0,0,1.43.13,8,8,0,0,0,8-8V144A8,8,0,0,0,96,136Zm-8,50.05-48-8.73V152H88ZM213.13,33.86a8,8,0,0,0-6.56-1.73l-80,14.55A8,8,0,0,0,120,54.55V112a8,8,0,0,0,8,8h80a8,8,0,0,0,8-8V40A8,8,0,0,0,213.13,33.86ZM200,104H136V61.22l64-11.63ZM101.13,54.22a8,8,0,0,0-6.56-1.73l-64,11.64A8,8,0,0,0,24,72v40a8,8,0,0,0,8,8H96a8,8,0,0,0,8-8V60.36A8,8,0,0,0,101.13,54.22ZM88,104H40V78.68L88,70Z"/></symbol><symbol id="i-linux-logo" viewBox="0 0 256 256"><path d="M229,214.25A8,8,0,0,1,217.76,213C216.39,211.27,184,169.86,184,88A56,56,0,0,0,72,88c0,81.86-32.37,123.27-33.75,125a8,8,0,0,1-12.51-10c.15-.2,7.69-9.9,15.13-28.74C47.77,156.8,56,127.64,56,88a72,72,0,0,1,144,0c0,39.64,8.23,68.8,15.13,86.28,7.48,18.94,15.06,28.64,15.14,28.74A8,8,0,0,1,229,214.25ZM100,88a12,12,0,1,0,12,12A12,12,0,0,0,100,88Zm68,12a12,12,0,1,0-12,12A12,12,0,0,0,168,100ZM99.58,128.84a8,8,0,0,0-7.15,14.31l32,16a7.94,7.94,0,0,0,7.15,0l32-16a8,8,0,0,0-7.16-14.31L128,143.05ZM128,176a54.07,54.07,0,0,0-47,28.11,8,8,0,1,0,14,7.78,37.35,37.35,0,0,1,66,0,8,8,0,0,0,14-7.78A54.07,54.07,0,0,0,128,176Z"/></symbol><symbol id="i-download-simple" viewBox="0 0 256 256"><path d="M224,144v64a8,8,0,0,1-8,8H40a8,8,0,0,1-8-8V144a8,8,0,0,1,16,0v56H208V144a8,8,0,0,1,16,0Zm-101.66,5.66a8,8,0,0,0,11.32,0l40-40a8,8,0,0,0-11.32-11.32L136,124.69V32a8,8,0,0,0-16,0v92.69L93.66,98.34a8,8,0,0,0-11.32,11.32Z"/></symbol><symbol id="i-shield-warning" viewBox="0 0 256 256"><path d="M120,136V96a8,8,0,0,1,16,0v40a8,8,0,0,1-16,0Zm8,48a12,12,0,1,0-12-12A12,12,0,0,0,128,184ZM224,56v56c0,52.72-25.52,84.67-46.93,102.19-23.06,18.86-46,25.27-47,25.53a8,8,0,0,1-4.2,0c-1-.26-23.91-6.67-47-25.53C57.52,196.67,32,164.72,32,112V56A16,16,0,0,1,48,40H208A16,16,0,0,1,224,56Zm-16,0L48,56l0,56c0,37.3,13.82,67.51,41.07,89.81A128.25,128.25,0,0,0,128,223.62a129.3,129.3,0,0,0,39.41-22.2C194.34,179.16,208,149.07,208,112Z"/></symbol></svg>
 
 <header class="nav">
   <div class="wrap nav__in">
-    <a class="brand" href="#top" aria-label="Re-Hub, back to top">
-      <img src="img/icon-128.png" width="30" height="30" alt="">
-      <span>Re-Hub</span>
-    </a>
+    <a class="brand" href="#top" aria-label="Re-Hub, back to top"><img src="img/icon.svg" width="36" height="36" alt="">Re-Hub</a>
     <nav class="nav__links" aria-label="Sections">
-      <a href="#workflow">Workflow</a>
-      <a href="#features">Features</a>
-      <a href="#files">Plain files</a>
-      <a href="#agents">Agents</a>
-      <a href="#themes">Themes</a>
+      <a href="#agents">How it works</a>
+      <a href="#features">Search</a>
+      <a href="#workflow">The app</a>
+      <a href="#files">Your files</a>
     </nav>
-    <div class="nav__end">
-    <button class="motion-toggle motion-toggle--bar" type="button" aria-pressed="false" data-motion-toggle hidden>Reduce motion</button>
-    <a class="btn btn--ink btn--sm nav__cta" href="#status" data-download-nav>Release status</a>
-    <details class="nav__menu">
-      <summary>Menu</summary>
+    <a class="btn btn--quiet nav__get" href="#status">Download</a>
+    <details class="menu">
+      <summary aria-label="Menu"><svg class="i"><use href="#i-list"/></svg></summary>
       <nav aria-label="Sections">
-        <a href="#workflow">Workflow</a>
-        <a href="#features">Features</a>
-        <a href="#files">Plain files</a>
-        <a href="#agents">Agents</a>
-        <a href="#themes">Themes</a>
-        <a href="#status" data-download-nav>Release status</a>
-        <button class="motion-toggle motion-toggle--menu" type="button" aria-pressed="false" data-motion-toggle hidden>Reduce motion</button>
+        <a href="#agents">How it works</a>
+        <a href="#features">Search</a>
+        <a href="#workflow">The app</a>
+        <a href="#files">Your files</a>
+        <a href="#status">Download</a>
       </nav>
     </details>
-    </div>
   </div>
 </header>
 
-<main id="main" tabindex="-1">
+<main id="main">
 
-<!-- HERO -->
-<section class="hero" id="top" aria-labelledby="hero-title">
-  <div class="hero__field" aria-hidden="true"></div>
-  <div class="hero__in wrap">
-    <div class="hero__block">
-      <p class="tag">Desktop app <span class="tag__badge">v0.2.3</span></p>
-      <h1 id="hero-title">Research that stays <span class="serif">in your folder.</span></h1>
-      <p class="lede">Collect sources, link notes and sketch ideas in a keyboard-first desktop workspace. Your library is an ordinary folder of Markdown and SVG files.</p>
-      <div class="actions">
-        <a class="btn btn--ink" href="#workflow">See the workflow <span aria-hidden="true">→</span></a>
-        <a class="hero__status" href="#status" data-download-nav>Release status</a>
-      </div>
+<section class="hero">
+  <div class="col">
+    <p class="badge rise"><span class="badge__dot"></span><span data-version-badge>For macOS, Windows and Linux</span></p>
+    <h1 class="rise" style="--d:1">Keep your research. <span>Keep the files.</span></h1>
+    <p class="lede rise" style="--d:2">Re-Hub is a desktop app for notes, saved AI chats, sources and sketches. Everything it saves is a plain file in a folder you choose.</p>
+    <div class="cta rise" style="--d:3">
+      <a class="btn btn--solid" href="#status" data-hero-get>Get Re-Hub</a>
+      <a class="btn btn--ghost" href="#agents"><span>See how it works</span></a>
     </div>
-
-    <div class="hero__artefacts">
-      <figure class="hero__sketch">
-        <figcaption><strong>The research loop</strong><span>Drawn by Re-Hub&rsquo;s flowchart engine. <a href="img/hero-research-loop.svg">Open the SVG</a></span></figcaption>
-        <svg class="hero__drawing" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 505 367" width="505" height="367" data-rh="flowchart" role="img" aria-labelledby="loop-title" aria-describedby="loop-desc">
-<title id="loop-title">The research loop</title>
-<desc id="loop-desc">Ask a question, collect sources and write a note. From the note, sketch the idea or read the linked thread; both lead to a sharper question.</desc>
-<metadata id="rh-mermaid">flowchart TD
-  Q([Ask a question]) --&gt; S[Collect sources]
-  S --&gt; N(Write a note)
-  N --&gt; K[Sketch the idea]
-  N --&gt; T[Read the thread]
-  K -. sharper question .-&gt; Q
-  T -. sharper question .-&gt; Q</metadata>
-<g font-family="Inter, sans-serif" text-anchor="middle" stroke-linecap="round" stroke-linejoin="round">
-<path d="M252.5 64 L252.5 108" class="loop-ink" pathLength="1" fill="none" stroke="#a13716" stroke-width="2.2"/>
-<path d="M252.5 116 L256.6 107 L248.5 107 Z" class="loop-tip" fill="#a13716" stroke="none"/>
-<path d="M252.5 157 L252.5 201" class="loop-ink" pathLength="1" fill="none" stroke="#a13716" stroke-width="2.2"/>
-<path d="M252.5 209 L256.6 200 L248.5 200 Z" class="loop-tip" fill="#a13716" stroke="none"/>
-<path d="M231 250 L182.1 296.5" class="loop-ink" pathLength="1" fill="none" stroke="#a13716" stroke-width="2.2"/>
-<path d="M176.3 302 L185.6 298.7 L180.1 292.9 Z" class="loop-tip" fill="#a13716" stroke="none"/>
-<path d="M274 250 L322.9 296.5" class="loop-ink" pathLength="1" fill="none" stroke="#a13716" stroke-width="2.2"/>
-<path d="M328.7 302 L324.9 292.9 L319.4 298.7 Z" class="loop-tip" fill="#a13716" stroke="none"/>
-<path d="M147.4 302 L145.9 297.8 L143.9 292.5 L141.7 286.2 L139.2 279.2 L136.4 271.6 L133.5 263.5 L130.4 255 L127.3 246.5 L124.2 237.9 L121.2 229.5 L117.4 220.9 L112.3 211.9 L106.5 202.5 L100.5 192.8 L94.7 183 L89.7 173.2 L85.9 163.5 L84 154.1 L84.4 145.1 L87.6 136.5 L94.5 128.1 L105.1 119.5 L118.5 111 L133.8 102.5 L150.1 94.4 L166.6 86.8 L182.4 79.8 L196.7 73.5 L208.4 68.2 L209.7 67.6" fill="none" class="loop-back" stroke="#a13716" stroke-width="1.8" stroke-dasharray="5 4"/>
-<path d="M216.8 64 L207 64.4 L210.6 71.7 Z" class="loop-tip" fill="#a13716" stroke="none"/>
-<path d="M357.6 302 L359.1 297.8 L361.1 292.5 L363.3 286.2 L365.8 279.2 L368.6 271.6 L371.5 263.5 L374.6 255 L377.7 246.5 L380.8 237.9 L383.8 229.5 L387.6 220.9 L392.7 211.9 L398.5 202.5 L404.5 192.8 L410.3 183 L415.3 173.2 L419.1 163.5 L421 154.1 L420.6 145.1 L417.4 136.5 L410.5 128.1 L399.9 119.5 L386.5 111 L371.2 102.5 L354.9 94.4 L338.4 86.8 L322.6 79.8 L308.3 73.5 L296.6 68.2 L295.3 67.6" fill="none" class="loop-back" stroke="#a13716" stroke-width="1.8" stroke-dasharray="5 4"/>
-<path d="M288.2 64 L294.4 71.7 L298 64.4 Z" class="loop-tip" fill="#a13716" stroke="none"/>
-<rect x="24" y="125.5" width="127.2" height="22" rx="3" fill="#fffdf8"/>
-<text x="87.6" y="140.7" font-size="12.5" fill="#a13716">sharper question</text>
-<rect x="353.8" y="125.5" width="127.2" height="22" rx="3" fill="#fffdf8"/>
-<text x="417.4" y="140.7" font-size="12.5" fill="#a13716">sharper question</text>
-<rect x="171" y="24" width="163" height="40" rx="20" fill="#fffdf8" stroke="#23473d" stroke-width="2"/>
-<text x="252.5" y="48.9" font-size="15" font-weight="550" fill="#23473d">Ask a question</text>
-<rect x="172.8" y="116" width="159.4" height="41" rx="4" fill="#fffdf8" stroke="#23473d" stroke-width="2"/>
-<text x="252.5" y="141.4" font-size="15" font-weight="550" fill="#23473d">Collect sources</text>
-<rect x="184" y="209" width="137" height="41" rx="10" fill="#fffdf8" stroke="#23473d" stroke-width="2"/>
-<text x="252.5" y="234.4" font-size="15" font-weight="550" fill="#23473d">Write a note</text>
-<rect x="75.1" y="302" width="159.4" height="41" rx="4" fill="#fffdf8" stroke="#23473d" stroke-width="2"/>
-<text x="154.8" y="327.4" font-size="15" font-weight="550" fill="#23473d">Sketch the idea</text>
-<rect x="270.5" y="302" width="159.4" height="41" rx="4" fill="#fffdf8" stroke="#23473d" stroke-width="2"/>
-<text x="350.2" y="327.4" font-size="15" font-weight="550" fill="#23473d">Read the thread</text>
-</g>
-</svg>
-      </figure>
-    </div>
+    <p class="fine rise" style="--d:3" data-hero-note>No account and no server.</p>
   </div>
-  <div class="wrap">
-    <ul class="hero__cards" aria-label="What Re-Hub does">
-      <li class="hcard">
-        <h2>Collect</h2>
-        <ul><li>Sources and notes</li><li>Saved chats and sketches</li></ul>
-      </li>
-      <li class="hcard">
-        <h2>Connect</h2>
-        <ul><li>Wiki-links and backlinks</li><li>Investigation threads</li></ul>
-      </li>
-      <li class="hcard">
-        <h2>Hand off</h2>
-        <ul><li>Markdown thread export</li><li>CLI and MCP access</li></ul>
-      </li>
-    </ul>
-  </div>
-</section>
 
-<!-- SHORTCUT STRIP -->
-<section class="strip" aria-labelledby="strip-h">
-  <div class="wrap">
-    <p class="label label--center" id="strip-h">Shortcuts from the app · Cmd on macOS, Ctrl on Windows and Linux</p>
-    <ul class="shortcuts">
-      <li><kbd>Cmd/Ctrl</kbd><kbd>K</kbd> Command palette</li>
-      <li><kbd>Cmd/Ctrl</kbd><kbd>N</kbd> New note</li>
-      <li><kbd>Cmd/Ctrl</kbd><kbd>D</kbd> New sketch</li>
-      <li><kbd>/</kbd> Focus search</li>
-    </ul>
-  </div>
-</section>
-
-<!-- WORKFLOW -->
-<section class="section" id="workflow" aria-labelledby="wf-h">
-  <div class="wrap">
-    <div class="stage reveal">
-      <div class="stage__text">
-        <p class="label">Workflow</p>
-        <h2 id="wf-h">From a loose source to a finished argument, in one window</h2>
-        <div class="steps" role="tablist" aria-label="Workflow steps" aria-orientation="vertical">
-          <button class="step" role="tab" id="tab-1" aria-controls="panel-1" aria-selected="true">
-            <span class="step__n">01</span>
-            <span class="step__t"><b>Collect</b> everything in one library</span>
-            <span class="step__d">Notes, saved chats, sources and sketches share one list with full-text search, type filters, sorting and pinning. Drag files onto the window to import them.</span>
-          </button>
-          <button class="step" role="tab" id="tab-2" aria-controls="panel-2" aria-selected="false" tabindex="-1">
-            <span class="step__n">02</span>
-            <span class="step__t"><b>Read</b> with links and an outline</span>
-            <span class="step__d">Rendered Markdown with a document outline, backlinks and a focus mode. The investigation thread view shows an item and everything it links to as one document.</span>
-          </button>
-          <button class="step" role="tab" id="tab-3" aria-controls="panel-3" aria-selected="false" tabindex="-1">
-            <span class="step__n">03</span>
-            <span class="step__t"><b>Write</b> beside a live preview</span>
-            <span class="step__d">A Markdown editor with a split preview and formatting shortcuts. Drafts autosave, and the app guards against losing unsaved changes.</span>
-          </button>
-          <button class="step" role="tab" id="tab-4" aria-controls="panel-4" aria-selected="false" tabindex="-1">
-            <span class="step__n">04</span>
-            <span class="step__t"><b>Sketch</b> the idea, keep it as SVG</span>
-            <span class="step__d">Pen, shapes, arrows and text with undo, pan and zoom. Type a small subset of Mermaid flowchart syntax and get a diagram.</span>
-          </button>
-        </div>
-      </div>
-      <div class="stage__view">
-        <div class="window">
-          <div class="window__bar" aria-hidden="true"><i></i><i></i><i></i><span id="window-title">Library</span></div>
-          <div class="panels">
-            <figure class="panel" role="tabpanel" id="panel-1" aria-labelledby="tab-1" data-title="Library">
-              <img src="img/web/library-paper.jpg" width="1680" height="1050" alt="Re-Hub library view in the Paper theme: a searchable list of notes, chats, sketches and sources with type filters in the sidebar.">
-            </figure>
-            <figure class="panel" role="tabpanel" id="panel-2" aria-labelledby="tab-2" data-title="Reader">
-              <img src="img/web/reader-paper.jpg" width="1680" height="1050" loading="lazy" alt="Re-Hub reader view in the Paper theme: a rendered Markdown note with a document outline beside it.">
-            </figure>
-            <figure class="panel" role="tabpanel" id="panel-3" aria-labelledby="tab-3" data-title="Editor">
-              <img src="img/web/editor-paper.jpg" width="1680" height="1050" loading="lazy" alt="Re-Hub editor in the Paper theme: Markdown source on the left and a live preview on the right.">
-            </figure>
-            <figure class="panel" role="tabpanel" id="panel-4" aria-labelledby="tab-4" data-title="Sketch studio">
-              <img src="img/web/studio-paper.jpg" width="1680" height="1050" loading="lazy" alt="Re-Hub sketch studio in the Paper theme: a drawing canvas with pen, shape, arrow and text tools.">
-            </figure>
-          </div>
-        </div>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- TICKER: things you type in Re-Hub. script.js clones the list and animates it only
-     when motion is allowed; the Pause button covers WCAG 2.2.2. -->
-<section class="ticker" aria-labelledby="tk-h">
-  <div class="wrap ticker__head">
-    <p class="label" id="tk-h">Things you type in Re-Hub</p>
-    <button class="ticker__pause" type="button" data-ticker-pause hidden>Pause</button>
-  </div>
-  <div class="ticker__view">
-    <div class="ticker__track">
-      <ul class="ticker__list">
-        <li><code>&gt;</code> run a command</li>
-        <li><code>#tag</code> filter by tag</li>
-        <li><code>"exact phrase"</code> match words in order</li>
-        <li><code>type:source</code> only sources</li>
-        <li><code>is:pinned</code> only pinned items</li>
-        <li><code>[[Title]]</code> link two items</li>
-        <li><code>/</code> focus search</li>
-        <li><code>researchhub search</code> from the terminal</li>
-        <li><code>--json</code> output for scripts</li>
-        <li><code>researchhub mcp</code> serve coding agents</li>
-      </ul>
-    </div>
-  </div>
-</section>
-
-<!-- FEATURES -->
-<section class="section section--wash" id="features" aria-labelledby="ft-h">
-  <div class="wrap">
-    <header class="head reveal">
-      <p class="label">Features</p>
-      <h2 id="ft-h">Built for the long middle of a research project</h2>
-      <p class="sub">Small, specific tools for finding what you saved, reading it closely and writing it up. Nothing here needs an account or a server.</p>
-    </header>
-
-    <ul class="cards">
-      <li class="card card--solid reveal">
-        <p class="chips"><span class="chip chip--solid">Find</span><span class="chip">Keyboard</span></p>
-        <h3>Command palette</h3>
-        <p>Fuzzy search over items and commands. Type <code>&gt;</code> for commands or <code>#</code> for tags.</p>
-        <p class="card__foot"><kbd>Cmd/Ctrl</kbd><kbd>K</kbd></p>
-      </li>
-      <li class="card reveal">
-        <p class="chips"><span class="chip chip--solid">Find</span></p>
-        <h3>Search with operators</h3>
-        <p>Words, <code>"exact phrases"</code>, <code>#tag</code>, <code>type:source</code> and <code>is:pinned</code>, across titles, text and tags.</p>
-        <p class="card__foot"><kbd>/</kbd> focuses search</p>
-      </li>
-      <li class="card reveal">
-        <p class="chips"><span class="chip chip--solid">Read</span><span class="chip">Links</span></p>
-        <h3>Wiki-links and backlinks</h3>
-        <p>Link items with <code>[[Title]]</code>. Each page lists what links back to it, so a claim leads to its source.</p>
-        <p class="card__foot">Resolves by title, then filename</p>
-      </li>
-      <li class="card reveal">
-        <p class="chips"><span class="chip chip--solid">Read</span><span class="chip">Export</span></p>
-        <h3>Investigation threads</h3>
-        <p>Open any item with everything it links to as one readable document, then export that thread as Markdown.</p>
-        <p class="card__foot">Saved to <code>exports/</code></p>
-      </li>
-      <li class="card reveal">
-        <p class="chips"><span class="chip chip--solid">Track</span></p>
-        <h3>Open questions</h3>
-        <p>A library filter that lists every item with unfinished task-list entries, so loose ends stay visible.</p>
-        <p class="card__foot">Sidebar filter with a count</p>
-      </li>
-      <li class="card reveal">
-        <p class="chips"><span class="chip chip--solid">Cite</span><span class="chip">Sources</span></p>
-        <h3>Sources keep references</h3>
-        <p>A source item stores its URL and key points. Notes, chats and sources share one format.</p>
-        <p class="card__foot">Frontmatter field <code>sources</code></p>
-      </li>
-    </ul>
-
-    <figure class="shot reveal">
-      <img src="img/web/palette-paper.jpg" width="1680" height="1050" loading="lazy" alt="Re-Hub command palette open over the home view in the Paper theme, listing commands with their keyboard shortcuts.">
-      <figcaption>The command palette over the home view. Rendered by the app itself.</figcaption>
+  <div class="wrap stage rise" style="--d:4">
+    <figure class="win" data-view="reader">
+      <span class="win__dots" aria-hidden="true"><i></i><i></i><i></i></span>
+      <picture>
+        <source media="(max-width: 640px)" type="image/avif" srcset="img/app/reader-paper-phone.avif" width="1200" height="1476">
+        <source type="image/avif" srcset="img/app/reader-paper-1400.avif 1400w, img/app/reader-paper.avif 2240w" sizes="(min-width: 1128px) 1080px, calc(100vw - 48px)">
+        <img src="img/app/reader-paper-1400.webp" width="1400" height="875" alt="The Re-Hub reader in the Paper theme. A sidebar lists notes, chats, sketches and sources. The open note is titled Plant for the 3 pm walk." fetchpriority="high" decoding="async">
+      </picture>
     </figure>
+    <div class="themes" id="themes" role="radiogroup" aria-label="App theme" hidden>
+      <button type="button" role="radio" aria-checked="true" data-set-theme="paper"><i></i>Paper</button>
+      <button type="button" role="radio" aria-checked="false" data-set-theme="light"><i></i>Light</button>
+      <button type="button" role="radio" aria-checked="false" data-set-theme="ink"><i></i>Ink</button>
+      <button type="button" role="radio" aria-checked="false" data-set-theme="dusk"><i></i>Dusk</button>
+      <button type="button" role="radio" aria-checked="false" data-set-theme="terminal"><i></i>Terminal</button>
+    </div>
+    <p class="fine stage__note"><span class="js-only">Pick a theme and every window on this page follows. </span>These are real screens of the app, showing a <span class="nowrap">made-up</span> sample library.</p>
   </div>
 </section>
 
-<!-- FILES -->
-<section class="section" id="files" aria-labelledby="fl-h">
+<section class="sec" id="agents">
+  <div class="col">
+    <h2>One file, <span>four ways in.</span></h2>
+    <p class="lede">The app, your disk, a terminal and an AI agent all read the same file. Follow the lit sentence.</p>
+  </div>
   <div class="wrap">
-    <header class="head reveal">
-      <p class="label">Plain files</p>
-      <h2 id="fl-h">A library is just a folder</h2>
-      <p class="sub">No database and no proprietary format. Files stay readable without the app, in any editor, sync tool or version control system you already use.</p>
-    </header>
-
-    <div class="slab reveal">
-      <div class="slab__side">
-        <h3>Your folder</h3>
-        <p>The default is <code>Documents/ResearchHub</code>. Point the app at any other folder.</p>
-<pre class="tree" aria-label="Library folder layout"><code>ResearchHub/
-├── notes/      *.md
-├── chats/      *.md
-├── sources/    *.md
-├── diagrams/   *.svg
-├── exports/    *.md
-└── .trash/</code></pre>
-      </div>
-      <div class="slab__grid">
-        <div class="slab__wide">
-          <h3>What the app promises about your files</h3>
-          <p>The same rules apply in the desktop app, the CLI and the MCP server.</p>
+    <div class="ways" data-ways>
+      <article class="way way--app">
+        <h3>In the app</h3>
+        <div class="note">
+          <p class="note__t">The claim</p>
+          <p>A row of trees on the west side of a street shades the pavement when school ends. <mark>The same row on the east side shades parked cars.</mark> See <u>Canopy survey, 14 streets</u> for the positions.</p>
+          <blockquote>Shade is a timetable, not a quantity.</blockquote>
+          <p class="note__t note__t--next">What supports it</p>
+          <ul>
+            <li>People cross the road to reach shade, even when it adds distance: <u>Walking speed and heat</u></li>
+          </ul>
         </div>
-        <div><h4>Atomic writes</h4><p>Each save writes a temporary file, then renames it.</p></div>
-        <div><h4>Unknown fields kept</h4><p>Frontmatter keys the app does not know are preserved on edit.</p></div>
-        <div><h4>Live reload</h4><p>Change a file in another editor and the library picks it up.</p></div>
-        <div><h4>Trash, not delete</h4><p>Deleting moves an item to <code>.trash</code> inside the library.</p></div>
-        <div><h4>Readable frontmatter</h4><p>One <code>key: value</code> per line: title, date, type, tags.</p></div>
-        <div><h4>Nothing in between</h4><p>No account, no server, no browser engine, no database.</p></div>
-      </div>
-      <p class="slab__foot"><b>Works with</b><span>any text editor</span><span>your sync tool</span><span>Git or other version control</span></p>
+      </article>
+      <article class="way">
+        <h3>On your disk</h3>
+        <pre tabindex="0" aria-label="The note as a Markdown file"><b>notes/2026-12-09-plant-for-the-3-pm-walk.md</b>
+
+---
+title: Plant for the 3 pm walk
+date: 2026-12-09
+tags: [shade, streets, argument]
+---
+
+## The claim
+
+A row of trees on the west side of a street shades the pavement when school ends. <mark>The same row on the east side shades parked cars.</mark> See [[Canopy survey, 14 streets]] for the positions.</pre>
+      </article>
+      <article class="way">
+        <h3>In a terminal</h3>
+        <pre tabindex="0" aria-label="A search from the command line"><b>$ researchhub search '"parked cars"'</b>
+
+[  16] notes/2026-12-09-plant-for-the-3-pm-walk.md  Plant for the 3 pm walk
+       …ends. <mark>The same row on the east side shades parked cars.</mark> See Canopy survey, 14 streets for the positions. Shade is a timetable, not a quantity. What supports it -…</pre>
+      </article>
+      <article class="way">
+        <h3>In an AI agent</h3>
+        <pre tabindex="0" aria-label="A tool call from an AI agent"><b>rh_read</b>
+{ "path": "notes/2026-12-09-plant-for-the-3-pm-walk.md" }
+
+<i>…</i>
+A row of trees on the west side of a street shades the pavement when school ends. <mark>The same row on the east side shades parked cars.</mark> See [[Canopy survey, 14 streets]] for the positions.
+<i>…</i></pre>
+      </article>
     </div>
+    <p class="after">Agents connect through <code>researchhub mcp</code>, a small server that runs on your own computer. Add <code>--read-only</code> and an agent can look but not write.</p>
   </div>
 </section>
 
-<!-- AGENTS -->
-<section class="section section--wash" id="agents" aria-labelledby="ag-h">
-  <div class="wrap">
-    <header class="head reveal">
-      <p class="label">Agent interface</p>
-      <h2 id="ag-h">Three ways in, one folder</h2>
-      <p class="sub">The binary that opens the window also runs headless. Items written by the CLI or the MCP server are indistinguishable from items made in the app.</p>
-    </header>
-
-    <div class="doors reveal">
-      <ol class="bands">
-        <li class="band band--1">
-          <span class="band__dot" aria-hidden="true"></span>
-          <div><h3>Desktop app</h3><p>Native Rust with egui. Run it with no arguments.</p></div>
-        </li>
-        <li class="band band--2">
-          <span class="band__dot" aria-hidden="true"></span>
-          <div><h3>Command line</h3><p>Search, read, create, update, pin, trash, restore and export. Add <code>--json</code> for scripts.</p></div>
-        </li>
-        <li class="band band--3">
-          <span class="band__dot" aria-hidden="true"></span>
-          <div><h3>MCP server</h3><p><code>researchhub mcp</code> exposes the data layer to coding agents over stdio.</p></div>
-        </li>
+<section class="sec" id="features">
+  <div class="col">
+    <h2>Find the sentence, <span>not just the note.</span></h2>
+    <p class="lede">Search reads titles, tags and full text, and shows the line it found.<span class="js-only"> Try it on the sample library, with the same rules the app uses.</span></p>
+  </div>
+  <div class="col">
+    <div class="find" data-find>
+      <form class="find__bar" role="search" hidden>
+        <svg class="i"><use href="#i-magnifying-glass"/></svg>
+        <input type="search" id="q" aria-label="Search the sample library" placeholder="Search titles, text and #tags" value="shade #streets" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="search">
+        <output for="q" data-find-count aria-live="polite"></output>
+      </form>
+      <div class="find__try" role="group" aria-label="Example searches" hidden>
+        <button type="button" data-q="shade #streets">shade #streets</button>
+        <button type="button" data-q="&quot;parked cars&quot;">"parked cars"</button>
+        <button type="button" data-q="type:source crown">type:source crown</button>
+        <button type="button" data-q="is:pinned">is:pinned</button>
+      </div>
+      <ol class="hits" data-hits>
+        <li><svg class="i"><use href="#i-file-text"/></svg><div><p class="hits__t">Plant for the 3 pm walk</p><p class="hits__s">…count trees. This note argues for counting <mark>shade</mark>d minutes on the walk people already take. The claim A row of trees on the west side of a street <mark>shade</mark>s the pavement…</p></div><p class="hits__m">Note</p></li>
+        <li><svg class="i"><use href="#i-link-simple"/></svg><div><p class="hits__t">Planting on narrow pavements</p><p class="hits__s">…more than pavement width A tall narrow crown <mark>shade</mark>s the opposite side</p></div><p class="hits__m">Source</p></li>
+        <li><svg class="i"><use href="#i-chat-circle"/></svg><div><p class="hits__t">How should I sample the <mark>streets</mark>?</p><p class="hits__s">…Busy <mark>streets</mark> tell you about demand, not about <mark>shade</mark>. Pick pairs: two <mark>streets</mark> with similar width, one planted and one bare. Me: And the time of day? Assistant: Fix one…</p></div><p class="hits__m">Chat</p></li>
       </ol>
-
-      <div class="term" role="group" aria-label="Example terminal session">
-        <div class="term__bar" aria-hidden="true"><i></i><i></i><i></i><span>researchhub — CLI</span></div>
-<pre tabindex="0"><code><span class="c"># search the library</span>
-<span class="p">$</span> researchhub search "open access" type:source --json
-
-<span class="c"># save a source with its URL</span>
-<span class="p">$</span> researchhub create --type source --title "Survey notes" \
-    --url https://example.org/paper --tags method,survey
-
-<span class="c"># one item plus everything it links to</span>
-<span class="p">$</span> researchhub export notes/2026-01-01-topic.md
-
-<span class="c"># give a coding agent the same library</span>
-<span class="p">$</span> researchhub mcp</code></pre>
-        <ul class="tools" aria-label="MCP tools">
-          <li>rh_search</li><li>rh_list</li><li>rh_read</li><li>rh_create</li><li>rh_update</li><li>rh_pin</li><li>rh_trash</li><li>rh_restore</li><li>rh_export</li><li>rh_refresh</li><li>rh_stats</li>
-        </ul>
-      </div>
     </div>
   </div>
 </section>
 
-<!-- THEMES -->
-<section class="section" id="themes" aria-labelledby="th-h">
-  <div class="wrap">
-    <header class="head head--row reveal">
-      <div>
-        <p class="label">Themes</p>
-        <h2 id="th-h">Four themes, one design system</h2>
-      </div>
-      <p class="sub">Paper is light. Ink and Dusk are dark. Terminal is near-black, monospaced and square. Interface zoom is on <kbd>Cmd/Ctrl</kbd><kbd>=</kbd> and <kbd>-</kbd>.</p>
-    </header>
-    <ul class="themes">
-      <li class="theme reveal">
-        <img src="img/web/home-paper.jpg" width="1680" height="1050" loading="lazy" alt="Re-Hub home view in the Paper theme: warm light background with recent items, pinned items and top tags.">
-        <h3>Paper</h3><p>Light, warm, serif headings.</p>
-      </li>
-      <li class="theme reveal">
-        <img src="img/web/editor-ink.jpg" width="1680" height="1050" loading="lazy" alt="Re-Hub editor in the Ink theme: dark background with Markdown source and live preview side by side.">
-        <h3>Ink</h3><p>Dark. Shown here in the editor.</p>
-      </li>
-      <li class="theme reveal">
-        <img src="img/web/reader-dusk.jpg" width="1680" height="1050" loading="lazy" alt="Re-Hub reader in the Dusk theme: a rendered note on a soft dark background with an outline.">
-        <h3>Dusk</h3><p>Dark. Shown here in the reader.</p>
-      </li>
-      <li class="theme reveal">
-        <img src="img/web/palette-terminal.jpg" width="1680" height="1050" loading="lazy" alt="Re-Hub command palette in the Terminal theme: near-black, monospaced, square corners, orange accent.">
-        <h3>Terminal</h3><p>Near-black, monospaced, square.</p>
-      </li>
+<section class="sec" id="workflow">
+  <div class="col">
+    <h2>Collect, read, write, sketch. <span>Same window.</span></h2>
+  </div>
+  <div class="wrap modes" data-modes>
+    <div class="tabs" role="tablist" aria-label="What the app does" hidden>
+      <button type="button" role="tab" id="t-collect" aria-controls="p-collect">Collect</button>
+      <button type="button" role="tab" id="t-read" aria-controls="p-read">Read</button>
+      <button type="button" role="tab" id="t-write" aria-controls="p-write">Write</button>
+      <button type="button" role="tab" id="t-sketch" aria-controls="p-sketch">Sketch</button>
+    </div>
+    <div class="mode" id="p-collect" aria-labelledby="t-collect">
+      <p class="mode__say"><strong>Collect.</strong> Notes, saved chats, sources and sketches share one list. Drag files onto the window to bring them in.</p>
+      <figure class="win" data-view="library"><span class="win__dots" aria-hidden="true"><i></i><i></i><i></i></span>
+      <picture>
+        <source media="(max-width: 640px)" type="image/avif" srcset="img/app/library-paper-phone.avif" width="1200" height="1476">
+        <source type="image/avif" srcset="img/app/library-paper-1400.avif 1400w, img/app/library-paper.avif 2240w" sizes="(min-width: 1128px) 1080px, calc(100vw - 48px)">
+        <img src="img/app/library-paper-1400.webp" width="1400" height="875" alt="The library view, listing ten items with their tags and dates. Two are pinned at the top." loading="lazy" decoding="async">
+      </picture></figure>
+    </div>
+    <div class="mode" id="p-read" aria-labelledby="t-read">
+      <p class="mode__say"><strong>Read.</strong> Focus mode gives a note the whole window, with an outline beside it and auto-scroll when you want your hands free.</p>
+      <figure class="win" data-view="focus"><span class="win__dots" aria-hidden="true"><i></i><i></i><i></i></span>
+      <picture>
+        <source media="(max-width: 640px)" type="image/avif" srcset="img/app/focus-paper-phone.avif" width="1200" height="1476">
+        <source type="image/avif" srcset="img/app/focus-paper-1400.avif 1400w, img/app/focus-paper.avif 2240w" sizes="(min-width: 1128px) 1080px, calc(100vw - 48px)">
+        <img src="img/app/focus-paper-1400.webp" width="1400" height="875" alt="Focus mode. The note fills the window and the sidebar is gone." loading="lazy" decoding="async">
+      </picture></figure>
+    </div>
+    <div class="mode" id="p-write" aria-labelledby="t-write">
+      <p class="mode__say"><strong>Write.</strong> Plain Markdown with a live preview. Drafts save themselves, and typing two square brackets links to another item.</p>
+      <figure class="win" data-view="editor"><span class="win__dots" aria-hidden="true"><i></i><i></i><i></i></span>
+      <picture>
+        <source media="(max-width: 640px)" type="image/avif" srcset="img/app/editor-paper-phone.avif" width="1200" height="1476">
+        <source type="image/avif" srcset="img/app/editor-paper-1400.avif 1400w, img/app/editor-paper.avif 2240w" sizes="(min-width: 1128px) 1080px, calc(100vw - 48px)">
+        <img src="img/app/editor-paper-1400.webp" width="1400" height="875" alt="The editor, with the Markdown text of a note and its formatting buttons." loading="lazy" decoding="async">
+      </picture></figure>
+    </div>
+    <div class="mode" id="p-sketch" aria-labelledby="t-sketch">
+      <p class="mode__say"><strong>Sketch.</strong> Draw with pen, shapes, arrows and text, or type a small flowchart. Every drawing is saved as an SVG image.</p>
+      <figure class="win" data-view="sketch"><span class="win__dots" aria-hidden="true"><i></i><i></i><i></i></span>
+      <picture>
+        <source media="(max-width: 640px)" type="image/avif" srcset="img/app/sketch-paper-phone.avif" width="1200" height="1476">
+        <source type="image/avif" srcset="img/app/sketch-paper-1400.avif 1400w, img/app/sketch-paper.avif 2240w" sizes="(min-width: 1128px) 1080px, calc(100vw - 48px)">
+        <img src="img/app/sketch-paper-1400.webp" width="1400" height="875" alt="A sketch in the library. Three boxes read Plant a tree, Shade at 3 pm and People walk, joined by arrows in a loop." loading="lazy" decoding="async">
+      </picture></figure>
+    </div>
+    <ul class="keys" aria-label="Keyboard shortcuts">
+      <li><kbd data-mod="K">Ctrl K</kbd> Find or run anything</li>
+      <li><kbd data-mod="N">Ctrl N</kbd> New note</li>
+      <li><kbd data-mod="D">Ctrl D</kbd> New sketch</li>
+      <li><kbd>/</kbd> Search the library</li>
     </ul>
   </div>
 </section>
 
-<!-- STATUS -->
-<section class="section section--wash" id="status" aria-labelledby="st-h">
-  <div class="wrap">
-    <header class="head reveal">
-      <p class="label">Release status</p>
-      <h2 id="st-h">Early, and honest about it</h2>
-      <p class="sub" data-download-intro>Re-Hub is at version 0.2.3. Public downloads are open. This is what has been built and what has been checked.</p>
-    </header>
-
-    <div class="status reveal">
-      <table>
-        <caption class="vh">Platform status for Re-Hub 0.2.3</caption>
-        <thead><tr><th scope="col">Platform</th><th scope="col">State</th></tr></thead>
-        <tbody>
-          <tr><th scope="row">macOS 11+, Apple silicon</th><td><span class="pill pill--ok">Daily use</span> Developed and tested here.</td></tr>
-          <tr><th scope="row">macOS, Intel</th><td><span class="pill">Built</span> Part of the universal build. Not tested on real Intel hardware.</td></tr>
-          <tr><th scope="row">Windows 10/11</th><td><span class="pill">CI only</span> Installer built and smoke-tested in CI. Not yet used day-to-day on a real desktop.</td></tr>
-          <tr><th scope="row">Linux, X11 and Wayland</th><td><span class="pill">CI only</span> <code>.deb</code> and AppImage built and smoke-tested in CI. Not yet used day-to-day on a real desktop.</td></tr>
-        </tbody>
-      </table>
-      <ul class="notes">
-        <li data-download-dormant><b>Downloads</b> Not public yet. There is no download link on this page on purpose.</li>
-        <li data-download-dormant><b>macOS builds</b> Not notarised.</li>
-        <li><b>Licence</b> MIT or Apache-2.0, at your option.</li>
-        <li><b>Not planned</b> Accounts, cloud sync, collaboration, a database, a plugin system.</li>
+<section class="sec" id="files">
+  <div class="col">
+    <h2>An ordinary folder, <span>treated with care.</span></h2>
+    <p class="lede">Open it in any text editor, sync it with any tool, keep it in Git. Re-Hub follows the same rules in the app, the terminal and the agent server.</p>
+  </div>
+  <div class="col">
+    <div class="folder">
+      <p class="folder__top"><svg class="i"><use href="#i-folder"/></svg><code>Documents/ResearchHub</code><span>or any folder you pick</span></p>
+      <ul>
+        <li><code>notes/</code><span>What you write</span><code>.md</code></li>
+        <li><code>chats/</code><span>AI conversations worth keeping</span><code>.md</code></li>
+        <li><code>sources/</code><span>Links with their key points</span><code>.md</code></li>
+        <li><code>diagrams/</code><span>Sketches and flowcharts</span><code>.svg</code></li>
+        <li><code>exports/</code><span>A note joined with everything it links to</span><code>.md</code></li>
       </ul>
     </div>
+    <dl class="rules">
+      <div><dt>Saves are all or nothing</dt><dd>Each save writes a temporary file first, then swaps it in.</dd></div>
+      <div><dt>Your extra fields stay</dt><dd>Details another tool added to a file’s header survive an edit.</dd></div>
+      <div><dt>Outside edits show up</dt><dd>Change a file elsewhere and the library picks it up.</dd></div>
+      <div><dt>Deleting is a move</dt><dd>Removed items go to a <code>.trash</code> folder inside the library.</dd></div>
+    </dl>
   </div>
 </section>
 
-<!-- CLOSING -->
-<section class="closing" aria-labelledby="cl-h">
-  <div class="wrap">
-    <div class="closing__in reveal">
-      <div>
-        <h2 id="cl-h">Keep the thinking. <span class="serif">Keep the files.</span></h2>
-        <p>Read a note with its linked sources, then export the investigation thread as Markdown. Keep the sketch alongside it as SVG.</p>
-        <div class="actions">
-          <a class="btn btn--paper" href="#workflow">See the workflow</a>
-          <a class="btn btn--line" href="#status">Release status <span aria-hidden="true">→</span></a>
-        </div>
-      </div>
-      <figure class="closing__art">
-        <img src="img/reading-loop.svg" width="496" height="65" loading="lazy"
-             alt="A flowchart from Source to Linked note to Thread export.">
-        <figcaption><span>Generated in Re-Hub</span><a href="img/reading-loop.svg">Open the SVG sketch</a></figcaption>
-      </figure>
-    </div>
+<section class="sec" id="status">
+  <div class="col">
+    <h2 id="get-h">Download Re-Hub <span data-get-version>for your computer.</span></h2>
+    <p class="lede" data-get-intro>Installers for macOS, Windows and Linux are on the <a href="https://github.com/re-hub-app/re-hub-app.github.io/releases">release page</a>.</p>
+  </div>
+  <div class="col">
+    <ul class="get" data-get aria-labelledby="get-h">
+      <li class="get__os">
+        <svg class="i get__mark"><use href="#i-apple-logo"/></svg>
+        <div class="get__what"><h3>macOS</h3><p>macOS 11 or newer, Apple silicon and Intel</p></div>
+        <p class="get__warn"><svg class="i"><use href="#i-shield-warning"/></svg><span><strong>Not notarised by Apple.</strong> If you trust this download, open it once, then choose Open Anyway in System Settings, under Privacy &amp; Security.</span></p>
+      </li>
+      <li class="get__os">
+        <svg class="i get__mark"><use href="#i-windows-logo"/></svg>
+        <div class="get__what"><h3>Windows</h3><p>Windows 10 and 11, x86-64</p></div>
+        <p class="get__warn"><svg class="i"><use href="#i-shield-warning"/></svg><span><strong>Unsigned installer.</strong> If SmartScreen warns, choose More info, then Run anyway only if you trust this download.</span></p>
+      </li>
+      <li class="get__os">
+        <svg class="i get__mark"><use href="#i-linux-logo"/></svg>
+        <div class="get__what"><h3>Linux</h3><p>AppImage or Debian package, x86-64</p></div>
+      </li>
+    </ul>
+    <p class="after after--left" data-get-check>To check a download, compare its SHA-256 hash with <code>SHA256SUMS.txt</code> on the <a href="https://github.com/re-hub-app/re-hub-app.github.io/releases" data-release-link>release page</a>.</p>
+
+    <h3 class="sub">Where Re-Hub stands today</h3>
+    <dl class="tested">
+      <div><dt>On a Mac with Apple silicon</dt><dd><i class="on"></i>In daily use</dd></div>
+      <div><dt>On an Intel Mac</dt><dd><i></i>Built, not yet tried on a real one</dd></div>
+      <div><dt>On Windows 10 and 11</dt><dd><i></i>Automated checks only</dd></div>
+      <div><dt>On Linux, X11 and Wayland</dt><dd><i></i>Automated checks only</dd></div>
+      <div><dt>Licence</dt><dd>MIT or Apache-2.0, your choice</dd></div>
+      <div><dt>Not planned</dt><dd>Accounts, cloud sync, collaboration, a database, plugins</dd></div>
+    </dl>
   </div>
 </section>
 
+<section class="sec end">
+  <div class="col">
+    <h2>Leave any time. <span>The files stay.</span></h2>
+    <p class="lede">Your notes are Markdown and your sketches are SVG. They open without Re-Hub.</p>
+    <div class="cta"><a class="btn btn--solid" href="#status" data-hero-get>Get Re-Hub</a></div>
+  </div>
+</section>
 </main>
 
 <footer class="foot">
   <div class="wrap foot__in">
-    <div class="foot__brand">
-      <a class="brand" href="#top" aria-label="Re-Hub, back to top"><img src="img/icon-128.png" width="30" height="30" alt=""><span>Re-Hub</span></a>
-      <p>A keyboard-first desktop workspace for research. Plain Markdown and SVG files in a folder you own.</p>
-    </div>
-    <nav aria-label="Product">
-      <h2>Product</h2>
-      <a href="#workflow">Workflow</a><a href="#features">Features</a><a href="#themes">Themes</a>
+    <p class="brand"><img src="img/icon.svg" width="36" height="36" alt="">Re-Hub <span data-foot-version></span></p>
+    <nav aria-label="Footer">
+      <a href="https://github.com/re-hub-app/re-hub-app.github.io/releases" data-release-link>Release notes</a>
+      <a href="#files">Your files</a>
+      <a href="#status">Download</a>
+      <button type="button" data-motion-toggle aria-pressed="false" hidden>Reduce motion</button>
     </nav>
-    <nav aria-label="Data">
-      <h2>Data</h2>
-      <a href="#files">Plain files</a><a href="#agents">CLI</a><a href="#agents">MCP server</a>
-    </nav>
-    <nav aria-label="Project">
-      <h2>Project</h2>
-      <a href="#status">Release status</a><a href="#status">Platforms</a><a href="#top">Back to top</a>
-    </nav>
-  </div>
-  <div class="wrap foot__base">
-    <p><span data-download-version>Re-Hub 0.2.3</span>. The CLI and agent interface are named <code>researchhub</code>.</p>
-    <p data-font-credit>Font: Inter, under the SIL Open Font License 1.1 (<a href="fonts/OFL-Inter.txt">Inter licence</a>).</p>
+    <p class="foot__fine">Fonts: <a href="fonts/OFL-Inter.txt">Inter</a> and a trimmed, renamed copy of <a href="fonts/OFL-Lora.txt">Lora</a>, SIL Open Font License 1.1. Icons: <a href="licenses/phosphor-icons.txt">Phosphor Icons</a>, MIT. Apple and macOS are trademarks of Apple Inc. Windows is a trademark of Microsoft. Linux is a trademark of Linus Torvalds.</p>
   </div>
 </footer>
 
-<script src="script.js"></script>
+<script src="search.js" defer></script>
+<script src="script.js" defer></script>
 </body>
 </html>
