@@ -60,63 +60,65 @@
   // ---- Theme switch: every app window on the page follows -----------------
 
   var themeButtons = $$('[data-set-theme]');
+  var windows = $$('.win[data-view]');
+  var drawings = {};   // theme -> { view: [desktop drawing, phone drawing] }
   var themeRun = 0;
 
-  function sources(view, theme) {
-    var base = 'img/app/' + view + '-' + theme;
-    return { phone: base + '-phone.avif', wide: base + '-1400.avif 1400w, ' + base + '.avif 2240w', img: base + '-1400.webp' };
+  function gather(from) {
+    var set = {};
+    $$('[data-shot]', from).forEach(function (svg) { (set[svg.dataset.shot] = set[svg.dataset.shot] || []).push(svg.cloneNode(true)); });
+    return set;
   }
-  function paint(win, theme) {
-    var next = sources(win.dataset.view, theme), parts = $$('source', win), img = $('img', win);
-    parts[0].srcset = next.phone;
-    parts[1].srcset = next.wide;
-    img.src = next.img;
-    return img.loading === 'lazy' && !img.complete ? Promise.resolve() : img.decode().catch(function () {});
+  // Paper is in the page. Each other theme is one small file, fetched once.
+  function load(theme) {
+    return drawings[theme] = drawings[theme] || fetch('img/app/' + theme + '.svg').then(function (response) {
+      if (!response.ok) throw new Error('missing');
+      return response.text();
+    }).then(function (markup) {
+      var file = new DOMParser().parseFromString(markup, 'image/svg+xml').documentElement;
+      if (file.nodeName !== 'svg') throw new Error('unreadable');
+      $('.sprite').append(document.importNode($('defs', file), true));
+      return gather(file);
+    }).catch(function (error) { delete drawings[theme]; throw error; });
   }
-  // Loads the new picture first, then fades it in over the old one.
-  function swap(win, theme, run) {
-    var old = $('picture', win);
-    if (calm() || !old.offsetParent) { paint(win, theme); return; }
-    var ghost = old.cloneNode(true);
-    ghost.className = 'win__next';
-    ghost.setAttribute('aria-hidden', 'true');
-    $('img', ghost).alt = '';
-    $('img', ghost).loading = 'eager';
-    $$('.win__next', win).forEach(function (stale) { stale.remove(); });
-    win.append(ghost);
-    var next = sources(win.dataset.view, theme);
-    $$('source', ghost)[0].srcset = next.phone;
-    $$('source', ghost)[1].srcset = next.wide;
-    $('img', ghost).src = next.img;
-    $('img', ghost).decode().catch(function () {}).then(function () {
-      if (run !== themeRun) return;
-      ghost.classList.add('is-in');
-      setTimeout(function () {
-        if (run !== themeRun) return;
-        paint(win, theme).then(function () { ghost.remove(); });
-      }, 320);
+  // Lays the new drawing over the old one, fades it in, then drops the old one.
+  function swap(win, set, run) {
+    var fresh = set[win.dataset.view].map(function (svg) { return document.importNode(svg, true); });
+    var settle = function () { win.replaceChildren.apply(win, [$('.win__dots', win)].concat(fresh)); };
+    if (calm() || !win.offsetParent) { settle(); return; }
+    var next = el('span', 'win__next');
+    next.append.apply(next, fresh);
+    win.append(next);
+    next.getBoundingClientRect();
+    next.classList.add('is-in');
+    setTimeout(function () { if (run === themeRun) settle(); }, 320);
+  }
+  function check(theme) {
+    themeButtons.forEach(function (button) {
+      var on = button.dataset.setTheme === theme;
+      button.setAttribute('aria-checked', on ? 'true' : 'false');
+      button.tabIndex = on ? 0 : -1;
     });
   }
   function setTheme(button) {
-    var theme = button.dataset.setTheme;
-    if (root.dataset.theme === theme) return;
-    var run = ++themeRun;
-    themeButtons.forEach(function (other) {
-      var on = other === button;
-      other.setAttribute('aria-checked', on ? 'true' : 'false');
-      other.tabIndex = on ? 0 : -1;
-    });
-    root.dataset.theme = theme;
-    $$('.win[data-view]').forEach(function (win) { swap(win, theme, run); });
-    var img = $('.hero .win img');
-    img.alt = img.alt.replace(/in the \w+ theme/, 'in the ' + button.textContent.trim() + ' theme');
+    var theme = button.dataset.setTheme, run = ++themeRun;
+    check(theme);
+    load(theme).then(function (set) {
+      if (run !== themeRun) return;
+      root.dataset.theme = theme;
+      windows.forEach(function (win) { swap(win, set, run); });
+      windows[0].setAttribute('aria-label', windows[0].getAttribute('aria-label').replace(/in the \w+ theme/, 'in the ' + button.textContent.trim() + ' theme'));
+    }, function () { if (run === themeRun) check(root.dataset.theme); });
   }
-  if (themeButtons.length) {
-    themeButtons[0].parentNode.hidden = false;
-    themeButtons.forEach(function (button, i) {
-      button.tabIndex = i ? -1 : 0;
-      button.addEventListener('click', function () { setTheme(button); });
-    });
+  if (themeButtons.length && window.fetch) {
+    drawings.paper = Promise.resolve(gather(document));
+    var themeGroup = themeButtons[0].parentNode;
+    var warm = function () { themeButtons.forEach(function (button) { load(button.dataset.setTheme).catch(function () {}); }); };
+    themeGroup.hidden = false;
+    themeGroup.addEventListener('pointerover', warm, { once: true });
+    themeGroup.addEventListener('focusin', warm, { once: true });
+    check('paper');
+    themeButtons.forEach(function (button) { button.addEventListener('click', function () { setTheme(button); }); });
     arrows(themeButtons, setTheme);
   }
 
@@ -201,15 +203,6 @@
     $('[role="tablist"]', modes).hidden = false;
     modes.classList.add('is-tabbed');
     select(tabs[0]);
-    // Fetch the hidden screens once the section is close, so tabs switch at once.
-    if (window.IntersectionObserver) {
-      var near = new IntersectionObserver(function (entries) {
-        if (!entries[0].isIntersecting) return;
-        near.disconnect();
-        $$('img', modes).forEach(function (img) { img.loading = 'eager'; });
-      }, { rootMargin: '600px 0px' });
-      near.observe(modes);
-    }
   }
 
   // ---- Header line, phone menu, motion switch -------------------------------
@@ -300,7 +293,11 @@
       file.append(link, el('p', '', [item.assets.length > 1 ? '' : format[1], asset.size].filter(Boolean).join(' · ')));
       files.append(file);
     });
-    node.append(icon(item.id === 'macos' ? 'apple-logo' : item.id + '-logo', 'get__mark'), what, files);
+    var mark = el('img', 'get__mark');
+    mark.src = 'img/os/' + item.id + '.svg';
+    mark.alt = '';
+    mark.width = mark.height = 44;
+    node.append(mark, what, files);
     if (item.warning) {
       var warning = el('p', 'get__warn'), words = el('span');
       words.append(el('strong', '', item.warning[0]), ' ' + item.warning[1]);
