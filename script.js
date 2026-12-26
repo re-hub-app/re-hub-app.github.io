@@ -345,6 +345,8 @@
     $('[data-version-badge]').textContent = 'Version ' + version + ' for ' + said;
     $('[data-get-version]').textContent = version;
     $('[data-foot-version]').textContent = version;
+    // The windows may be drawn from a newer app than the one to download. Say so until it is out.
+    $$('[data-next]').forEach(function (note) { note.hidden = note.dataset.next !== version; });
 
     var release = httpsUrl(manifest.url), published = text(manifest.published), intro = $('[data-get-intro]');
     if (release) $$('[data-release-link]').forEach(function (link) { link.href = release; });
