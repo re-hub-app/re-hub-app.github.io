@@ -60,7 +60,7 @@ release page:
 
 ```sh
 mkdir -p test/local/active
-cp index.html script.js search.js styles.css test/local/active/
+cp index.html *.js *.css test/local/active/
 cp -R img fonts licenses test/local/active/
 python3 -m http.server 8105 --bind 127.0.0.1 --directory test/local/active
 ```

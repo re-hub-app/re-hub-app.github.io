@@ -1,4 +1,4 @@
-// Re-Hub site: theme switch, search demo, tabs, downloads, menu and motion switch. No dependencies.
+// Re-Hub site: downloads, menu and motion switch. The demo is in page.js. No dependencies.
 (function () {
   'use strict';
 
@@ -25,20 +25,6 @@
     return svg;
   }
 
-  // Arrow, Home and End keys for a row of buttons.
-  function arrows(buttons, choose) {
-    buttons.forEach(function (button, i) {
-      button.addEventListener('keydown', function (event) {
-        var n = { ArrowRight: i + 1, ArrowDown: i + 1, ArrowLeft: i - 1, ArrowUp: i - 1, Home: 0, End: buttons.length - 1 }[event.key];
-        if (n === undefined) return;
-        event.preventDefault();
-        n = (n + buttons.length) % buttons.length;
-        choose(buttons[n]);
-        buttons[n].focus();
-      });
-    });
-  }
-
   // ---- Which computer is this? -------------------------------------------
 
   function platform() {
@@ -56,154 +42,6 @@
   var osNames = { macos: 'macOS', windows: 'Windows', linux: 'Linux' };
   if (os === 'macos') $$('[data-mod]').forEach(function (key) { key.textContent = '⌘ ' + key.dataset.mod; });
   if (os) $$('[data-hero-get]').forEach(function (link) { link.textContent = 'Get Re-Hub for ' + osNames[os]; });
-
-  // ---- Theme switch: every app window on the page follows -----------------
-
-  var themeButtons = $$('[data-set-theme]');
-  var windows = $$('.win[data-view]');
-  var drawings = {};   // theme -> { view: [desktop drawing, phone drawing] }
-  var themeRun = 0;
-
-  function gather(from) {
-    var set = {};
-    $$('[data-shot]', from).forEach(function (svg) { (set[svg.dataset.shot] = set[svg.dataset.shot] || []).push(svg.cloneNode(true)); });
-    return set;
-  }
-  // Paper is in the page. Each other theme is one small file, fetched once.
-  function load(theme) {
-    return drawings[theme] = drawings[theme] || fetch('img/app/' + theme + '.svg').then(function (response) {
-      if (!response.ok) throw new Error('missing');
-      return response.text();
-    }).then(function (markup) {
-      var file = new DOMParser().parseFromString(markup, 'image/svg+xml').documentElement;
-      if (file.nodeName !== 'svg') throw new Error('unreadable');
-      $('.sprite').append(document.importNode($('defs', file), true));
-      return gather(file);
-    }).catch(function (error) { delete drawings[theme]; throw error; });
-  }
-  // Lays the new drawing over the old one, fades it in, then drops the old one.
-  function swap(win, set, run) {
-    var fresh = set[win.dataset.view].map(function (svg) { return document.importNode(svg, true); });
-    var settle = function () { win.replaceChildren.apply(win, [$('.win__dots', win)].concat(fresh)); };
-    if (calm() || !win.offsetParent) { settle(); return; }
-    var next = el('span', 'win__next');
-    next.append.apply(next, fresh);
-    win.append(next);
-    next.getBoundingClientRect();
-    next.classList.add('is-in');
-    setTimeout(function () { if (run === themeRun) settle(); }, 320);
-  }
-  function check(theme) {
-    themeButtons.forEach(function (button) {
-      var on = button.dataset.setTheme === theme;
-      button.setAttribute('aria-checked', on ? 'true' : 'false');
-      button.tabIndex = on ? 0 : -1;
-    });
-  }
-  function setTheme(button) {
-    var theme = button.dataset.setTheme, run = ++themeRun;
-    check(theme);
-    load(theme).then(function (set) {
-      if (run !== themeRun) return;
-      root.dataset.theme = theme;
-      windows.forEach(function (win) { swap(win, set, run); });
-      windows[0].setAttribute('aria-label', windows[0].getAttribute('aria-label').replace(/in the \w+ theme/, 'in the ' + button.textContent.trim() + ' theme'));
-    }, function () { if (run === themeRun) check(root.dataset.theme); });
-  }
-  if (themeButtons.length && window.fetch) {
-    drawings.paper = Promise.resolve(gather(document));
-    var themeGroup = themeButtons[0].parentNode;
-    var warm = function () { themeButtons.forEach(function (button) { load(button.dataset.setTheme).catch(function () {}); }); };
-    themeGroup.hidden = false;
-    themeGroup.addEventListener('pointerover', warm, { once: true });
-    themeGroup.addEventListener('focusin', warm, { once: true });
-    check('paper');
-    themeButtons.forEach(function (button) { button.addEventListener('click', function () { setTheme(button); }); });
-    arrows(themeButtons, setTheme);
-  }
-
-  // ---- One file, four ways in: light the shared sentence once --------------
-
-  var ways = $('[data-ways]');
-  if (ways && window.IntersectionObserver && !calm()) {
-    ways.classList.add('is-waiting');
-    var seen = new IntersectionObserver(function (entries) {
-      if (!entries.some(function (entry) { return entry.isIntersecting; })) return;
-      seen.disconnect();
-      ways.classList.remove('is-waiting');
-    }, { rootMargin: '0px 0px -30% 0px' });
-    seen.observe(ways);
-  }
-
-  // ---- Search demo ---------------------------------------------------------
-
-  var find = $('[data-find]');
-  if (find && window.rehubSearch) {
-    var input = $('input', find), list = $('[data-hits]', find), count = $('[data-find-count]', find);
-    var examples = $$('[data-q]', find), limit = 3;
-    var kinds = { note: ['file-text', 'Note'], chat: ['chat-circle', 'Chat'], source: ['link-simple', 'Source'], sketch: ['scribble-loop', 'Sketch'] };
-
-    var marked = function (tag, className, content, query) {
-      var node = el(tag, className);
-      rehubSearch.pieces(content, query).forEach(function (piece) {
-        node.append(piece[1] ? el('mark', '', piece[0]) : piece[0]);
-      });
-      return node;
-    };
-    var show = function () {
-      var query = input.value, hits = rehubSearch.search(query);
-      list.replaceChildren();
-      hits.slice(0, limit).forEach(function (hit) {
-        var row = el('li'), text = el('div');
-        text.append(marked('p', 'hits__t', hit.item.title, query));
-        text.append(hit.snippet ? marked('p', 'hits__s', hit.snippet, query)
-          : el('p', 'hits__s', hit.item.tags.length ? '#' + hit.item.tags.join('  #') : 'Drawing'));
-        row.append(icon(kinds[hit.item.kind][0]), text, el('p', 'hits__m', kinds[hit.item.kind][1]));
-        list.append(row);
-      });
-      if (!hits.length) {
-        var none = el('li', 'hits__none');
-        none.append(el('p', '', 'Nothing matches. Every word has to appear, so try fewer.'));
-        list.append(none);
-      }
-      count.textContent = !query.trim() ? hits.length + ' items'
-        : hits.length === 1 ? '1 match' : hits.length + ' matches';
-      if (hits.length > limit) count.textContent += ', top ' + limit + ' shown';
-      examples.forEach(function (button) {
-        button.setAttribute('aria-pressed', button.dataset.q === query.trim() ? 'true' : 'false');
-      });
-    };
-    examples.forEach(function (button) {
-      button.addEventListener('click', function () { input.value = button.dataset.q; show(); });
-    });
-    input.addEventListener('input', show);
-    $('form', find).addEventListener('submit', function (event) { event.preventDefault(); });
-    $$('[hidden]', find).forEach(function (node) { node.hidden = false; });
-    show();
-  }
-
-  // ---- Collect, read, write, sketch ----------------------------------------
-
-  var modes = $('[data-modes]');
-  if (modes) {
-    var tabs = $$('[role="tab"]', modes);
-    var select = function (tab) {
-      tabs.forEach(function (other) {
-        var on = other === tab;
-        other.setAttribute('aria-selected', on ? 'true' : 'false');
-        other.tabIndex = on ? 0 : -1;
-        document.getElementById(other.getAttribute('aria-controls')).hidden = !on;
-      });
-    };
-    tabs.forEach(function (tab) {
-      document.getElementById(tab.getAttribute('aria-controls')).setAttribute('role', 'tabpanel');
-      tab.addEventListener('click', function () { select(tab); });
-    });
-    arrows(tabs, select);
-    $('[role="tablist"]', modes).hidden = false;
-    modes.classList.add('is-tabbed');
-    select(tabs[0]);
-  }
 
   // ---- Header line, phone menu, motion switch -------------------------------
 
@@ -345,8 +183,6 @@
     $('[data-version-badge]').textContent = 'Version ' + version + ' for ' + said;
     $('[data-get-version]').textContent = version;
     $('[data-foot-version]').textContent = version;
-    // The windows may be drawn from a newer app than the one to download. Say so until it is out.
-    $$('[data-next]').forEach(function (note) { note.hidden = note.dataset.next !== version; });
 
     var release = httpsUrl(manifest.url), published = text(manifest.published), intro = $('[data-get-intro]');
     if (release) $$('[data-release-link]').forEach(function (link) { link.href = release; });
