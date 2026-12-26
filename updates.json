@@ -1,28 +1,30 @@
 {
-  "version": "0.2.9",
-  "notes": "New in 0.2.9:\n\n- Security: safer handling of agent updates, drawings and pictures. We recommend this update for everyone.\n- When an agent's update drops text, the earlier version goes to the Trash page, where you can restore it.\n- A simpler sidebar: each action has one place, and Pinned and Recent fold.\n- Choose the interface and monospace fonts and their sizes in Settings, with live samples.\n- A new title bar, and an easier way to update on a Mac.\n\nmacOS: not notarised by Apple. The release page has a Terminal command that installs this update without a macOS block. With the disk image, open Re-Hub once, then choose Open Anyway in System Settings, under Privacy & Security.\n\nWindows: the installer is not signed, so SmartScreen may warn.",
-  "url": "https://github.com/re-hub-app/re-hub-app.github.io/releases/tag/v0.2.9",
+  "version": "0.2.11",
+  "notes": "New in 0.2.11:\n\n- Flowcharts look like a hand-drawn road map, and a wide one folds into rows instead of shrinking. Flowcharts you saved before get the new look too.\n- Mac: menus at the top of the screen, with new shortcuts such as Cmd+O to open a folder and Cmd+F to search the library.\n- Explanations have more room between their lines, on every page and in every dialog.\n- Linux: from 0.2.10 on, the AppImage updates itself. With 0.2.9 or older, install this version by hand once.\n\nWindows: quit Re-Hub, and agent programs that use it, before you run the installer. If Setup is unable to close all applications, quit Re-Hub, then choose Try again. If you skip a file, the old version stays. The installer is not signed, so SmartScreen may warn.\n\nmacOS: not notarised by Apple. The release page has a Terminal command that installs this update without a macOS block. With the disk image, open Re-Hub once, then choose Open Anyway in System Settings, under Privacy & Security.\n\nThe release page lists the known limits and what was not tested.",
+  "url": "https://github.com/re-hub-app/re-hub-app.github.io/releases/tag/v0.2.11",
   "published": "2026-12-26",
   "downloads": {
     "macos": {
-      "url": "https://github.com/re-hub-app/re-hub-app.github.io/releases/download/v0.2.9/Re-Hub-0.2.9-macos-universal.dmg",
+      "url": "https://github.com/re-hub-app/re-hub-app.github.io/releases/download/v0.2.11/Re-Hub-0.2.11-macos-universal.dmg",
       "label": "macOS 11+ (Apple silicon and Intel)",
-      "size": "18.1 MB"
+      "size": "18.3 MB"
     },
     "windows": {
-      "url": "https://github.com/re-hub-app/re-hub-app.github.io/releases/download/v0.2.9/Re-Hub-0.2.9-windows-x86_64-setup.exe",
+      "url": "https://github.com/re-hub-app/re-hub-app.github.io/releases/download/v0.2.11/Re-Hub-0.2.11-windows-x86_64-setup.exe",
       "label": "Windows 10 and 11 (x86-64)",
-      "size": "15.4 MB"
+      "size": "15.5 MB"
     },
     "linux-deb": {
-      "url": "https://github.com/re-hub-app/re-hub-app.github.io/releases/download/v0.2.9/re-hub_0.2.9_amd64.deb",
+      "url": "https://github.com/re-hub-app/re-hub-app.github.io/releases/download/v0.2.11/re-hub_0.2.11_amd64.deb",
       "label": "Debian / Ubuntu (.deb, amd64)",
-      "size": "8.9 MB"
+      "size": "9.0 MB"
     },
     "linux-appimage": {
-      "url": "https://github.com/re-hub-app/re-hub-app.github.io/releases/download/v0.2.9/Re-Hub-0.2.9-x86_64.AppImage",
+      "url": "https://github.com/re-hub-app/re-hub-app.github.io/releases/download/v0.2.11/Re-Hub-0.2.11-x86_64.AppImage",
       "label": "Linux AppImage (x86-64)",
-      "size": "11.2 MB"
+      "size": "11.3 MB",
+      "bytes": 11323896,
+      "signature": "ed342da06dca0f64a13777a7bab59a3984e13c5f05fc3c6df9a24758f49190b74cd96a2f68b65b1fd6c1c858a7303e8e0fc8b4046154b80f7ffa3859f8c68d0a"
     }
   }
 }
