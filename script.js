@@ -274,6 +274,22 @@
     'linux-deb': ['Debian, Ubuntu', '.deb']
   };
 
+  // The Mac install command is written once, in index.html, and moves into the new row.
+  var command = $('[data-get-command]');
+  var copy = command && $('[data-copy]', command);
+  if (copy) {
+    var line = $('code', command), copied;
+    var select = function () { window.getSelection().selectAllChildren(line); };
+    copy.addEventListener('click', function () {
+      if (!navigator.clipboard) return select();
+      navigator.clipboard.writeText(line.textContent).then(function () {
+        copy.textContent = 'Copied';
+        clearTimeout(copied);
+        copied = setTimeout(function () { copy.textContent = 'Copy'; }, 2000);
+      }, select);
+    });
+  }
+
   function row(item, featured) {
     var node = el('li', 'get__os' + (featured ? ' is-yours' : ''));
     node.dataset.platform = item.id;
@@ -304,6 +320,7 @@
       warning.append(icon('shield-warning'), words);
       node.append(warning);
     }
+    if (item.id === 'macos' && command) node.append(command);
     return node;
   }
 

@@ -26,6 +26,24 @@ URLs: publish and verify the release page, checksums and all assets anonymously
 The macOS and Windows install warnings are written twice, in `index.html` and in
 `script.js`. Review both if signing or notarisation changes in a later release.
 
+## Mac install command
+
+`install.sh` is served at `https://re-hub-app.github.io/install.sh`. The page
+shows the command in the macOS row; it is written once, in `index.html`. The
+script installs or updates Re-Hub from Terminal. `curl` does not mark files as
+downloaded, so macOS does not ask for Open Anyway.
+
+It reads only `version` from `updates.json`, and expects each release to hold
+`Re-Hub-<version>-macos-universal.dmg` and `SHA256SUMS.txt` under the tag
+`v<version>`. Publish both before the manifest. The checksum finds a damaged
+download. It is stored next to the app, so it does not prove who made it.
+
+To try a changed script without touching the installed app:
+
+```sh
+REHUB_APP_DIR=/tmp/re-hub REHUB_BIN_DIR= REHUB_NO_OPEN=1 sh install.sh
+```
+
 ## Local test
 
 From the repo root, run the following and open `http://127.0.0.1:8105/#status`.

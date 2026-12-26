@@ -1,6 +1,6 @@
 {
   "version": "0.2.8",
-  "notes": "New in 0.2.8:\n\n- Project docs is redesigned: open a folder of Markdown files to get a folder tree beside a page that is easy to read.\n- Find a file by name, and go through the files with the arrow keys.\n- Links between the files of a project folder work.\n- Installed packages and build output are left out of the list.\n\nmacOS: not notarised, so right-click Re-Hub and choose Open on first launch. Windows: the installer is not signed, so SmartScreen may warn.",
+  "notes": "New in 0.2.8:\n\n- Project docs is redesigned: open a folder of Markdown files to get a folder tree beside a page that is easy to read.\n- Find a file by name, and go through the files with the arrow keys.\n- Links between the files of a project folder work.\n- Installed packages and build output are left out of the list.\n\nmacOS: not notarised by Apple. The release page has a Terminal command that installs this update without a macOS block. With the disk image, open Re-Hub once, then choose Open Anyway in System Settings, under Privacy & Security.\n\nWindows: the installer is not signed, so SmartScreen may warn.",
   "url": "https://github.com/re-hub-app/re-hub-app.github.io/releases/tag/v0.2.8",
   "published": "2026-12-26",
   "downloads": {
