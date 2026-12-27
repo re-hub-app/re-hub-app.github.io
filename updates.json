@@ -1,30 +1,30 @@
 {
-  "version": "0.2.15",
-  "notes": "New in 0.2.15\n\n- Buttons for sync: Settings, Sync puts your library into a storage bucket of your own and shows a connect code. Enter the code on your other computers, in the same place. No terminal is needed any more. Sync is new, so keep a copy of your library while you try it.\n- Once sync is on, a click on its state in the sidebar opens these settings.\n\nWindows — Quit Re-Hub and agent programs that use it before running Setup. If a file is still in use, close the program and choose Try again. Skipping files can leave the previous version installed. The installer is unsigned, so SmartScreen may warn.\n\nmacOS — The Terminal command installs this update. The release page also has a disk image. Apple has not notarized this build.\n\nLinux — AppImage users on 0.2.10 or later can update in the app. Install manually once if you use an older version.",
-  "url": "https://github.com/re-hub-app/re-hub-app.github.io/releases/tag/v0.2.15",
+  "version": "0.2.16",
+  "notes": "New in 0.2.16\n\n- Paper now uses warm clay for primary actions and selected buttons. Light uses graphite. The active filter is easier to pick out, and darker icons and labels make the other buttons easier to read.\n- Both themes have softer shadows and a subtle highlight that follows the pointer. Search and New note in the Windows and Linux sidebar share the same finish.\n\nWindows — Quit Re-Hub and any agent programs using it before running Setup. If a file is still in use, close the program and choose Try again. Skipping files can leave the previous version installed. The installer is unsigned, so SmartScreen may warn.\n\nmacOS — Open the release page for the Terminal command or the disk image. Apple has not notarized this build.\n\nLinux — AppImage users on 0.2.10 or later can update in the app. Install manually once if you use an older version.",
+  "url": "https://github.com/re-hub-app/re-hub-app.github.io/releases/tag/v0.2.16",
   "published": "2026-12-27",
   "downloads": {
     "macos": {
-      "url": "https://github.com/re-hub-app/re-hub-app.github.io/releases/download/v0.2.15/Re-Hub-0.2.15-macos-universal.dmg",
+      "url": "https://github.com/re-hub-app/re-hub-app.github.io/releases/download/v0.2.16/Re-Hub-0.2.16-macos-universal.dmg",
       "label": "macOS 11+ (Apple silicon and Intel)",
       "size": "25.5 MB"
     },
     "windows": {
-      "url": "https://github.com/re-hub-app/re-hub-app.github.io/releases/download/v0.2.15/Re-Hub-0.2.15-windows-x86_64-setup.exe",
+      "url": "https://github.com/re-hub-app/re-hub-app.github.io/releases/download/v0.2.16/Re-Hub-0.2.16-windows-x86_64-setup.exe",
       "label": "Windows 10 and 11 (x86-64)",
       "size": "21.1 MB"
     },
     "linux-deb": {
-      "url": "https://github.com/re-hub-app/re-hub-app.github.io/releases/download/v0.2.15/re-hub_0.2.15_amd64.deb",
+      "url": "https://github.com/re-hub-app/re-hub-app.github.io/releases/download/v0.2.16/re-hub_0.2.16_amd64.deb",
       "label": "Debian / Ubuntu (.deb, amd64)",
       "size": "12.0 MB"
     },
     "linux-appimage": {
-      "url": "https://github.com/re-hub-app/re-hub-app.github.io/releases/download/v0.2.15/Re-Hub-0.2.15-x86_64.AppImage",
+      "url": "https://github.com/re-hub-app/re-hub-app.github.io/releases/download/v0.2.16/Re-Hub-0.2.16-x86_64.AppImage",
       "label": "Linux AppImage (x86-64)",
       "size": "14.7 MB",
-      "bytes": 14670328,
-      "signature": "7c627d2f72eb48a1c68621cada4d073f52650dd0447e8d3ba591a33ca2cdf82f41a17c01a3d006d3d838337dae4d20d8bc0fdc259536b559fab8222aad511a01"
+      "bytes": 14674424,
+      "signature": "2ebde63b13773248b63513e0a88004833a46ce5afebbd025ef432c0810c95bb6aa7efdc2dce5fd61c5b16b04744b09ca5d87f5ac01e276c70b47f8a636cef407"
     }
   }
 }
