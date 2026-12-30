@@ -13,7 +13,7 @@ optional display text. The top-level `url` supplies the HTTPS release page
 for release notes, all files and `SHA256SUMS.txt`.
 
 There is one row per available platform. The visitor's own platform comes first
-and gets the orange button when it has an installer. Linux lists both formats
+and gets the primary button when it has an installer. Linux lists both formats
 in one row. The version, date and sizes on the page all come from this file, so
 a new release needs no change to the HTML.
 
@@ -61,7 +61,7 @@ release page:
 ```sh
 mkdir -p test/local/active
 cp index.html *.js *.css test/local/active/
-cp -R img fonts licenses test/local/active/
+cp -R media img fonts licenses test/local/active/
 python3 -m http.server 8105 --bind 127.0.0.1 --directory test/local/active
 ```
 

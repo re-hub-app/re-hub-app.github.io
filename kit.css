@@ -1,0 +1,144 @@
+@font-face{font-family:Inter;src:url(fonts/inter.woff2);font-weight:400 600;font-display:swap}
+@font-face{font-family:Lora;src:url(fonts/rehub-serif.woff2);font-weight:400 500;font-display:swap}
+@font-face{font-family:Cascadia;src:url(fonts/rehub-mono.woff2);font-weight:400 600;font-display:swap}
+
+/* Palette and typography follow ResearchHubRust/src/themes.rs. */
+:root, [data-look=light]{
+  --bg:#fff;--surface:#fff;--soft:#eff0f2;--rail:#f6f7f8;--ink:#17181b;--muted:#62656c;--accent:#2360cf;--tint:#e3ecfb;--line:#e2e3e7;
+  --selected:#e4e5e9;--action:#1d1e22;--on:#fff;--good:#167441;--bad:#b82230;--r:12px;--key:8px;--shine:.8;--shadow:rgba(15,25,45,.10);
+  --mono:Cascadia,ui-monospace,monospace;--sans:Inter,system-ui,sans-serif;--title:var(--sans);--weight:500;--tracking:-.038em;--side:234px;--serif:Lora,Georgia,serif;
+  --dim:color-mix(in srgb,var(--ink) 10%,var(--surface));--quiet:color-mix(in srgb,var(--accent) 6%,var(--surface));
+  --shadowline:color-mix(in srgb,var(--ink) 22%,var(--surface));--canvas:color-mix(in srgb,var(--rail) 70%,var(--bg));
+  --focus:color-mix(in srgb,var(--accent) 24%,transparent);
+}
+[data-theme=dark],[data-theme=ink],[data-theme=dusk],[data-theme=terminal]{
+  color-scheme:dark;--shine:.17;--shadow:#0004;--good:#76cd94;--bad:#ff8076;
+}
+[data-theme=dark], [data-look=dark]{
+  --bg:#000;--surface:#111;--soft:#1e1e1e;--rail:#0b0b0b;--ink:#f5f5f5;--muted:#a3a3a3;--accent:#70a5ff;--tint:#14223a;--line:#252525;
+  --selected:#1c1c1c;--action:#f1f3f7;--on:#15171b;
+}
+[data-theme=paper],[data-theme=dusk], [data-look=dusk], [data-look=paper]{--title:Lora,Georgia,serif;--tracking:-.025em;--r:8px;--key:7px}
+[data-theme=paper],[data-theme=ink],[data-theme=dusk],[data-theme=terminal]{--action:var(--accent);--selected:var(--tint);--selectInk:var(--accent)}
+[data-theme=paper], [data-look=paper]{
+  --bg:#fbf7ee;--surface:#fffdf8;--soft:#f6efe3;--rail:#f8f3e9;--ink:#2f2b26;--muted:#6f655a;--accent:#b0481f;--tint:#f3d9cc;--line:#ddd3c3;
+  --bad:#ac3628;--good:#287443;--on:#fffdf8;--selectInk:#953b17;
+}
+[data-theme=ink], [data-look=ink]{
+  --bg:#0f0f0e;--surface:#191918;--soft:#242422;--rail:#141413;--ink:#f1f0ec;--muted:#a3a29b;--accent:#ef6f2e;--tint:#33211a;--line:#2d2d2a;--on:#160a04;
+}
+[data-theme=dusk], [data-look=dusk]{
+  --bg:#232a33;--surface:#2c3440;--soft:#354050;--rail:#272f39;--ink:#e6e8ee;--muted:#adb8c9;--accent:#b9a3e8;--tint:#3c3557;--line:#45505f;--on:#1d1830;
+}
+[data-theme=terminal], [data-look=terminal]{
+  --bg:#020202;--surface:#0a0908;--soft:#1f1d1c;--rail:#070606;--ink:#eee;--muted:#a8a09d;--accent:#ef6f2e;--tint:#2e2c2b;--line:#3d3a39;--on:#160a04;
+  --sans:var(--mono);--r:0px;--key:0px;--tracking:0;
+}
+
+
+/* One palette for the page and the two working app windows. */
+:root, [data-look] {
+  --t-bg:var(--bg); --t-surface:var(--surface); --t-surface2:var(--soft); --t-side:var(--rail);
+  --t-text:var(--ink); --t-muted:var(--muted); --t-accent:var(--accent); --t-soft:var(--tint);
+  --t-line:var(--line); --t-action:var(--action); --t-on:var(--on); --t-select:var(--selected);
+  --t-pick:var(--selectInk,var(--ink)); --t-field:var(--surface); --t-good:var(--good); --t-bad:var(--bad);
+  --t-hover:color-mix(in srgb,var(--ink) 5%,var(--rail)); --t-mark:color-mix(in srgb,var(--accent) 26%,var(--surface));
+  --t-on-accent:var(--on); --t-title:var(--title); --t-title-w:var(--weight); --t-title-s:var(--tracking); --t-r:var(--r);
+  --t-font:var(--sans); --t-read:var(--sans);
+  --t-shadow:0 1px 3px var(--shadow),0 14px 44px var(--shadow);
+}
+[data-theme=dark] { --t-on-accent:#101215 }
+/* Dialog artwork colors from Re-Hub. */
+[data-theme="paper"] {
+   --paint0: #fffefa; --paint1: #eee1ca; --paint2: #c6b397; --paint3: #c9b798; --paint4: #eadbc1;
+   --paint5: #cc6d38; --paint6: #c5b69f; --paint7: #b09c86; --paint8: #fffaf0; --paint9: #c7b599;
+   --paint10: #c3aa8b; --paint11: #a28a6b; --paint12: #baa283; --paint13: #bc4c27; --paint14: #e77646;
+   --paint15: #f4854c; --paint16: #d75a2d; --paint17: #ab3e1b; --paint18: #ffab6a; --paint19: #d65722;
+   --paint20: #ffb283; --paint21: #ee7545; --paint22: #bd4522; --paint23: #8e321a; --paint24: #e88457;
+   --paint25: #ad421f; --paint26: #ffb684; --paint27: #963113; --paint28: #b14926; --paint29: #ffc49a;
+   --paint30: #be5022; --paint31: #a13f1a; --paint32: #ba521d; --paint33: #ffd0a2; --paint34: #fff6dd;
+   --paint35: #ffe2ae; --paint36: #9a5b35; --paint37: #b14117; --paint38: #ffb25e; --paint39: #48433f;
+   --paint40: #392b20; --paint41: #de7439; --paint42: #e8a165; --paint43: #c5936e; --paint44: #6e3718;
+   --paint45: #985929; --paint46: #612f12;
+}
+[data-theme="light"] {
+   --paint0: #ffffff; --paint1: #d6e2f6; --paint2: #96abc8; --paint3: #8da6cd; --paint4: #c3d6f7;
+   --paint5: #2360cf; --paint6: #93a6c1; --paint7: #8398b5; --paint8: #f8fbff; --paint9: #a6b8d4;
+   --paint10: #94a9cd; --paint11: #7588ab; --paint12: #8399bf; --paint13: #244d9f; --paint14: #407de6;
+   --paint15: #649fff; --paint16: #2961c9; --paint17: #193f96; --paint18: #80afff; --paint19: #225bcb;
+   --paint20: #9ec5ff; --paint21: #447dea; --paint22: #1c4da5; --paint23: #123374; --paint24: #5c91ea;
+   --paint25: #184698; --paint26: #9dc3ff; --paint27: #0a3487; --paint28: #224ba4; --paint29: #b7d6ff;
+   --paint30: #254da6; --paint31: #193b80; --paint32: #1444a0; --paint33: #c7dcff; --paint34: #ffffff;
+   --paint35: #f9e0bb; --paint36: #80603f; --paint37: #163e9c; --paint38: #94c2ff; --paint39: #34415e;
+   --paint40: #24283a; --paint41: #316cdd; --paint42: #80a9f2; --paint43: #7394c7; --paint44: #183c7d;
+   --paint45: #344f7f; --paint46: #19376b;
+}
+[data-theme="dark"] {
+   --paint0: #586984; --paint1: #27344a; --paint2: #8ca9d6; --paint3: #99b6e1; --paint4: #758db5;
+   --paint5: #92c1ff; --paint6: #94a9c8; --paint7: #151c2a; --paint8: #556884; --paint9: #8ca3c6;
+   --paint10: #233352; --paint11: #7692bf; --paint12: #8aa5cd; --paint13: #3559b1; --paint14: #638fee;
+   --paint15: #89baff; --paint16: #487bd7; --paint17: #254b9d; --paint18: #93c4ff; --paint19: #386ed8;
+   --paint20: #c5ddff; --paint21: #70a5ff; --paint22: #315fbe; --paint23: #122960; --paint24: #79afff;
+   --paint25: #689aff; --paint26: #b5d4ff; --paint27: #0d358e; --paint28: #416db4; --paint29: #e2f2ff;
+   --paint30: #284da5; --paint31: #4674bc; --paint32: #629bff; --paint33: #e1f2ff; --paint34: #f5faff;
+   --paint35: #f9deb8; --paint36: #b39a86; --paint37: #234d9f; --paint38: #b6d9ff; --paint39: #8e9bb5;
+   --paint40: #161822; --paint41: #70a5ff; --paint42: #b6d5ff; --paint43: #6688ba; --paint44: #000000;
+   --paint45: #000000; --paint46: #000000;
+}
+[data-theme="ink"] {
+   --paint0: #65574e; --paint1: #312c29; --paint2: #b69e86; --paint3: #bba083; --paint4: #95775e;
+   --paint5: #ff9356; --paint6: #bca591; --paint7: #1a1411; --paint8: #625852; --paint9: #9c8876;
+   --paint10: #44352a; --paint11: #886a52; --paint12: #b4987f; --paint13: #c3460d; --paint14: #f97930;
+   --paint15: #ff9552; --paint16: #e95513; --paint17: #9f340c; --paint18: #ffa662; --paint19: #e85914;
+   --paint20: #ffb67d; --paint21: #ef6f2e; --paint22: #bc430c; --paint23: #74220a; --paint24: #ff874b;
+   --paint25: #e06c2c; --paint26: #ffbf89; --paint27: #8d2006; --paint28: #ad3a14; --paint29: #ffd0a8;
+   --paint30: #ae380e; --paint31: #d6612b; --paint32: #e7601b; --paint33: #ffd5b1; --paint34: #fff5e6;
+   --paint35: #f7d1a3; --paint36: #c18b5f; --paint37: #b1370b; --paint38: #ffbe7b; --paint39: #a29488;
+   --paint40: #171210; --paint41: #ef6f2e; --paint42: #ffa765; --paint43: #af7959; --paint44: #000000;
+   --paint45: #000000; --paint46: #050404;
+}
+[data-theme="dusk"] {
+   --paint0: #746588; --paint1: #403958; --paint2: #b6a4d2; --paint3: #bdaada; --paint4: #9585b7;
+   --paint5: #e2c4ff; --paint6: #b9a9d8; --paint7: #272037; --paint8: #70658e; --paint9: #aea1c9;
+   --paint10: #403552; --paint11: #8874af; --paint12: #ab97d1; --paint13: #6950ab; --paint14: #ae8fe3;
+   --paint15: #cbb2f9; --paint16: #9070d2; --paint17: #563d92; --paint18: #d4b6ff; --paint19: #8861cf;
+   --paint20: #e3cdff; --paint21: #b9a3e8; --paint22: #6146a6; --paint23: #38295d; --paint24: #c7b1f6;
+   --paint25: #ac93eb; --paint26: #f0daff; --paint27: #442376; --paint28: #6946aa; --paint29: #f5ebff;
+   --paint30: #654c96; --paint31: #9982cd; --paint32: #9670d9; --paint33: #f8ecff; --paint34: #fff7ff;
+   --paint35: #f4d4bf; --paint36: #cba7a0; --paint37: #613f99; --paint38: #e6d3ff; --paint39: #9d8fbb;
+   --paint40: #201b32; --paint41: #c7abff; --paint42: #e4caff; --paint43: #9c8bbf; --paint44: #120929;
+   --paint45: #120929; --paint46: #100928;
+}
+[data-theme="terminal"] {
+   --paint0: #332b24; --paint1: #121110; --paint2: #ed985b; --paint3: #fda961; --paint4: #8c461c;
+   --paint5: #ff8c38; --paint6: #c7b9a5; --paint7: #000000; --paint8: #262421; --paint9: #c1b4a7;
+   --paint10: #9b460e; --paint11: #eb7028; --paint12: #ef6f2e; --paint13: #c74604; --paint14: #ef6f2e;
+   --paint15: #ff8439; --paint16: #eb5f11; --paint17: #c94b0d; --paint18: #ff9041; --paint19: #df5104;
+   --paint20: #ffb96f; --paint21: #ef6f2e; --paint22: #c34a0d; --paint23: #572405; --paint24: #ffa657;
+   --paint25: #ee7022; --paint26: #ffc887; --paint27: #5f1b00; --paint28: #ab3c0c; --paint29: #ffdd95;
+   --paint30: #9c3307; --paint31: #ef6f2e; --paint32: #ff7c21; --paint33: #ffca7a; --paint34: #211407;
+   --paint35: #f6d6a6; --paint36: #d97536; --paint37: #a42a02; --paint38: #ffb055; --paint39: #b3a695;
+   --paint40: #0c0906; --paint41: #ff803d; --paint42: #ffc165; --paint43: #d67942; --paint44: #000000;
+   --paint45: #000000; --paint46: #000000;
+}
+
+/* The soft reflection and lower rim on the Re-Hub graphite keys. */
+.btn, .app .bt, .app .find-b, .app .new, .app .mark {
+  position:relative; isolation:isolate;
+  --face:var(--soft);--edge:var(--shadowline);--wash:var(--shine);--reflection:var(--shine);
+  border:1px solid var(--edge);border-radius:var(--key);
+  background:radial-gradient(ellipse 63% 39% at 37% 7%,rgb(255 255 255 / var(--wash)),transparent),
+    linear-gradient(color-mix(in srgb,var(--face) 93%,var(--ink)),color-mix(in srgb,var(--face) 60%,var(--surface)) 29%,var(--face) 72%,color-mix(in srgb,var(--face) 95%,var(--ink)) 89%,var(--face));
+  box-shadow:0 .7px 1.1px var(--shadow),0 2.2px 4px -1.5px var(--shadow),inset 0 1px 1px rgb(255 255 255 / var(--shine)),inset 0 -1px 1px rgb(255 255 255 / calc(.4 * var(--shine)));
+}
+:is(.btn, .app .bt, .app .find-b, .app .new)::before{content:"";position:absolute;inset:0;pointer-events:none;z-index:-1;border-radius:inherit;
+  background:radial-gradient(ellipse 29% 15% at var(--glint,31%) 11%,rgb(255 255 255 / var(--reflection)),transparent);filter:blur(.45px)}
+.btn:is(.btn--solid,[aria-selected=true]), .app .bt--do, .app .new, .app .mark{
+  --face:var(--action);--edge:color-mix(in srgb,var(--face) 80%,black);--wash:.19;--reflection:.32;color:var(--on);
+  background:radial-gradient(ellipse 63% 39% at 37% 7%,rgb(255 255 255 / var(--wash)),transparent),linear-gradient(color-mix(in srgb,var(--face) 78%,white),color-mix(in srgb,var(--face) 92%,white) 30%,var(--face) 75%,color-mix(in srgb,var(--face) 94%,white));
+  box-shadow:0 .7px 1px var(--shadow),0 2.5px 5px -2px var(--shadow),inset 0 1px .75px #ffffff4d,inset 0 -1px .75px #ffffff14;
+}
+:is(.btn, .app .bt, .app .find-b, .app .new):hover:not(:disabled){border-color:var(--muted);filter:brightness(1.03)}
+:is(.btn, .app .bt, .app .find-b, .app .new):active:not(:disabled){transform:translateY(1px);box-shadow:inset 0 1.5px 2.4px #12151d25}
+[data-theme=terminal] :is(.btn, .app .bt, .app .find-b, .app .new, .app .mark){background:var(--face);box-shadow:none}
+[data-theme=terminal] :is(.btn, .app .bt, .app .find-b, .app .new, .app .mark)::before{display:none}

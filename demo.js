@@ -10,7 +10,7 @@
   const MOD = MAC ? 'Cmd ' : 'Ctrl ';
   const NAMES = { note: 'Note', chat: 'Chat', source: 'Source', sketch: 'Sketch' };
   const PLURAL = { note: 'Notes', chat: 'Chats', sketch: 'Sketches', source: 'Sources' };
-  const THEMES = [['paper', 'Paper'], ['light', 'Light'], ['ink', 'Ink'], ['dusk', 'Dusk'], ['terminal', 'Terminal']];
+  const THEMES = [['light', 'Light'], ['dark', 'Dark'], ['ink', 'Ink'], ['paper', 'Paper'], ['dusk', 'Dusk'], ['terminal', 'Terminal']];
   const FONTS = [['sans', 'Inter'], ['serif', 'Lora'], ['mono', 'Cascadia Mono']];
   const MONTHS = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
   const apps = [];
@@ -157,14 +157,15 @@
 
   // ---- Settings shared by every window on the page ------------------------------
 
-  const prefs = { theme: root.dataset.theme || 'paper', font: 'sans', size: 17 };
-  function setTheme(name) {
+  const prefs = { theme: root.dataset.theme || 'light', font: 'sans', size: 17 };
+  function setTheme(name, system = false) {
     if (!THEMES.some(theme => theme[0] === name)) return;
     prefs.theme = name;
     root.dataset.theme = name;
+    root.dataset.appearance = system ? 'system' : name;
     document.dispatchEvent(new CustomEvent('rehub:theme', { detail: name }));
     apps.forEach(app => app.refresh());
-    did('look');
+    if (!system) did('look');
   }
   function setReading(change) {
     Object.assign(prefs, change);
@@ -177,6 +178,16 @@
 
   const INLINE = /(`+)(.+?)\1|\[\[([^\]|]+)(?:\|([^\]]*))?\]\]|!?\[([^\]]*)\]\(([^)\s]*)\)|\*\*(.+?)\*\*|\*([^\s*](?:.*?[^\s*])?)\*|(?<![\p{L}\p{N}])_([^\s_](?:.*?[^\s_])?)_(?![\p{L}\p{N}])|~~(.+?)~~|(https?:\/\/[^\s<>)]+)/u;
 
+  // The two views of NEOWISE from the film are bundled with the sample.
+  function comet(alt) {
+    const label = h('span', { class: 'comet__label' }, ic('pencilLine'), 'View sketch');
+    return h('button', { type: 'button', class: 'comet', 'data-key': 'comet', onclick(event) {
+      const showSketch = event.currentTarget.classList.toggle('is-sketch');
+      label.replaceChildren(ic(showSketch ? 'image' : 'pencilLine'), showSketch ? 'View sky' : 'View sketch');
+    } }, h('img', { src: 'media/comet.webp', alt, width: 1920, height: 1080 }),
+    h('img', { class: 'comet__sketch', src: 'media/two-tails.svg', alt: '', loading: 'lazy' }), label);
+  }
+
   // `on.open(item)`, `on.lost(title)`, `on.away(url)` and `on.task(nth, done)`.
   function inline(text, on) {
     const out = [];
@@ -188,7 +199,10 @@
         out.push(h('a', { href: '#demo', class: item ? '' : 'is-lost', title: item ? '' : `No item titled “${title}” yet`, onclick: event => { event.preventDefault(); if (item) on.open(item); else on.lost(title); } }, (m[4] || title).trim()));
       } else if (m[6] !== undefined || m[11] !== undefined) {
         const url = m[6] !== undefined ? m[6] : m[11];
-        if (/^https?:\/\//i.test(url)) out.push(h('a', { href: url, target: '_blank', rel: 'noopener noreferrer', onclick: event => on.away && on.away(url, event) }, m[6] !== undefined ? inline(m[5], on) : url));
+        // Only the bundled illustration can load inline. Imported Markdown
+        // cannot trigger a remote image request or read a local file.
+        if (url === 'media/comet.webp' && m[0].startsWith('![')) out.push(comet(m[5]));
+        else if (/^https?:\/\//i.test(url)) out.push(h('a', { href: url, target: '_blank', rel: 'noopener noreferrer', onclick: event => on.away && on.away(url, event) }, m[6] !== undefined ? inline(m[5], on) : url));
         else out.push(m[5] || url);
       } else if (m[7] !== undefined) out.push(h('strong', null, inline(m[7], on)));
       else if (m[10] !== undefined) out.push(h('s', null, inline(m[10], on)));
@@ -368,6 +382,7 @@
       layout();
       recall(kept, moved);
       if (moved && v.shown) v.shown(app, at, quiet);
+      if (!moved && v.redrawn) v.redrawn(app, at);
       if (moved) document.dispatchEvent(new CustomEvent('rehub:view', { detail: { app, view: at.view } }));
       if (moved && !quiet) app.hint('');
     }
@@ -400,10 +415,10 @@
       side.replaceChildren(
         h('div', { class: 'side__top' }, h('span', { class: 'dots', 'aria-hidden': 'true' }, h('i'), h('i'), h('i')), iconButton('sidebar', app.narrow ? 'Close the sidebar' : 'Hide the sidebar', toggleSide, { 'data-key': 'side' })),
         h('button', { type: 'button', class: 'folderb', 'aria-haspopup': 'menu', 'data-key': 'folder', onclick: event => menu(event.currentTarget, [
-          ['check', 'Shade study', () => {}], ['folder', 'Look at the files', () => app.disk()], ['undo', 'Reset the sample library', resetSample]
-        ]) }, h('span', { class: 'mark' }, ic('asterisk')), h('span', null, h('b', { text: 'Re-Hub' }), h('small', { text: 'Documents/Shade study' })), ic('updown')),
+          ['check', 'ResearchHub', () => {}], ['folder', 'Look at the files', () => app.disk()], ['undo', 'Reset the sample library', resetSample]
+        ]) }, h('span', { class: 'mark' }, ic('asterisk')), h('span', null, h('b', { text: 'Re-Hub' }), h('small', { text: 'Documents/ResearchHub' })), ic('updown')),
         h('div', { class: 'side__go' },
-          h('button', { type: 'button', class: 'find-b', onclick: () => app.palette(), 'data-key': 'search', 'aria-label': 'Search' }, ic('search'), h('span', { text: 'Search' }), kbd(MOD + 'K')),
+          h('button', { type: 'button', class: 'find-b', onclick: () => app.palette(), 'data-key': 'search' }, ic('search'), h('span', { text: 'Search' }), kbd(MOD + 'K')),
           h('span', { class: 'new' }, h('button', { type: 'button', 'aria-label': 'New note', title: 'New note', 'data-key': 'new', onclick: () => app.write('note') }, ic('plus')),
             h('button', { type: 'button', 'aria-label': 'New chat, source or sketch', title: 'More to create', 'aria-haspopup': 'menu', 'data-key': 'newmore', onclick: event => menu(event.currentTarget, [
               ['note', 'New note', () => app.write('note')], ['chat', 'New chat', () => app.write('chat')], ['source', 'New source', () => app.write('source')], ['sketch', 'New sketch', () => go('studio')]
@@ -437,7 +452,8 @@
         main.inert = false;
         layout();
         if (set.closed) set.closed();
-        if (kept.inside) { if (from && from.isConnected && frame.contains(from)) from.focus({ preventScroll: true }); else recall(kept, true); }
+        if (from && from !== document.body && from.isConnected) from.focus({ preventScroll: true });
+        else if (kept.inside) recall(kept, true);
       };
       over.className = 'app__over ' + (set.className || '');
       over.replaceChildren(h('div', { class: 'app__veil', onclick: () => { if (!set.firm) close(); } }), node);
@@ -472,11 +488,17 @@
       box.style.left = Math.max(8, a.right - f.left > f.width - 40 ? a.right - f.left - wide : left) + 'px';
       box.style.top = Math.max(8, below + high > f.height - 8 ? a.top - f.top - high - 4 : below) + 'px';
     }
-    // Buttons are [label, run, class]. The first one has the focus.
+    // Buttons are [label, run, class]. Never focus a destructive default.
     function ask(title, words, buttons, note) {
       const id = 'd' + Math.random().toString(36).slice(2, 8);
-      show(h('div', { class: 'card ask', role: 'alertdialog', 'aria-modal': 'true', 'aria-labelledby': id, 'aria-describedby': id + 'w' }, h('h3', { id, text: title }), h('p', { id: id + 'w', text: words }),
-        h('div', { class: 'ask__go' }, buttons.map((b, i) => h('button', { type: 'button', class: 'bt ' + (b[2] || (i ? '' : 'bt--do')), autofocus: i === 0, onclick: () => { closeAny(); b[1](); } }, b[0]))), note && h('p', { class: 'sm', text: note })));
+      const art = document.createElementNS(SVG, 'svg'), use = document.createElementNS(SVG, 'use');
+      const danger = buttons[0][2] === 'bt--bad';
+      art.setAttribute('aria-hidden', 'true');
+      use.setAttribute('href', danger ? '#rh-art-folder' : '#rh-art-draft');
+      art.append(use);
+      show(h('div', { class: 'card ask', role: 'alertdialog', 'aria-modal': 'true', 'aria-labelledby': id, 'aria-describedby': id + 'w' },
+        iconButton('x', 'Close', closeAny), art, h('h3', { id, text: title }), h('p', { id: id + 'w', text: words }),
+        h('div', { class: 'ask__go' }, buttons.map((b, i) => h('button', { type: 'button', class: 'bt ' + (b[2] || (i ? '' : 'bt--do')), autofocus: i === (danger ? 1 : 0), onclick: () => { closeAny(); b[1](); } }, b[0]))), note && h('p', { class: 'sm', text: note })));
     }
     function panel(title, body, className) {
       const id = 'p' + Math.random().toString(36).slice(2, 8);
@@ -493,10 +515,16 @@
     // ---- Things every view can ask for
 
     function resetSample() {
-      const run = () => { trail = []; recent = []; at = { view: 'home' }; app.dirty = null; apps.forEach(other => other.clear()); lib.reset(); toast('The sample library is back to how it was'); };
-      if (app.dirty) ask('Reset the sample library?', 'What you wrote or drew in this page goes away.', [['Reset', run], ['Cancel', () => {}]]); else run();
+      const run = () => { lib.reset(); apps.forEach(other => other.clear()); toast('The sample library has been restored.'); };
+      ask('Reset the sample library?', 'This removes your edits and imported files from both demo windows. Your original files stay on your computer.', [['Reset demo', run, 'bt--bad'], ['Cancel', () => {}]]);
     }
-    app.clear = () => { trail = []; recent = []; at = { view: 'home' }; app.dirty = null; app.hint(''); render(true, { still: true }); };
+    app.clear = () => {
+      closeAny();
+      if (views[at.view].close) views[at.view].close(app, at);
+      trail = []; recent = []; folds = {}; drawer = false; sideOpen = true;
+      at = Object.assign({}, options.start); app.dirty = null; app.hint('');
+      render(true, { still: true });
+    };
     app.write = (kind, title) => go('editor', { kind: kind || 'note', title });
     function trashItem(item) {
       const entry = lib.trash(item.path);
@@ -523,7 +551,7 @@
         if (dir !== folder) list.append(h('li', { class: 'disk__dir' }, ic('folder'), folder = dir));
         list.append(h('li', null, h('button', { type: 'button', 'data-path': file.path, onclick: () => pick(file), text: file.path.split('/').pop() })));
       });
-      panel('Documents/Shade study', h('div', { class: 'disk' }, list, body), 'panel--wide');
+      panel('Documents/ResearchHub', h('div', { class: 'disk' }, list, body), 'panel--wide');
       pick(files().find(file => file.path === path) || files().find(file => file.path.startsWith('notes/')) || files()[0]);
     };
     app.export = item => { const out = lib.export(item.path); toast(`Exported to ${out.path} with ${some(out.linked, 'linked item')}`, 'Show file', () => app.disk(out.path)); };

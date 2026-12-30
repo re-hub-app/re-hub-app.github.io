@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en" data-theme="paper">
+<html lang="en" data-theme="light">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -8,115 +8,331 @@
 <link rel="canonical" href="https://re-hub-app.github.io/">
 <link rel="icon" href="img/icon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="img/icon-128.png">
-<meta name="color-scheme" content="dark">
-<meta name="theme-color" content="#0a0a09">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#ffffff">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Re-Hub">
-<meta property="og:title" content="Keep your research. Keep the files.">
+<meta property="og:title" content="Your research, in one folder.">
 <meta property="og:description" content="A desktop app for notes, saved AI chats, sources and sketches, stored as plain files in a folder you choose.">
 <meta property="og:url" content="https://re-hub-app.github.io/">
 <meta property="og:image" content="https://re-hub-app.github.io/img/social.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="The Re-Hub reader showing a research note, under the words Keep your research. Keep the files.">
+<meta property="og:image:alt" content="Re-Hub showing a research note about Comet NEOWISE.">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="preload" href="fonts/inter.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="styles.css?v=demo">
+<link rel="preload" href="media/comet.webp" as="image">
+<link rel="stylesheet" href="styles.css">
 <link rel="stylesheet" href="demo.css">
-<script>document.documentElement.classList.add('js');try{if(localStorage.getItem('rehub-motion')==='off')document.documentElement.classList.add('motion-off')}catch(e){}</script>
+<link rel="stylesheet" href="kit.css">
+<script>
+  (() => {
+    const root = document.documentElement;
+    root.classList.add('js');
+    let appearance;
+    try {
+      if (localStorage.getItem('rehub-motion') === 'off') root.classList.add('motion-off');
+      appearance = localStorage.getItem('rehub-theme');
+    } catch (_) {}
+    root.dataset.appearance = /^(light|dark|ink|paper|dusk|terminal)$/.test(appearance) ? appearance : 'system';
+    root.dataset.theme = root.dataset.appearance === 'system'
+      ? (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light') : appearance;
+  })();
+</script>
 </head>
 <body id="top">
 <a class="skip" href="#main">Skip to content</a>
-<svg class="sprite" aria-hidden="true" focusable="false"><symbol id="i-list" viewBox="0 0 256 256"><path d="M224,128a8,8,0,0,1-8,8H40a8,8,0,0,1,0-16H216A8,8,0,0,1,224,128ZM40,72H216a8,8,0,0,0,0-16H40a8,8,0,0,0,0,16ZM216,184H40a8,8,0,0,0,0,16H216a8,8,0,0,0,0-16Z"/></symbol><symbol id="i-magnifying-glass" viewBox="0 0 256 256"><path d="M229.66,218.34l-50.07-50.06a88.11,88.11,0,1,0-11.31,11.31l50.06,50.07a8,8,0,0,0,11.32-11.32ZM40,112a72,72,0,1,1,72,72A72.08,72.08,0,0,1,40,112Z"/></symbol><symbol id="i-file-text" viewBox="0 0 256 256"><path d="M213.66,82.34l-56-56A8,8,0,0,0,152,24H56A16,16,0,0,0,40,40V216a16,16,0,0,0,16,16H200a16,16,0,0,0,16-16V88A8,8,0,0,0,213.66,82.34ZM160,51.31,188.69,80H160ZM200,216H56V40h88V88a8,8,0,0,0,8,8h48V216Zm-32-80a8,8,0,0,1-8,8H96a8,8,0,0,1,0-16h64A8,8,0,0,1,168,136Zm0,32a8,8,0,0,1-8,8H96a8,8,0,0,1,0-16h64A8,8,0,0,1,168,168Z"/></symbol><symbol id="i-chat-circle" viewBox="0 0 256 256"><path d="M128,24A104,104,0,0,0,36.18,176.88L24.83,210.93a16,16,0,0,0,20.24,20.24l34.05-11.35A104,104,0,1,0,128,24Zm0,192a87.87,87.87,0,0,1-44.06-11.81,8,8,0,0,0-6.54-.67L40,216,52.47,178.6a8,8,0,0,0-.66-6.54A88,88,0,1,1,128,216Z"/></symbol><symbol id="i-link-simple" viewBox="0 0 256 256"><path d="M165.66,90.34a8,8,0,0,1,0,11.32l-64,64a8,8,0,0,1-11.32-11.32l64-64A8,8,0,0,1,165.66,90.34ZM215.6,40.4a56,56,0,0,0-79.2,0L106.34,70.45a8,8,0,0,0,11.32,11.32l30.06-30a40,40,0,0,1,56.57,56.56l-30.07,30.06a8,8,0,0,0,11.31,11.32L215.6,119.6a56,56,0,0,0,0-79.2ZM138.34,174.22l-30.06,30.06a40,40,0,1,1-56.56-56.57l30.05-30.05a8,8,0,0,0-11.32-11.32L40.4,136.4a56,56,0,0,0,79.2,79.2l30.06-30.07a8,8,0,0,0-11.32-11.31Z"/></symbol><symbol id="i-folder" viewBox="0 0 256 256"><path d="M216,72H131.31L104,44.69A15.86,15.86,0,0,0,92.69,40H40A16,16,0,0,0,24,56V200.62A15.4,15.4,0,0,0,39.38,216H216.89A15.13,15.13,0,0,0,232,200.89V88A16,16,0,0,0,216,72ZM40,56H92.69l16,16H40ZM216,200H40V88H216Z"/></symbol><symbol id="i-download-simple" viewBox="0 0 256 256"><path d="M224,144v64a8,8,0,0,1-8,8H40a8,8,0,0,1-8-8V144a8,8,0,0,1,16,0v56H208V144a8,8,0,0,1,16,0Zm-101.66,5.66a8,8,0,0,0,11.32,0l40-40a8,8,0,0,0-11.32-11.32L136,124.69V32a8,8,0,0,0-16,0v92.69L93.66,98.34a8,8,0,0,0-11.32,11.32Z"/></symbol><symbol id="i-shield-warning" viewBox="0 0 256 256"><path d="M120,136V96a8,8,0,0,1,16,0v40a8,8,0,0,1-16,0Zm8,48a12,12,0,1,0-12-12A12,12,0,0,0,128,184ZM224,56v56c0,52.72-25.52,84.67-46.93,102.19-23.06,18.86-46,25.27-47,25.53a8,8,0,0,1-4.2,0c-1-.26-23.91-6.67-47-25.53C57.52,196.67,32,164.72,32,112V56A16,16,0,0,1,48,40H208A16,16,0,0,1,224,56Zm-16,0L48,56l0,56c0,37.3,13.82,67.51,41.07,89.81A128.25,128.25,0,0,0,128,223.62a129.3,129.3,0,0,0,39.41-22.2C194.34,179.16,208,149.07,208,112Z"/></symbol></svg>
+<svg class="sprite" aria-hidden="true" focusable="false">
+  <symbol id="i-list" viewBox="0 0 256 256"><path d="M224,128a8,8,0,0,1-8,8H40a8,8,0,0,1,0-16H216A8,8,0,0,1,224,128ZM40,72H216a8,8,0,0,0,0-16H40a8,8,0,0,0,0,16ZM216,184H40a8,8,0,0,0,0,16H216a8,8,0,0,0,0-16Z"/></symbol>
+  <symbol id="i-magnifying-glass" viewBox="0 0 256 256"><path d="M229.66,218.34l-50.07-50.06a88.11,88.11,0,1,0-11.31,11.31l50.06,50.07a8,8,0,0,0,11.32-11.32ZM40,112a72,72,0,1,1,72,72A72.08,72.08,0,0,1,40,112Z"/></symbol>
+  <symbol id="i-file-text" viewBox="0 0 256 256"><path d="M213.66,82.34l-56-56A8,8,0,0,0,152,24H56A16,16,0,0,0,40,40V216a16,16,0,0,0,16,16H200a16,16,0,0,0,16-16V88A8,8,0,0,0,213.66,82.34ZM160,51.31,188.69,80H160ZM200,216H56V40h88V88a8,8,0,0,0,8,8h48V216Zm-32-80a8,8,0,0,1-8,8H96a8,8,0,0,1,0-16h64A8,8,0,0,1,168,136Zm0,32a8,8,0,0,1-8,8H96a8,8,0,0,1,0-16h64A8,8,0,0,1,168,168Z"/></symbol>
+  <symbol id="i-chat-circle" viewBox="0 0 256 256"><path d="M128,24A104,104,0,0,0,36.18,176.88L24.83,210.93a16,16,0,0,0,20.24,20.24l34.05-11.35A104,104,0,1,0,128,24Zm0,192a87.87,87.87,0,0,1-44.06-11.81,8,8,0,0,0-6.54-.67L40,216,52.47,178.6a8,8,0,0,0-.66-6.54A88,88,0,1,1,128,216Z"/></symbol>
+  <symbol id="i-link-simple" viewBox="0 0 256 256"><path d="M165.66,90.34a8,8,0,0,1,0,11.32l-64,64a8,8,0,0,1-11.32-11.32l64-64A8,8,0,0,1,165.66,90.34ZM215.6,40.4a56,56,0,0,0-79.2,0L106.34,70.45a8,8,0,0,0,11.32,11.32l30.06-30a40,40,0,0,1,56.57,56.56l-30.07,30.06a8,8,0,0,0,11.31,11.32L215.6,119.6a56,56,0,0,0,0-79.2ZM138.34,174.22l-30.06,30.06a40,40,0,1,1-56.56-56.57l30.05-30.05a8,8,0,0,0-11.32-11.32L40.4,136.4a56,56,0,0,0,79.2,79.2l30.06-30.07a8,8,0,0,0-11.32-11.31Z"/></symbol>
+  <symbol id="i-folder" viewBox="0 0 256 256"><path d="M216,72H131.31L104,44.69A15.86,15.86,0,0,0,92.69,40H40A16,16,0,0,0,24,56V200.62A15.4,15.4,0,0,0,39.38,216H216.89A15.13,15.13,0,0,0,232,200.89V88A16,16,0,0,0,216,72ZM40,56H92.69l16,16H40ZM216,200H40V88H216Z"/></symbol>
+  <symbol id="i-download-simple" viewBox="0 0 256 256"><path d="M224,144v64a8,8,0,0,1-8,8H40a8,8,0,0,1-8-8V144a8,8,0,0,1,16,0v56H208V144a8,8,0,0,1,16,0Zm-101.66,5.66a8,8,0,0,0,11.32,0l40-40a8,8,0,0,0-11.32-11.32L136,124.69V32a8,8,0,0,0-16,0v92.69L93.66,98.34a8,8,0,0,0-11.32,11.32Z"/></symbol>
+  <symbol id="i-shield-warning" viewBox="0 0 256 256"><path d="M120,136V96a8,8,0,0,1,16,0v40a8,8,0,0,1-16,0Zm8,48a12,12,0,1,0-12-12A12,12,0,0,0,128,184ZM224,56v56c0,52.72-25.52,84.67-46.93,102.19-23.06,18.86-46,25.27-47,25.53a8,8,0,0,1-4.2,0c-1-.26-23.91-6.67-47-25.53C57.52,196.67,32,164.72,32,112V56A16,16,0,0,1,48,40H208A16,16,0,0,1,224,56Zm-16,0L48,56l0,56c0,37.3,13.82,67.51,41.07,89.81A128.25,128.25,0,0,0,128,223.62a129.3,129.3,0,0,0,39.41-22.2C194.34,179.16,208,149.07,208,112Z"/></symbol>
+  <symbol id="i-star" viewBox="0 0 28 28"><path d="M14 3v22M4.5 8.5l19 11m0-11-19 11" fill="none" stroke="currentColor" stroke-width="4.7" stroke-linecap="round"/></symbol>
+  <symbol id="i-play" viewBox="0 0 20 20"><path d="M4 3.8c0-1.4 1.4-2.2 2.6-1.5l10.2 6.2c1.1.7 1.1 2.3 0 3L6.6 17.7C5.4 18.4 4 17.6 4 16.2z"/></symbol>
+  <symbol id="i-sun" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round"><circle cx="12" cy="12" r="4.4"/><path d="M12 1v2.2M12 20.8V23M1 12h2.2m17.6 0H23M4.2 4.2l1.6 1.6m12.4 12.4 1.6 1.6m0-15.6-1.6 1.6M5.8 18.2l-1.6 1.6"/></g></symbol>
+  <symbol id="i-moon" viewBox="0 0 24 24"><path d="M20.7 15.1A9 9 0 0 1 9 3.3a9 9 0 1 0 11.7 11.8Z" stroke="currentColor" fill="none" stroke-width="1.7"/></symbol>
+  <symbol id="i-down" viewBox="0 0 16 16"><path d="m4 6 4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-close" viewBox="0 0 24 24"><path d="m6 6 12 12M6 18 18 6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></symbol>
+  <defs>
+
+ <linearGradient id="rh-vellum" x2=".2" y2="1"><stop stop-color="var(--paint0)"/><stop offset="1" stop-color="var(--paint1)"/></linearGradient>
+ <linearGradient id="rh-red" x2="1" y2=".2"><stop stop-color="var(--paint13)"/><stop offset=".16" stop-color="var(--paint14)"/><stop offset=".42" stop-color="var(--paint15)"/><stop offset=".8" stop-color="var(--paint16)"/><stop offset="1" stop-color="var(--paint17)"/></linearGradient>
+ <linearGradient id="rh-flap" x2=".15" y2="1"><stop stop-color="var(--paint18)"/><stop offset="1" stop-color="var(--paint19)"/></linearGradient>
+ <linearGradient id="rh-lip" x2="0" y2="1"><stop stop-color="var(--paint20)"/><stop offset=".48" stop-color="var(--paint21)"/><stop offset="1" stop-color="var(--paint22)"/></linearGradient>
+ <radialGradient id="rh-shade"><stop stop-color="var(--paint44)" stop-opacity=".27"/><stop offset="1" stop-color="var(--paint45)" stop-opacity="0"/></radialGradient>
+ <filter id="rh-depth" x="-35%" y="-30%" width="180%" height="180%"><feDropShadow dx=".5" dy="2" stdDeviation="1.4" flood-color="var(--paint46)" flood-opacity=".21"/></filter>
+ <g id="rh-paper"><path d="M2 0h34l10 10v46q0 2-2 2H2q-2 0-2-2V2q0-2 2-2Z" fill="url(#rh-vellum)" stroke="var(--paint2)" stroke-width=".8"/>
+ <path d="M36 0v9q0 2 2 2h8" stroke="var(--paint3)" fill="var(--paint4)"/>
+ <path d="M8 12h14" stroke="var(--paint5)" stroke-width="2.4" stroke-linecap="round"/>
+ <path d="M8 20h29M8 26h26M8 32h29M8 38h22M8 44h26" stroke="var(--paint6)" stroke-width="1.5" stroke-linecap="round"/></g>
+ <path id="rh-spark" d="M0-8Q.6-.8 6.4 0 .6.7 0 8-.7.7-6.4 0-.6-.8 0-8" fill="var(--paint41)"/>
+ <g id="rh-keycap"><rect y="2" width="12" height="12" rx="3" fill="var(--paint7)"/><rect width="12" height="12" rx="3" fill="var(--paint8)" stroke="var(--paint9)" stroke-width=".7"/></g>
+ <g id="rh-key-k"><rect y="2" width="12" height="12" rx="3" fill="var(--paint7)"/><rect width="12" height="12" rx="3" fill="url(#rh-lip)" stroke="var(--paint9)" stroke-width=".7"/></g>
+ <g id="rh-spacebar"><rect y="2" width="57" height="12" rx="3" fill="var(--paint7)"/><rect width="57" height="12" rx="3" fill="var(--paint8)" stroke="var(--paint9)" stroke-width=".7"/></g>
+<g id="rh-decor">
+ <ellipse cx="106" cy="109" rx="73" ry="10" fill="url(#rh-shade)"/>
+ <path d="M16 79q14 8 27-2c14-12-8-18-8-5 0 8 12 15 28 11M154 68c15-1 34-18 25-23-9-6-16 19 20 17" fill="none" stroke="var(--paint43)" stroke-dasharray="2.6 4" stroke-width="1.15" stroke-linecap="round"/>
+ <use href="#rh-spark" transform="translate(49 38)"/><use href="#rh-spark" transform="translate(164 24) scale(.68)"/>
+ <use href="#rh-spark" transform="translate(177 87) scale(.85)"/><circle cx="57" cy="26" r="1.6" fill="var(--paint42)"/><circle cx="184" cy="77" r="1.6" fill="var(--paint42)"/>
+</g>
+<!-- The same enamel and folded-paper palette as Re-Hub's dialog sheet. -->
+<linearGradient id="rh-case" x2="0" y2="1">
+ <stop stop-color="var(--paint0)"/><stop offset=".55" stop-color="var(--paint1)"/><stop offset="1" stop-color="var(--paint4)"/>
+</linearGradient>
+<linearGradient id="rh-shackle"><stop stop-color="var(--paint7)"/><stop offset=".12" stop-color="var(--paint0)"/><stop offset=".53" stop-color="var(--paint1)"/><stop offset=".84" stop-color="var(--paint0)"/><stop offset="1" stop-color="var(--paint7)"/></linearGradient>
+<linearGradient id="rh-enamel" x2=".12" y2="1">
+ <stop stop-color="var(--paint20)"/><stop offset=".26" stop-color="var(--paint15)"/><stop offset=".75" stop-color="var(--paint19)"/><stop offset="1" stop-color="var(--paint22)"/>
+</linearGradient>
+<g id="rh-trail">
+ <ellipse cx="155" cy="153" rx="98" ry="12" fill="url(#rh-shade)"/>
+ <path d="M5 96C28 110 64 98 60 81C55 61 29 84 56 101C71 111 89 107 101 104M220 107C252 111 288 72 272 61C254 49 244 94 306 82" stroke="var(--paint43)" stroke-width="1.7" stroke-dasharray="4 6" fill="none" stroke-linecap="round"/>
+ <use href="#rh-spark" transform="translate(70 45) scale(1.5)"/><use href="#rh-spark" transform="translate(235 27) scale(.92)"/>
+ <use href="#rh-spark" transform="translate(261 128) scale(1.15)"/><use href="#rh-spark" transform="translate(86 133) scale(.7)"/>
+ <circle cx="88" cy="31" r="2.5" fill="var(--paint42)"/><circle cx="275" cy="114" r="2.1" fill="var(--paint42)"/>
+</g>
+<g id="rh-drive">
+ <rect width="125" height="27" rx="9" y="4" fill="var(--paint10)" stroke="var(--paint11)" stroke-width="1.3"/>
+ <rect width="125" height="27" rx="9" fill="url(#rh-case)" stroke="var(--paint12)" stroke-width="1.3"/>
+ <path d="M6 4Q7 2 12 2H115" fill="none" stroke="var(--paint0)" stroke-linecap="round"/>
+ <circle cx="14" cy="14" r="4.5" fill="var(--paint7)"/><circle cx="14" cy="13.5" r="3.4" fill="#50c48d"/><circle cx="13" cy="12.3" r="1.15" fill="#fff" opacity=".85"/>
+ <path d="M27 14H54M87 11v6m7-6v6m7-6v6m7-6v6" stroke="var(--paint11)" stroke-width="3.3" stroke-linecap="round"/>
+</g>
+<g id="rh-racks">
+ <use href="#rh-drive" x="93" y="117"/>
+ <rect x="100" width="111" y="103" height="17" rx="6" fill="var(--paint11)"/>
+ <use href="#rh-drive" x="93" y="86"/>
+</g>
+<symbol id="rh-art-lock" viewBox="0 0 310 170">
+ <use href="#rh-trail"/>
+ <g filter="url(#rh-depth)" transform="rotate(-6 155 90)">
+  <use href="#rh-racks"/>
+  <g fill="none"><path id="rh-arch" d="M131 56V39a24 24 0 0 1 48 0V56" stroke="var(--paint11)" stroke-width="14"/>
+   <path d="M131 56V39a24 24 0 0 1 48 0V56" stroke="url(#rh-shackle)" stroke-width="10.5"/>
+   <path d="M130 43V38q2-21 23-24" stroke="var(--paint0)" stroke-linecap="round" stroke-width="2"/></g>
+  <rect x="112" y="46" width="86" height="59" rx="13" fill="var(--paint30)" stroke="var(--paint31)" stroke-width="1.5"/>
+  <rect x="112" y="42" width="86" height="59" rx="13" fill="url(#rh-enamel)" stroke="var(--paint32)" stroke-width="1.6"/>
+  <path d="M115 54q2-9 12-9h53" stroke="var(--paint33)" stroke-width="2.4" fill="none" stroke-linecap="round"/>
+  <path d="M151 73a9 9 0 1 1 8 0l2 12h-12Z" fill="var(--paint34)" stroke="var(--paint25)" stroke-width="1.1"/>
+ </g>
+</symbol>
+<symbol id="rh-art-folder" viewBox="0 0 212 122">
+ <use href="#rh-decor"/>
+ <g filter="url(#rh-depth)" transform="rotate(-5 106 69)">
+ <path d="M54 39q0-6 6-6h26l9 9h58q5 0 5 6v49q0 6-6 6H60q-6 0-6-6Z" fill="var(--paint30)" stroke="var(--paint31)"/>
+ <use class="sheet-back" href="#rh-paper" transform="translate(70 20) rotate(-6) scale(1.36)" filter="url(#rh-depth)"/>
+ <use class="sheet-front" href="#rh-paper" transform="translate(91 10) rotate(11) scale(1.32)" filter="url(#rh-depth)"/>
+ <path d="M52 58q-1-6 5-6h100q6 0 5 6l-5 40q0 6-6 6H61q-6 0-6-6Z" fill="url(#rh-flap)" stroke="var(--paint32)"/>
+ <path d="M56 53h102" stroke="var(--paint33)" stroke-width="1.5"/>
+ <path d="M106 66v24M96 72l20 12m0-12L96 84" stroke="var(--paint34)" stroke-width="4.5" stroke-linecap="round"/>
+ </g></symbol>
+<symbol id="rh-art-draft" viewBox="0 0 212 122">
+ <use href="#rh-decor"/>
+ <g filter="url(#rh-depth)">
+ <use href="#rh-paper" transform="translate(63 20) rotate(-10 31 41) scale(1.45)"/>
+ <use href="#rh-paper" transform="translate(78 16) rotate(7 32 42) scale(1.48)" filter="url(#rh-depth)"/>
+ <g transform="translate(145 24) rotate(34)" filter="url(#rh-depth)">
+ <path d="M0 3Q0 0 3 0h8q3 0 3 3v70L7 88 0 73Z" fill="var(--paint35)" stroke="var(--paint36)"/>
+ <path d="M0 10h14v63l-4-2-3 2-3-2-4 2Z" fill="url(#rh-red)"/><path fill="var(--paint37)" d="M10 10h4v63l-4-2Z"/>
+ <path d="M1 10h3v61l-3 1Z" fill="var(--paint38)"/><rect y="7" width="14" height="7" fill="var(--paint39)"/><path d="M4 82h6l-3 6Z" fill="var(--paint40)"/>
+ </g></g></symbol>
+<symbol id="rh-art-keys" viewBox="0 0 212 122">
+ <use href="#rh-decor"/>
+ <g filter="url(#rh-depth)" transform="rotate(-8 106 63)">
+ <rect x="55" y="30" width="102" height="70" rx="10" fill="var(--paint10)" stroke="var(--paint11)"/>
+ <rect x="55" y="26" width="102" height="70" rx="10" fill="url(#rh-vellum)" stroke="var(--paint12)"/>
+  <use href="#rh-keycap" x="62" y="33"/>
+  <use href="#rh-keycap" x="77" y="33"/>
+  <use href="#rh-keycap" x="92" y="33"/>
+  <use href="#rh-keycap" x="107" y="33"/>
+  <use href="#rh-keycap" x="122" y="33"/>
+  <use href="#rh-keycap" x="137" y="33"/>
+  <use href="#rh-keycap" x="62" y="48"/>
+  <use href="#rh-keycap" x="77" y="48"/>
+  <use href="#rh-keycap" x="92" y="48"/>
+  <use href="#rh-keycap" x="107" y="48"/>
+  <use href="#rh-keycap" x="122" y="48"/>
+  <use href="#rh-keycap" x="137" y="48"/>
+  <use href="#rh-keycap" x="62" y="63"/>
+  <use href="#rh-keycap" x="77" y="63"/>
+  <use href="#rh-keycap" x="92" y="63"/>
+  <use href="#rh-key-k" x="107" y="63"/>
+  <use href="#rh-keycap" x="122" y="63"/>
+  <use href="#rh-keycap" x="137" y="63"/>
+  <use href="#rh-spacebar" x="62" y="78"/>
+  <use href="#rh-keycap" x="122" y="78"/>
+  <use href="#rh-keycap" x="137" y="78"/>
+ <path d="M111 66v6m4-6-4 3 4 3" stroke="white" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+ </g></symbol>
+ </defs>
+</svg>
 
 <header class="nav">
   <div class="wrap nav__in">
-    <a class="brand" href="#top" aria-label="Re-Hub, back to top"><img src="img/icon.svg" width="36" height="36" alt="">Re-Hub</a>
+    <a class="brand" href="#top" aria-label="Re-Hub, back to top"><svg class="i" aria-hidden="true"><use href="#i-star"/></svg>Re-Hub</a>
     <nav class="nav__links" aria-label="Sections">
-      <a href="#demo">Try it</a>
-      <a href="#agents">How it works</a>
-      <a href="#features">Search</a>
-      <a href="#workflow">The app</a>
+      <a href="#demo"><span class="js-only">Live demo</span><span class="static-only">Preview</span></a>
+      <a href="#features">Features</a>
+      <a href="#agents">AI agents</a>
       <a href="#files">Your files</a>
+      <a href="#faq">FAQ</a>
     </nav>
-    <a class="btn btn--quiet nav__get" href="#status">Download</a>
-    <details class="menu">
-      <summary aria-label="Menu"><svg class="i"><use href="#i-list"/></svg></summary>
-      <nav aria-label="Sections">
-        <a href="#demo">Try it</a>
-        <a href="#agents">How it works</a>
-        <a href="#features">Search</a>
-        <a href="#workflow">The app</a>
-        <a href="#files">Your files</a>
-        <a href="#status">Download</a>
-      </nav>
-    </details>
+    <div class="nav__actions">
+      <details class="appearance js-only">
+        <summary aria-label="Appearance" title="Appearance">
+          <svg class="i" aria-hidden="true"><use href="#i-sun"/></svg>
+          <svg class="i moon" aria-hidden="true"><use href="#i-moon"/></svg>
+          <svg class="i chevron" aria-hidden="true"><use href="#i-down"/></svg>
+        </summary>
+        <div role="radiogroup" aria-label="Appearance" id="appearance"></div>
+      </details>
+      <a class="btn btn--solid nav__get" href="#status">Download</a>
+      <details class="menu">
+        <summary aria-label="Menu"><svg class="i" aria-hidden="true"><use href="#i-list"/></svg></summary>
+        <nav aria-label="Mobile sections">
+          <a href="#demo"><span class="js-only">Live demo</span><span class="static-only">Preview</span></a>
+          <a href="#features">Features</a>
+          <a href="#agents">AI agents</a>
+          <a href="#files">Your files</a>
+          <a href="#faq">FAQ</a>
+        </nav>
+      </details>
+    </div>
   </div>
 </header>
 
 <main id="main">
-
-<section class="hero">
-  <div class="col">
-    <p class="badge rise"><span class="badge__dot"></span><span data-version-badge>For macOS, Windows and Linux</span></p>
-    <h1 class="rise" style="--d:1">Keep your research. <span>Keep the files.</span></h1>
-    <p class="lede rise" style="--d:2">Re-Hub is a desktop app for notes, saved AI chats, sources and sketches. Everything it saves is a plain file in a folder you choose.</p>
-    <div class="cta rise" style="--d:3">
-      <a class="btn btn--solid" href="#status" data-hero-get>Get Re-Hub</a>
-      <a class="btn btn--ghost" href="#demo"><span class="js-only">Try it on this page</span><span data-still>See what it looks like</span></a>
-    </div>
-    <p class="fine rise" style="--d:3" data-hero-note>No account and no server.</p>
-  </div>
-
-  <div class="wrap stage rise" id="demo" style="--d:4">
-    <h2 class="sr">Try Re-Hub here</h2>
-    <div class="tries js-only" role="group" aria-label="Things to try in the window below">
-      <button type="button" data-try="find"><i></i>Find a sentence</button>
-      <button type="button" data-try="link"><i></i>Follow a link</button>
-      <button type="button" data-try="tick"><i></i>Tick off a question</button>
-      <button type="button" data-try="write"><i></i>Write a note</button>
-      <button type="button" data-try="draw"><i></i>Draw something</button>
-      <button type="button" data-try="look"><i></i>Change the look</button>
-    </div>
-    <div class="demo" data-window="hero" role="img" aria-label="The Re-Hub reader. A sidebar has search, the pages of the app, and the pinned and recent items. The open note is titled Plant for the 3 pm walk."><!--still--><div class="app is-still" data-view="reader" inert=""><div class="app__side"><div class="side__top"><span class="dots"><i></i><i></i><i></i></span><button class="ib"><svg viewBox="0 0 256 256" class="ic"><path d="M216,40H40A16,16,0,0,0,24,56V200a16,16,0,0,0,16,16H216a16,16,0,0,0,16-16V56A16,16,0,0,0,216,40ZM40,56H80V200H40ZM216,200H96V56H216V200Z"></path></svg></button></div><button class="folderb"><span class="mark"><svg viewBox="0 0 256 256" class="ic"><path d="M214.86,180.12a8,8,0,0,1-11,2.74L136,142.13V216a8,8,0,0,1-16,0V142.13L52.12,182.86a8,8,0,1,1-8.23-13.72L112.45,128,43.89,86.86a8,8,0,1,1,8.23-13.72L120,113.87V40a8,8,0,0,1,16,0v73.87l67.88-40.73a8,8,0,1,1,8.23,13.72L143.55,128l68.56,41.14A8,8,0,0,1,214.86,180.12Z"></path></svg></span><span><b>Re-Hub</b><small>Documents/Shade study</small></span><svg viewBox="0 0 256 256" class="ic"><path d="M181.66,170.34a8,8,0,0,1,0,11.32l-48,48a8,8,0,0,1-11.32,0l-48-48a8,8,0,0,1,11.32-11.32L128,212.69l42.34-42.35A8,8,0,0,1,181.66,170.34Zm-96-84.68L128,43.31l42.34,42.35a8,8,0,0,0,11.32-11.32l-48-48a8,8,0,0,0-11.32,0l-48,48A8,8,0,0,0,85.66,85.66Z"></path></svg></button><div class="side__go"><button class="find-b"><svg viewBox="0 0 256 256" class="ic"><path d="M229.66,218.34l-50.07-50.06a88.11,88.11,0,1,0-11.31,11.31l50.06,50.07a8,8,0,0,0,11.32-11.32ZM40,112a72,72,0,1,1,72,72A72.08,72.08,0,0,1,40,112Z"></path></svg><span>Search</span><kbd>Cmd K</kbd></button><span class="new"><button><svg viewBox="0 0 256 256" class="ic"><path d="M224,128a8,8,0,0,1-8,8H136v80a8,8,0,0,1-16,0V136H40a8,8,0,0,1,0-16h80V40a8,8,0,0,1,16,0v80h80A8,8,0,0,1,224,128Z"></path></svg></button><button><svg viewBox="0 0 256 256" class="ic ic--s"><path d="M213.66,101.66l-80,80a8,8,0,0,1-11.32,0l-80-80A8,8,0,0,1,53.66,90.34L128,164.69l74.34-74.35a8,8,0,0,1,11.32,11.32Z"></path></svg></button></span></div><nav class="side__nav"><button class="row"><svg viewBox="0 0 256 256" class="ic"><path d="M219.31,108.68l-80-80a16,16,0,0,0-22.62,0l-80,80A15.87,15.87,0,0,0,32,120v96a8,8,0,0,0,8,8h64a8,8,0,0,0,8-8V160h32v56a8,8,0,0,0,8,8h64a8,8,0,0,0,8-8V120A15.87,15.87,0,0,0,219.31,108.68ZM208,208H160V152a8,8,0,0,0-8-8H104a8,8,0,0,0-8,8v56H48V120l80-80,80,80Z"></path></svg><span>Home</span></button><button class="row"><svg viewBox="0 0 256 256" class="ic"><path d="M231.65,194.55,198.46,36.75a16,16,0,0,0-19-12.39L132.65,34.42a16.08,16.08,0,0,0-12.3,19l33.19,157.8A16,16,0,0,0,169.16,224a16.25,16.25,0,0,0,3.38-.36l46.81-10.06A16.09,16.09,0,0,0,231.65,194.55ZM136,50.15c0-.06,0-.09,0-.09l46.8-10,3.33,15.87L139.33,66Zm6.62,31.47,46.82-10.05,3.34,15.9L146,97.53Zm6.64,31.57,46.82-10.06,13.3,63.24-46.82,10.06ZM216,197.94l-46.8,10-3.33-15.87L212.67,182,216,197.85C216,197.91,216,197.94,216,197.94ZM104,32H56A16,16,0,0,0,40,48V208a16,16,0,0,0,16,16h48a16,16,0,0,0,16-16V48A16,16,0,0,0,104,32ZM56,48h48V64H56Zm0,32h48v96H56Zm48,128H56V192h48v16Z"></path></svg><span>Library</span><small>10</small></button><button class="row"><svg viewBox="0 0 256 256" class="ic"><path d="M224,88H175.4l8.47-46.57a8,8,0,0,0-15.74-2.86l-9,49.43H111.4l8.47-46.57a8,8,0,0,0-15.74-2.86L95.14,88H48a8,8,0,0,0,0,16H92.23L83.5,152H32a8,8,0,0,0,0,16H80.6l-8.47,46.57a8,8,0,0,0,6.44,9.3A7.79,7.79,0,0,0,80,224a8,8,0,0,0,7.86-6.57l9-49.43H144.6l-8.47,46.57a8,8,0,0,0,6.44,9.3A7.79,7.79,0,0,0,144,224a8,8,0,0,0,7.86-6.57l9-49.43H208a8,8,0,0,0,0-16H163.77l8.73-48H224a8,8,0,0,0,0-16Zm-76.5,64H99.77l8.73-48h47.73Z"></path></svg><span>Topics</span></button><button class="row"><svg viewBox="0 0 256 256" class="ic"><path d="M227.32,73.37,182.63,28.69a16,16,0,0,0-22.63,0L36.69,152A15.86,15.86,0,0,0,32,163.31V208a16,16,0,0,0,16,16H216a8,8,0,0,0,0-16H115.32l112-112A16,16,0,0,0,227.32,73.37ZM136,75.31,152.69,92,68,176.69,51.31,160ZM48,208V179.31L76.69,208Zm48-3.31L79.32,188,164,103.31,180.69,120Zm96-96L147.32,64l24-24L216,84.69Z"></path></svg><span>Sketchbook</span></button><button class="row"><svg viewBox="0 0 256 256" class="ic"><path d="M192,96c0,28.51-24.47,52.11-56,55.56V160a8,8,0,0,1-16,0V144a8,8,0,0,1,8-8c26.47,0,48-17.94,48-40s-21.53-40-48-40S80,73.94,80,96a8,8,0,0,1-16,0c0-30.88,28.71-56,64-56S192,65.12,192,96Zm-64,96a16,16,0,1,0,16,16A16,16,0,0,0,128,192Z"></path></svg><span>Open questions</span><small>3</small></button><button class="fold">Pinned<svg viewBox="0 0 256 256" class="ic ic--s"><path d="M213.66,101.66l-80,80a8,8,0,0,1-11.32,0l-80-80A8,8,0,0,1,53.66,90.34L128,164.69l74.34-74.35a8,8,0,0,1,11.32,11.32Z"></path></svg></button><button class="row is-on"><svg viewBox="0 0 256 256" class="ic"><path d="M213.66,82.34l-56-56A8,8,0,0,0,152,24H56A16,16,0,0,0,40,40V216a16,16,0,0,0,16,16H200a16,16,0,0,0,16-16V88A8,8,0,0,0,213.66,82.34ZM160,51.31,188.69,80H160ZM200,216H56V40h88V88a8,8,0,0,0,8,8h48V216Zm-32-80a8,8,0,0,1-8,8H96a8,8,0,0,1,0-16h64A8,8,0,0,1,168,136Zm0,32a8,8,0,0,1-8,8H96a8,8,0,0,1,0-16h64A8,8,0,0,1,168,168Z"></path></svg><span>Plant for the 3 pm walk</span></button><button class="row"><svg viewBox="0 0 256 256" class="ic"><path d="M165.66,90.34a8,8,0,0,1,0,11.32l-64,64a8,8,0,0,1-11.32-11.32l64-64A8,8,0,0,1,165.66,90.34ZM215.6,40.4a56,56,0,0,0-79.2,0L106.34,70.45a8,8,0,0,0,11.32,11.32l30.06-30a40,40,0,0,1,56.57,56.56l-30.07,30.06a8,8,0,0,0,11.31,11.32L215.6,119.6a56,56,0,0,0,0-79.2ZM138.34,174.22l-30.06,30.06a40,40,0,1,1-56.56-56.57l30.05-30.05a8,8,0,0,0-11.32-11.32L40.4,136.4a56,56,0,0,0,79.2,79.2l30.06-30.07a8,8,0,0,0-11.32-11.31Z"></path></svg><span>Canopy survey, 14 streets</span></button></nav><div class="side__foot"><span class="ok">Local files</span><button class="ib"><svg viewBox="0 0 256 256" class="ic"><path d="M216,48H176V40a24,24,0,0,0-24-24H104A24,24,0,0,0,80,40v8H40a8,8,0,0,0,0,16h8V208a16,16,0,0,0,16,16H192a16,16,0,0,0,16-16V64h8a8,8,0,0,0,0-16ZM96,40a8,8,0,0,1,8-8h48a8,8,0,0,1,8,8v8H96Zm96,168H64V64H192ZM112,104v64a8,8,0,0,1-16,0V104a8,8,0,0,1,16,0Zm48,0v64a8,8,0,0,1-16,0V104a8,8,0,0,1,16,0Z"></path></svg></button><button class="ib"><svg viewBox="0 0 256 256" class="ic"><path d="M200.77,53.89A103.27,103.27,0,0,0,128,24h-1.07A104,104,0,0,0,24,128c0,43,26.58,79.06,69.36,94.17A32,32,0,0,0,136,192a16,16,0,0,1,16-16h46.21a31.81,31.81,0,0,0,31.2-24.88,104.43,104.43,0,0,0,2.59-24A103.28,103.28,0,0,0,200.77,53.89Zm13,93.71A15.89,15.89,0,0,1,198.21,160H152a32,32,0,0,0-32,32,16,16,0,0,1-21.31,15.07C62.49,194.3,40,164,40,128a88,88,0,0,1,87.09-88h.9a88.35,88.35,0,0,1,88,87.25A88.86,88.86,0,0,1,213.81,147.6ZM140,76a12,12,0,1,1-12-12A12,12,0,0,1,140,76ZM96,100A12,12,0,1,1,84,88,12,12,0,0,1,96,100Zm0,56a12,12,0,1,1-12-12A12,12,0,0,1,96,156Zm88-56a12,12,0,1,1-12-12A12,12,0,0,1,184,100Z"></path></svg></button><button class="ib"><svg viewBox="0 0 256 256" class="ic"><path d="M128,80a48,48,0,1,0,48,48A48.05,48.05,0,0,0,128,80Zm0,80a32,32,0,1,1,32-32A32,32,0,0,1,128,160Zm109.94-52.79a8,8,0,0,0-3.89-5.4l-29.83-17-.12-33.62a8,8,0,0,0-2.83-6.08,111.91,111.91,0,0,0-36.72-20.67,8,8,0,0,0-6.46.59L128,41.85,97.88,25a8,8,0,0,0-6.47-.6A112.1,112.1,0,0,0,54.73,45.15a8,8,0,0,0-2.83,6.07l-.15,33.65-29.83,17a8,8,0,0,0-3.89,5.4,106.47,106.47,0,0,0,0,41.56,8,8,0,0,0,3.89,5.4l29.83,17,.12,33.62a8,8,0,0,0,2.83,6.08,111.91,111.91,0,0,0,36.72,20.67,8,8,0,0,0,6.46-.59L128,214.15,158.12,231a7.91,7.91,0,0,0,3.9,1,8.09,8.09,0,0,0,2.57-.42,112.1,112.1,0,0,0,36.68-20.73,8,8,0,0,0,2.83-6.07l.15-33.65,29.83-17a8,8,0,0,0,3.89-5.4A106.47,106.47,0,0,0,237.94,107.21Zm-15,34.91-28.57,16.25a8,8,0,0,0-3,3c-.58,1-1.19,2.06-1.81,3.06a7.94,7.94,0,0,0-1.22,4.21l-.15,32.25a95.89,95.89,0,0,1-25.37,14.3L134,199.13a8,8,0,0,0-3.91-1h-.19c-1.21,0-2.43,0-3.64,0a8.08,8.08,0,0,0-4.1,1l-28.84,16.1A96,96,0,0,1,67.88,201l-.11-32.2a8,8,0,0,0-1.22-4.22c-.62-1-1.23-2-1.8-3.06a8.09,8.09,0,0,0-3-3.06l-28.6-16.29a90.49,90.49,0,0,1,0-28.26L61.67,97.63a8,8,0,0,0,3-3c.58-1,1.19-2.06,1.81-3.06a7.94,7.94,0,0,0,1.22-4.21l.15-32.25a95.89,95.89,0,0,1,25.37-14.3L122,56.87a8,8,0,0,0,4.1,1c1.21,0,2.43,0,3.64,0a8.08,8.08,0,0,0,4.1-1l28.84-16.1A96,96,0,0,1,188.12,55l.11,32.2a8,8,0,0,0,1.22,4.22c.62,1,1.23,2,1.8,3.06a8.09,8.09,0,0,0,3,3.06l28.6,16.29A90.49,90.49,0,0,1,222.9,142.12Z"></path></svg></button></div></div><div class="app__main"><div class="app__top"><span class="dots"><i></i><i></i><i></i></span><button class="ib"><svg viewBox="0 0 256 256" class="ic"><path d="M224,128a8,8,0,0,1-8,8H59.31l58.35,58.34a8,8,0,0,1-11.32,11.32l-72-72a8,8,0,0,1,0-11.32l72-72a8,8,0,0,1,11.32,11.32L59.31,120H216A8,8,0,0,1,224,128Z"></path></svg></button><nav class="crumbs"><button>Home</button><svg viewBox="0 0 256 256" class="ic ic--s"><path d="M181.66,133.66l-80,80a8,8,0,0,1-11.32-11.32L164.69,128,90.34,53.66a8,8,0,0,1,11.32-11.32l80,80A8,8,0,0,1,181.66,133.66Z"></path></svg><span>Plant for the 3 pm walk</span></nav><div class="tools"><span class="progress">0% · 1 min left</span><button class="ib"><svg viewBox="0 0 256 256" class="ic"><path d="M227.31,73.37,182.63,28.68a16,16,0,0,0-22.63,0L36.69,152A15.86,15.86,0,0,0,32,163.31V208a16,16,0,0,0,16,16H92.69A15.86,15.86,0,0,0,104,219.31L227.31,96a16,16,0,0,0,0-22.63ZM92.69,208H48V163.31l88-88L180.69,120ZM192,108.68,147.31,64l24-24L216,84.68Z"></path></svg></button><button class="ib"><svg viewBox="0 0 256 256" class="ic"><path d="M53.92,34.62A8,8,0,1,0,42.08,45.38L67.37,73.2A69.82,69.82,0,0,0,38,87.63a16,16,0,0,0-1.29,23.78L85,159.71,42.34,202.34a8,8,0,0,0,11.32,11.32L96.29,171l48.29,48.29A16,16,0,0,0,155.9,224c.38,0,.75,0,1.13,0a15.93,15.93,0,0,0,11.64-6.33,89.75,89.75,0,0,0,11.58-20.27l21.84,24a8,8,0,1,0,11.84-10.76ZM155.9,208,48,100.08C58.23,91.83,69.2,87.72,80.66,87.81l87.16,95.88C165.59,193.56,160.24,202.23,155.9,208Zm79.42-104-44.64,44.79a8,8,0,1,1-11.33-11.3L224,92.7,163.32,32,122.1,73.35a8,8,0,0,1-11.33-11.29L152,20.7a16,16,0,0,1,22.63,0l60.69,60.68A16,16,0,0,1,235.32,104Z"></path></svg></button><button class="ib"><svg viewBox="0 0 256 256" class="ic"><path d="M232,64a32,32,0,1,0-40,31v17a8,8,0,0,1-8,8H96a23.84,23.84,0,0,0-8,1.38V95a32,32,0,1,0-16,0v66a32,32,0,1,0,16,0V144a8,8,0,0,1,8-8h88a24,24,0,0,0,24-24V95A32.06,32.06,0,0,0,232,64ZM64,64A16,16,0,1,1,80,80,16,16,0,0,1,64,64ZM96,192a16,16,0,1,1-16-16A16,16,0,0,1,96,192ZM200,80a16,16,0,1,1,16-16A16,16,0,0,1,200,80Z"></path></svg></button><button class="ib"><svg viewBox="0 0 256 256" class="ic"><path d="M216,48V96a8,8,0,0,1-16,0V67.31l-50.34,50.35a8,8,0,0,1-11.32-11.32L188.69,56H160a8,8,0,0,1,0-16h48A8,8,0,0,1,216,48ZM106.34,138.34,56,188.69V160a8,8,0,0,0-16,0v48a8,8,0,0,0,8,8H96a8,8,0,0,0,0-16H67.31l50.35-50.34a8,8,0,0,0-11.32-11.32Z"></path></svg></button><button class="ib"><svg viewBox="0 0 256 256" class="ic"><path d="M216,32H88a8,8,0,0,0-8,8V80H40a8,8,0,0,0-8,8V216a8,8,0,0,0,8,8H168a8,8,0,0,0,8-8V176h40a8,8,0,0,0,8-8V40A8,8,0,0,0,216,32ZM160,208H48V96H160Zm48-48H176V88a8,8,0,0,0-8-8H96V48H208Z"></path></svg></button><button class="ib"><svg viewBox="0 0 256 256" class="ic"><path d="M245,110.64A16,16,0,0,0,232,104H216V88a16,16,0,0,0-16-16H130.67L102.94,51.2a16.14,16.14,0,0,0-9.6-3.2H40A16,16,0,0,0,24,64V208h0a8,8,0,0,0,8,8H211.1a8,8,0,0,0,7.59-5.47l28.49-85.47A16.05,16.05,0,0,0,245,110.64ZM93.34,64,123.2,86.4A8,8,0,0,0,128,88h72v16H69.77a16,16,0,0,0-15.18,10.94L40,158.7V64Zm112,136H43.1l26.67-80H232Z"></path></svg></button><button class="ib"><svg viewBox="0 0 256 256" class="ic"><path d="M216,48H176V40a24,24,0,0,0-24-24H104A24,24,0,0,0,80,40v8H40a8,8,0,0,0,0,16h8V208a16,16,0,0,0,16,16H192a16,16,0,0,0,16-16V64h8a8,8,0,0,0,0-16ZM96,40a8,8,0,0,1,8-8h48a8,8,0,0,1,8,8v8H96Zm96,168H64V64H192ZM112,104v64a8,8,0,0,1-16,0V104a8,8,0,0,1,16,0Zm48,0v64a8,8,0,0,1-16,0V104a8,8,0,0,1,16,0Z"></path></svg></button></div></div><div class="app__bar" hidden=""></div><div class="app__view v-reader"><article class="doc"><header class="doc__top"><p class="doc__facts"><span class="kind"><svg viewBox="0 0 256 256" class="ic"><path d="M213.66,82.34l-56-56A8,8,0,0,0,152,24H56A16,16,0,0,0,40,40V216a16,16,0,0,0,16,16H200a16,16,0,0,0,16-16V88A8,8,0,0,0,213.66,82.34ZM160,51.31,188.69,80H160ZM200,216H56V40h88V88a8,8,0,0,0,8,8h48V216Zm-32-80a8,8,0,0,1-8,8H96a8,8,0,0,1,0-16h64A8,8,0,0,1,168,136Zm0,32a8,8,0,0,1-8,8H96a8,8,0,0,1,0-16h64A8,8,0,0,1,168,168Z"></path></svg>Note</span><span>Pinned  ·  Dec 9, 2026  ·  1 min read  ·  137 words</span></p><h3 class="doc__t">Plant for the 3 pm walk</h3><p class="doc__tags"><button class="tag">#shade</button><button class="tag">#streets</button><button class="tag">#argument</button></p></header><div class="md"><p data-line="0">Most planting plans count trees. This note argues for counting <strong>shaded minutes</strong> on the walk people already take.</p><h4 data-line="2" class="h2">The claim</h4><p data-line="4">A row of trees on the west side of a street shades the pavement when school ends. The same row on the east side shades parked cars. See <a class="">Canopy survey, 14 streets</a> for the positions.</p><blockquote data-line="6">Shade is a timetable, not a quantity.</blockquote><h4 data-line="8" class="h2">What supports it</h4><ul><li data-line="10">People cross the road to reach shade, even when it adds distance: <a class="">Walking speed and heat</a></li><li data-line="11">Two short gaps feel worse than one long one: <a class="">What counts as shade</a></li><li data-line="12">The loop between planting and walking is drawn in <a class="">Shade loop</a></li></ul><h4 data-line="14" class="h2">Open questions</h4><ul><li class="task is-done" data-line="16"><button class="tick"><svg viewBox="0 0 256 256" class="ic"><path d="M229.66,77.66l-128,128a8,8,0,0,1-11.32,0l-56-56a8,8,0,0,1,11.32-11.32L96,188.69,218.34,66.34a8,8,0,0,1,11.32,11.32Z"></path></svg></button><span>Can one person walk all 14 streets at 3 pm? — Yes, in two afternoons</span></li><li class="task" data-line="17"><button class="tick"><svg viewBox="0 0 256 256" class="ic"><path d="M229.66,77.66l-128,128a8,8,0,0,1-11.32,0l-56-56a8,8,0,0,1,11.32-11.32L96,188.69,218.34,66.34a8,8,0,0,1,11.32,11.32Z"></path></svg></button><span>Does the walk hold up on a cloudy day?</span></li><li class="task" data-line="18"><button class="tick"><svg viewBox="0 0 256 256" class="ic"><path d="M229.66,77.66l-128,128a8,8,0,0,1-11.32,0l-56-56a8,8,0,0,1,11.32-11.32L96,188.69,218.34,66.34a8,8,0,0,1,11.32,11.32Z"></path></svg></button><span>When do pupils actually leave school?</span></li></ul></div><section class="srcs"><h4>Sources</h4><ol><li><a>Canopy survey, 14 streets</a><span>, tree positions and crown width</span><code>https://example.org/canopy-survey</code></li><li><a>Walking speed and heat</a><span>, when people cross the road</span><code>https://example.org/walking-heat</code></li></ol></section><section class="card backs"><header><h4>Backlinks</h4><small>3</small></header><button class="back"><svg viewBox="0 0 256 256" class="ic"><path d="M128,24A104,104,0,0,0,36.18,176.88L24.83,210.93a16,16,0,0,0,20.24,20.24l34.05-11.35A104,104,0,1,0,128,24Zm0,192a87.87,87.87,0,0,1-44.06-11.81,8,8,0,0,0-6.54-.67L40,216,52.47,178.6a8,8,0,0,0-.66-6.54A88,88,0,1,1,128,216Z"></path></svg><span>Arguing with the draft</span><small>10 Dec</small></button><button class="back"><svg viewBox="0 0 256 256" class="ic"><path d="M213.66,82.34l-56-56A8,8,0,0,0,152,24H56A16,16,0,0,0,40,40V216a16,16,0,0,0,16,16H200a16,16,0,0,0,16-16V88A8,8,0,0,0,213.66,82.34ZM160,51.31,188.69,80H160ZM200,216H56V40h88V88a8,8,0,0,0,8,8h48V216Zm-32-80a8,8,0,0,1-8,8H96a8,8,0,0,1,0-16h64A8,8,0,0,1,168,136Zm0,32a8,8,0,0,1-8,8H96a8,8,0,0,1,0-16h64A8,8,0,0,1,168,168Z"></path></svg><span>What counts as shade</span><small>5 Dec</small></button><button class="back"><svg viewBox="0 0 256 256" class="ic"><path d="M128,24A104,104,0,0,0,36.18,176.88L24.83,210.93a16,16,0,0,0,20.24,20.24l34.05-11.35A104,104,0,1,0,128,24Zm0,192a87.87,87.87,0,0,1-44.06-11.81,8,8,0,0,0-6.54-.67L40,216,52.47,178.6a8,8,0,0,0-.66-6.54A88,88,0,1,1,128,216Z"></path></svg><span>How should I sample the streets?</span><small>1 Dec</small></button></section><nav class="steps"><button class="step step--prev"><small>Previous</small><span>Arguing with the draft</span></button><button class="step step--next"><small>Next</small><span>Two Sides Of A Street</span></button></nav></article></div></div></div><!--/still--></div>
-    <div class="stage__foot js-only">
-      <div class="themes" role="radiogroup" aria-label="App theme">
-        <button type="button" role="radio" aria-checked="true" data-set-theme="paper"><i></i>Paper</button>
-        <button type="button" role="radio" aria-checked="false" data-set-theme="light"><i></i>Light</button>
-        <button type="button" role="radio" aria-checked="false" data-set-theme="ink"><i></i>Ink</button>
-        <button type="button" role="radio" aria-checked="false" data-set-theme="dusk"><i></i>Dusk</button>
-        <button type="button" role="radio" aria-checked="false" data-set-theme="terminal"><i></i>Terminal</button>
+  <section class="hero" aria-labelledby="title">
+    <div class="intro">
+      <canvas class="wave" aria-hidden="true"></canvas>
+      <a class="hero-art" href="#files" aria-label="Explore the research folder">
+        <svg class="illustration" aria-hidden="true"><use href="#rh-art-folder"/></svg>
+      </a>
+      <h1 id="title"><span>Your research,</span> <span>in one folder.</span></h1>
+      <p class="lede">Re-Hub keeps your notes, sources, AI chats and sketches together as plain files on your computer.</p>
+      <div class="cta">
+        <a class="btn btn--solid" href="#status" data-download><svg class="i" aria-hidden="true"><use href="#i-download-simple"/></svg><span data-hero-get>Download Re-Hub</span></a>
+        <a class="btn" href="media/rehub.mp4" data-play><svg class="i" aria-hidden="true"><use href="#i-play"/></svg>Watch demo <span class="duration">0:48</span></a>
       </div>
-      <p class="fine" role="status" data-tries-count>Six things to try</p>
-      <button type="button" class="again-b" data-start-over>Start over</button>
+      <p class="platforms"><a href="#status" data-version-badge>For macOS, Windows and Linux</a></p>
     </div>
-    <p class="fine stage__note"><span class="js-only">This window is Re-Hub, rebuilt for this page with a <span class="nowrap">made-up</span> sample library. Click around, or drop your own Markdown files on it. Nothing leaves this page, and a reload puts the sample back.</span><span data-still>This is the app’s reader, redrawn for this page, with a <span class="nowrap">made-up</span> sample library. With scripts on, the window works.</span></p>
-  </div>
-</section>
 
-<section class="sec" id="agents">
-  <div class="col">
-    <h2>One file, <span>four ways in.</span></h2>
-    <p class="lede">The app, your disk, a terminal and an AI agent all read the same file. <span class="js-only">Change it in one, and the other three follow.</span><span data-still>Follow the lit sentence.</span></p>
-  </div>
-  <div class="wrap">
-    <p class="ways__say js-only" role="status" data-ways-say>Try the button under the file, or type in it yourself.</p>
-    <div class="ways" data-ways>
-      <article class="way way--app">
-        <h3>In the app</h3>
-        <div class="note">
-          <p class="note__t">The claim</p>
-          <p>A row of trees on the west side of a street shades the pavement when school ends. <mark class="lit">The same row on the east side shades parked cars.</mark> See <u>Canopy survey, 14 streets</u> for the positions.</p>
-          <blockquote>Shade is a timetable, not a quantity.</blockquote>
-          <p class="note__t note__t--next">What supports it</p>
-          <ul>
-            <li>People cross the road to reach shade, even when it adds distance: <u>Walking speed and heat</u></li>
-          </ul>
+    <div class="wrap stage" id="demo">
+      <h2 class="sr">Try the Re-Hub reader</h2>
+      <div class="demo" data-window="hero">
+        <picture>
+          <source media="(prefers-color-scheme: dark) and (max-width: 760px)" srcset="media/pnight.webp">
+          <source media="(prefers-color-scheme: dark)" srcset="media/night.webp">
+          <source media="(max-width: 760px)" srcset="media/pfinal.webp">
+          <img src="media/final.webp" width="2560" height="1504" loading="lazy" alt="Re-Hub’s Comet NEOWISE note with a link to the NASA photo and a sketch of the comet.">
+        </picture>
+      </div>
+      <div class="stage__foot js-only">
+        <h3><i class="led"></i>Live demo</h3>
+        <p>Explore the sample library. Your edits stay in this tab.</p>
+        <span role="status" data-tries-count>6 things to try</span>
+        <button type="button" class="word" data-start-over>Reset demo</button>
+      </div>
+      <div class="tries js-only" role="group" aria-label="Things to try in the demo">
+        <button type="button" data-try="find"><i></i>Find a sentence</button>
+        <button type="button" data-try="link"><i></i>Follow a link</button>
+        <button type="button" data-try="tick"><i></i>Answer a question</button>
+        <button type="button" data-try="write"><i></i>Write a note</button>
+        <button type="button" data-try="draw"><i></i>Make a sketch</button>
+        <button type="button" data-try="look"><i></i>Change theme</button>
+      </div>
+    </div>
+  </section>
+
+  <section class="wrap section" id="features">
+    <div class="split search">
+      <div class="copy">
+        <svg class="illustration" aria-hidden="true"><use href="#rh-art-keys"/></svg>
+        <h2>Find the line you remember.</h2>
+        <p>Search across titles, tags and full text. Put a phrase in quotes or narrow the results to one kind of file.</p>
+        <p class="js-only">Open a result to read it in the workspace below.</p>
+      </div>
+      <div class="find" data-find>
+        <form class="find__bar js-only" role="search">
+          <svg class="i"><use href="#i-magnifying-glass"/></svg>
+          <input type="search" id="q" aria-label="Search the sample library" placeholder="Search titles, text and #tags" value="shade #streets" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="search">
+          <output for="q" data-find-count aria-live="polite"></output>
+        </form>
+        <div class="find__try js-only" role="group" aria-label="Example searches">
+          <button type="button" data-q="shade #streets">shade #streets</button>
+          <button type="button" data-q="&quot;parked cars&quot;">"parked cars"</button>
+          <button type="button" data-q="type:source crown">type:source crown</button>
+          <button type="button" data-q="is:pinned">is:pinned</button>
         </div>
-      </article>
-      <article class="way" data-look="ink">
-        <h3>On your disk</h3>
-        <pre tabindex="0" aria-label="The note as a Markdown file"><b>notes/2026-12-09-plant-for-the-3-pm-walk.md</b>
+        <ol class="hits" data-hits>
+          <li><div class="hit"><svg class="i"><use href="#i-file-text"/></svg><span><span class="hits__t">Plant for the 3 pm walk</span><span class="hits__s">…count trees. This note argues for counting <mark>shade</mark>d minutes on the walk people already take. The claim A row of trees on the west side of a street <mark>shade</mark>s the pavement…</span></span><span class="hits__m">Note</span></div></li>
+          <li><div class="hit"><svg class="i"><use href="#i-link-simple"/></svg><span><span class="hits__t">Planting on narrow pavements</span><span class="hits__s">…more than pavement width A tall narrow crown <mark>shade</mark>s the opposite side</span></span><span class="hits__m">Source</span></div></li>
+          <li><div class="hit"><svg class="i"><use href="#i-chat-circle"/></svg><span><span class="hits__t">How should I sample the <mark>streets</mark>?</span><span class="hits__s">…Busy <mark>streets</mark> tell you about demand, not about <mark>shade</mark>. Pick pairs: two <mark>streets</mark> with similar width, one planted and one bare. Me: And the time of day? Assistant: Fix one…</span></span><span class="hits__m">Chat</span></div></li>
+        </ol>
+      </div>
+    </div>
+    <div id="workflow">
+      <h2>From first source to final draft.</h2>
+      <div class="modes" data-modes>
+        <div class="tabs js-only" role="tablist" aria-label="What the app does">
+          <button type="button" class="btn" role="tab" id="t-topics" aria-controls="work" aria-selected="true" data-mode="topics">Topics</button>
+          <button type="button" class="btn" role="tab" id="t-collect" aria-controls="work" aria-selected="false" data-mode="collect">Collect</button>
+          <button type="button" class="btn" role="tab" id="t-read" aria-controls="work" aria-selected="false" data-mode="read">Read</button>
+          <button type="button" class="btn" role="tab" id="t-write" aria-controls="work" aria-selected="false" data-mode="write">Write</button>
+          <button type="button" class="btn" role="tab" id="t-sketch" aria-controls="work" aria-selected="false" data-mode="sketch">Sketch</button>
+        </div>
+        <div id="work">
+          <p class="mode__say" data-mode-say="topics"><strong>Topics.</strong> Each tag shows how many items share it. Choose a tag to see the notes, chats and sources it connects.</p>
+          <p class="mode__say" data-mode-say="collect"><strong>Collect.</strong> Notes, saved chats, sources and sketches share one list. Drop files into the window<span class="js-only"> or <button type="button" class="word" data-bring>choose files</button></span>.</p>
+          <p class="mode__say" data-mode-say="read"><strong>Read.</strong> Focus mode gives a note the whole window, with an outline beside it and auto-scroll when you want your hands free.</p>
+          <p class="mode__say" data-mode-say="write"><strong>Write.</strong> Plain Markdown with a live preview. Drafts save themselves, and typing two opening brackets links to another item.</p>
+          <p class="mode__say" data-mode-say="sketch"><strong>Sketch.</strong> Draw with pen, shapes, arrows and text, or type a small flowchart. Every drawing is saved as an SVG image.</p>
+          <div class="demo js-only" data-window="work"></div>
+        </div>
+        <ul class="keys" aria-label="Keyboard shortcuts">
+          <li data-run="palette"><kbd data-mod="K">Ctrl K</kbd> Find or run anything</li>
+          <li data-run="note"><kbd data-mod="N">Ctrl N</kbd> New note</li>
+          <li data-run="sketch"><kbd data-mod="D">Ctrl D</kbd> New sketch</li>
+          <li data-run="search"><kbd>/</kbd> Search the library</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="wrap section" id="agents">
+    <div class="split">
+      <div class="copy">
+        <h2>Pick up where the last chat ended.</h2>
+        <p>In the film, Codex links a note to a NASA photo. Claude reads it in a new chat and spots a missing detail in the sketch.</p>
+        <p>Connect an agent to your folder with <code>researchhub mcp</code>. Add <code>--read-only</code> to let it read your files without changing them.</p>
+      </div>
+      <a class="film" href="media/rehub.mp4" data-play>
+        <img src="media/cover.webp" width="1920" height="1080" fetchpriority="low" alt="Re-Hub. Two agents. One research folder.">
+        <span><svg class="i" aria-hidden="true"><use href="#i-play"/></svg><b class="sr">Watch demo</b> 0:48</span>
+      </a>
+    </div>
+    <details class="lab">
+      <summary>Try one note in the app, a Markdown file, a terminal and an AI agent <svg class="i" aria-hidden="true"><use href="#i-down"/></svg></summary>
+      <p class="ways__say js-only" role="status" data-ways-say>Edit the Markdown file or run a command. All four views share the same sample note.</p>
+      <div class="ways" data-ways>
+        <article class="way way--app">
+          <h3>In the app</h3>
+          <div class="note">
+            <p class="note__t">The claim</p>
+            <p>A row of trees on the west side of a street shades the pavement when school ends. <mark class="lit">The same row on the east side shades parked cars.</mark> See <u>Canopy survey, 14 streets</u> for the positions.</p>
+            <blockquote>Shade is a timetable, not a quantity.</blockquote>
+            <p class="note__t note__t--next">What supports it</p>
+            <ul>
+              <li>People cross the road to reach shade, even when it adds distance: <u>Walking speed and heat</u></li>
+            </ul>
+          </div>
+        </article>
+        <article class="way">
+          <h3>On your disk</h3>
+          <pre tabindex="0" aria-label="The note as a Markdown file"><b>notes/2026-12-09-plant-for-the-3-pm-walk.md</b>
 
 ---
 title: Plant for the 3 pm walk
@@ -127,90 +343,36 @@ tags: [shade, streets, argument]
 ## The claim
 
 A row of trees on the west side of a street shades the pavement when school ends. <mark class="lit">The same row on the east side shades parked cars.</mark> See [[Canopy survey, 14 streets]] for the positions.</pre>
-      </article>
-      <article class="way">
-        <h3>In a terminal</h3>
-        <pre tabindex="0" aria-label="A search from the command line"><b>$ researchhub search '"parked cars"'</b>
+        </article>
+        <article class="way">
+          <h3>In a terminal</h3>
+          <pre tabindex="0" aria-label="A search from the command line"><b>$ researchhub search '"parked cars"'</b>
 
 [  16] notes/2026-12-09-plant-for-the-3-pm-walk.md  Plant for the 3 pm walk
        …ends. <mark class="lit">The same row on the east side shades parked cars.</mark> See Canopy survey, 14 streets for the positions. Shade is a timetable, not a quantity. What supports it -…</pre>
-      </article>
-      <article class="way">
-        <h3>In an AI agent</h3>
-        <pre tabindex="0" aria-label="A tool call from an AI agent"><b>rh_read</b>
+        </article>
+        <article class="way">
+          <h3>In an AI agent</h3>
+          <pre tabindex="0" aria-label="A tool call from an AI agent"><b>rh_read</b>
 { "path": "notes/2026-12-09-plant-for-the-3-pm-walk.md" }
 
 <i>…</i>
 A row of trees on the west side of a street shades the pavement when school ends. <mark class="lit">The same row on the east side shades parked cars.</mark> See [[Canopy survey, 14 streets]] for the positions.
 <i>…</i></pre>
-      </article>
-    </div>
-    <p class="after">Agents connect through <code>researchhub mcp</code>, a small server that runs on your own computer. Add <code>--read-only</code> and an agent can look but not write.</p>
-  </div>
-</section>
-
-<section class="sec" id="features">
-  <div class="col">
-    <h2>Find the sentence, <span>not just the note.</span></h2>
-    <p class="lede">Search reads titles, tags and full text, and shows the line it found.<span class="js-only"> It follows the app’s own rules here, and a result opens in the window further down.</span></p>
-  </div>
-  <div class="col">
-    <div class="find" data-find>
-      <form class="find__bar js-only" role="search">
-        <svg class="i"><use href="#i-magnifying-glass"/></svg>
-        <input type="search" id="q" aria-label="Search the sample library" placeholder="Search titles, text and #tags" value="shade #streets" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="search">
-        <output for="q" data-find-count aria-live="polite"></output>
-      </form>
-      <div class="find__try js-only" role="group" aria-label="Example searches">
-        <button type="button" data-q="shade #streets">shade #streets</button>
-        <button type="button" data-q="&quot;parked cars&quot;">"parked cars"</button>
-        <button type="button" data-q="type:source crown">type:source crown</button>
-        <button type="button" data-q="is:pinned">is:pinned</button>
+        </article>
       </div>
-      <ol class="hits" data-hits>
-        <li><div class="hit"><svg class="i"><use href="#i-file-text"/></svg><span><span class="hits__t">Plant for the 3 pm walk</span><span class="hits__s">…count trees. This note argues for counting <mark>shade</mark>d minutes on the walk people already take. The claim A row of trees on the west side of a street <mark>shade</mark>s the pavement…</span></span><span class="hits__m">Note</span></div></li>
-        <li><div class="hit"><svg class="i"><use href="#i-link-simple"/></svg><span><span class="hits__t">Planting on narrow pavements</span><span class="hits__s">…more than pavement width A tall narrow crown <mark>shade</mark>s the opposite side</span></span><span class="hits__m">Source</span></div></li>
-        <li><div class="hit"><svg class="i"><use href="#i-chat-circle"/></svg><span><span class="hits__t">How should I sample the <mark>streets</mark>?</span><span class="hits__s">…Busy <mark>streets</mark> tell you about demand, not about <mark>shade</mark>. Pick pairs: two <mark>streets</mark> with similar width, one planted and one bare. Me: And the time of day? Assistant: Fix one…</span></span><span class="hits__m">Chat</span></div></li>
-      </ol>
-    </div>
-  </div>
-</section>
+    </details>
+  </section>
 
-<section class="sec" id="workflow">
-  <div class="col">
-    <h2>Collect, read, write, sketch. <span>Same window.</span></h2>
-  </div>
-  <div class="wrap modes" data-modes>
-    <div class="tabs js-only" role="tablist" aria-label="What the app does">
-      <button type="button" role="tab" id="t-collect" aria-controls="work" aria-selected="true" data-mode="collect">Collect</button>
-      <button type="button" role="tab" id="t-read" aria-controls="work" aria-selected="false" data-mode="read">Read</button>
-      <button type="button" role="tab" id="t-write" aria-controls="work" aria-selected="false" data-mode="write">Write</button>
-      <button type="button" role="tab" id="t-sketch" aria-controls="work" aria-selected="false" data-mode="sketch">Sketch</button>
+  <section class="wrap section split" id="files">
+    <div class="copy">
+      <svg class="illustration" aria-hidden="true"><use href="#rh-art-lock"/></svg>
+      <h2>The files are yours.</h2>
+      <p>Choose a folder and Re-Hub saves your notes as Markdown and drawings as SVG. Open either in another editor and Re-Hub picks up the changes.</p>
+      <p class="js-only">Explore the sample folder and download a file to see what’s inside.</p>
     </div>
-    <div id="work">
-      <p class="mode__say" data-mode-say="collect"><strong>Collect.</strong> Notes, saved chats, sources and sketches share one list. Drag files onto the window to bring them in<span class="js-only">, or <button type="button" class="word" data-bring>choose some</button></span>.</p>
-      <p class="mode__say" data-mode-say="read"><strong>Read.</strong> Focus mode gives a note the whole window, with an outline beside it and auto-scroll when you want your hands free.</p>
-      <p class="mode__say" data-mode-say="write"><strong>Write.</strong> Plain Markdown with a live preview. Drafts save themselves, and typing two square brackets links to another item.</p>
-      <p class="mode__say" data-mode-say="sketch"><strong>Sketch.</strong> Draw with pen, shapes, arrows and text, or type a small flowchart. Every drawing is saved as an SVG image.</p>
-      <div class="demo js-only" data-window="work"></div>
-    </div>
-    <ul class="keys" aria-label="Keyboard shortcuts">
-      <li data-run="palette"><kbd data-mod="K">Ctrl K</kbd> Find or run anything</li>
-      <li data-run="note"><kbd data-mod="N">Ctrl N</kbd> New note</li>
-      <li data-run="sketch"><kbd data-mod="D">Ctrl D</kbd> New sketch</li>
-      <li data-run="search"><kbd>/</kbd> Search the library</li>
-    </ul>
-  </div>
-</section>
-
-<section class="sec" id="files">
-  <div class="col">
-    <h2>An ordinary folder, <span>treated with care.</span></h2>
-    <p class="lede">Open it in any text editor, sync it with any tool, keep it in Git. Re-Hub follows the same rules in the app, the terminal and the agent server.<span class="js-only"> Open a row to see the sample’s files.</span></p>
-  </div>
-  <div class="col">
     <div class="folder" data-folder>
-      <p class="folder__top"><svg class="i"><use href="#i-folder"/></svg><code>Documents/ResearchHub</code><span>or any folder you pick</span></p>
+      <p class="folder__top"><svg class="i"><use href="#i-folder"/></svg><code>Documents/ResearchHub</code><span>Sample library</span></p>
       <ul>
         <li><div class="folder__row"><code>notes/</code><span>What you write</span><code>.md</code></div></li>
         <li><div class="folder__row"><code>chats/</code><span>AI conversations worth keeping</span><code>.md</code></div></li>
@@ -220,78 +382,98 @@ A row of trees on the west side of a street shades the pavement when school ends
         <li><div class="folder__row"><code>.trash/</code><span>What you delete, until you empty it</span><code>.md .svg</code></div></li>
       </ul>
     </div>
-    <dl class="rules">
-      <div><dt>Saves are all or nothing</dt><dd>Each save writes a temporary file first, then swaps it in.</dd></div>
-      <div><dt>Your extra fields stay</dt><dd>Details another tool added to a file’s header survive an edit.</dd></div>
-      <div><dt>Outside edits show up</dt><dd>Change a file elsewhere and the library picks it up.</dd></div>
-      <div><dt>Deleting is a move</dt><dd>Removed items go to a <code>.trash</code> folder inside the library.</dd></div>
-    </dl>
-  </div>
-</section>
+  </section>
 
-<section class="sec" id="status">
-  <div class="col">
-    <h2 id="get-h">Download Re-Hub <span data-get-version>for your computer.</span></h2>
-    <p class="lede" data-get-intro>Installers for macOS, Windows and Linux are on the <a href="https://github.com/re-hub-app/re-hub-app.github.io/releases">release page</a>.</p>
-  </div>
-  <div class="col">
-    <ul class="get" data-get aria-labelledby="get-h">
-      <li class="get__os">
-        <img class="get__mark" src="img/os/macos.svg" width="44" height="44" alt="">
-        <div class="get__what"><h3>macOS</h3><p>macOS 11 or newer, Apple silicon and Intel</p></div>
-        <p class="get__warn"><svg class="i"><use href="#i-shield-warning"/></svg><span><strong>Not notarised by Apple.</strong> If you trust this download, open it once, then choose Open Anyway in System Settings, under Privacy &amp; Security.</span></p>
-        <div class="get__cmd" data-get-command>
-          <p><strong>Use Terminal?</strong> This line installs Re-Hub without the Open Anyway step. Run it again to update. <a href="https://github.com/re-hub-app/re-hub-app.github.io/blob/main/install.sh">Read the script</a></p>
-          <div class="cmd"><code>curl -fsSL https://re-hub-app.github.io/install.sh | sh</code><button class="btn btn--quiet js-only" type="button" aria-live="polite" data-copy>Copy</button></div>
-        </div>
-      </li>
-      <li class="get__os">
-        <img class="get__mark" src="img/os/windows.svg" width="44" height="44" alt="">
-        <div class="get__what"><h3>Windows</h3><p>Windows 10 and 11, x86-64</p></div>
-        <p class="get__warn"><svg class="i"><use href="#i-shield-warning"/></svg><span><strong>Unsigned installer.</strong> If SmartScreen warns, choose More info, then Run anyway only if you trust this download.</span></p>
-      </li>
-      <li class="get__os">
-        <img class="get__mark" src="img/os/linux.svg" width="44" height="44" alt="">
-        <div class="get__what"><h3>Linux</h3><p>AppImage or Debian package, x86-64</p></div>
-      </li>
-    </ul>
-    <p class="after after--left" data-get-check>To check a download, compare its SHA-256 hash with <code>SHA256SUMS.txt</code> on the <a href="https://github.com/re-hub-app/re-hub-app.github.io/releases" data-release-link>release page</a>.</p>
+  <section class="wrap section split" id="faq">
+    <div class="copy"><h2>Common questions</h2></div>
+    <div class="questions">
+      <details>
+        <summary>Do I need an account or internet access?</summary>
+        <p>No. You can write, search and sketch offline. Your library lives in the folder you choose.</p>
+      </details>
+      <details>
+        <summary>Can I use Re-Hub on two computers?</summary>
+        <p>Yes. You can use an existing folder sync tool or set up optional sync with your own storage bucket in Settings → Sync. Keep a backup while trying the new sync feature.</p>
+      </details>
+      <details>
+        <summary>Does Re-Hub send my notes to an AI service?</summary>
+        <p>Re-Hub works without an AI service. When you connect an agent, it can read the files you make available to it. The agent’s own data settings apply.</p>
+      </details>
+      <details>
+        <summary>What happens if I delete a note?</summary>
+        <p>Re-Hub moves the file into <code>.trash</code> inside your library. Restore it from Trash until you choose to delete it permanently.</p>
+      </details>
+      <details>
+        <summary>Can I keep using my own editor?</summary>
+        <p>Yes. Edits in Re-Hub preserve extra fields in your Markdown file’s header. Each save writes a temporary file first and then swaps it into place.</p>
+      </details>
+    </div>
+  </section>
 
-    <h3 class="sub">Where Re-Hub stands today</h3>
-    <dl class="tested">
-      <div><dt>On a Mac with Apple silicon</dt><dd><i class="on"></i>In daily use</dd></div>
-      <div><dt>On an Intel Mac</dt><dd><i></i>Built, not yet tried on a real one</dd></div>
-      <div><dt>On Windows 10 and 11</dt><dd><i></i>Automated checks only</dd></div>
-      <div><dt>On Linux, X11 and Wayland</dt><dd><i></i>Automated checks only</dd></div>
-      <div><dt>Licence</dt><dd>MIT or Apache-2.0, your choice</dd></div>
-      <div><dt>Not planned</dt><dd>Accounts, cloud sync, collaboration, a database, plugins</dd></div>
-    </dl>
-  </div>
-</section>
-
-<section class="sec end">
-  <div class="col">
-    <h2>Leave any time. <span>The files stay.</span></h2>
-    <p class="lede">Your notes are Markdown and your sketches are SVG. They open without Re-Hub.</p>
-    <div class="cta"><a class="btn btn--solid" href="#status" data-hero-get>Get Re-Hub</a></div>
-  </div>
-</section>
+  <section class="wrap section split" id="status">
+    <div class="copy">
+      <svg class="illustration" aria-hidden="true"><use href="#rh-art-draft"/></svg>
+      <h2 id="get-h">Download Re-Hub <span data-get-version></span></h2>
+      <p data-get-intro>Find the latest installers for macOS, Windows and Linux on the <a href="https://github.com/re-hub-app/re-hub-app.github.io/releases">release page</a>.</p>
+    </div>
+    <div>
+      <ul class="get" data-get aria-labelledby="get-h">
+        <li class="get__os">
+          <img class="get__mark" src="img/os/macos.svg" width="44" height="44" alt="">
+          <div class="get__what"><h3>macOS</h3><p>macOS 11 or newer, Apple silicon and Intel</p></div>
+          <div class="get__files"><a class="btn" href="https://github.com/re-hub-app/re-hub-app.github.io/releases">View releases ↗</a></div>
+          <p class="get__warn"><svg class="i"><use href="#i-shield-warning"/></svg><span><strong>Not notarised by Apple.</strong> If you trust this download, open it once, then choose Open Anyway in System Settings, under Privacy &amp; Security.</span></p>
+          <div class="get__cmd" data-get-command>
+            <p><strong>Install from Terminal.</strong> Run the same command to update. <a href="https://github.com/re-hub-app/re-hub-app.github.io/blob/main/install.sh">Read the script</a></p>
+            <div class="cmd"><code>curl -fsSL https://re-hub-app.github.io/install.sh | sh</code><button class="btn js-only" type="button" aria-live="polite" data-copy>Copy</button></div>
+          </div>
+        </li>
+        <li class="get__os">
+          <img class="get__mark" src="img/os/windows.svg" width="44" height="44" alt="">
+          <div class="get__what"><h3>Windows</h3><p>Windows 10 and 11, x86-64</p></div>
+          <div class="get__files"><a class="btn" href="https://github.com/re-hub-app/re-hub-app.github.io/releases">View releases ↗</a></div>
+          <p class="get__warn"><svg class="i"><use href="#i-shield-warning"/></svg><span><strong>Unsigned installer.</strong> If SmartScreen warns, choose More info, then Run anyway only if you trust this download.</span></p>
+        </li>
+        <li class="get__os">
+          <img class="get__mark" src="img/os/linux.svg" width="44" height="44" alt="">
+          <div class="get__what"><h3>Linux</h3><p>AppImage or Debian package, x86-64</p></div>
+          <div class="get__files"><a class="btn" href="https://github.com/re-hub-app/re-hub-app.github.io/releases">View releases ↗</a></div>
+        </li>
+      </ul>
+      <p class="after after--left" data-get-check>To check a download, compare its SHA-256 hash with <code>SHA256SUMS.txt</code> on the <a href="https://github.com/re-hub-app/re-hub-app.github.io/releases" data-release-link>release page</a>.</p>
+      <details class="testing">
+        <summary>Platform testing</summary>
+        <p>Re-Hub is in daily use on Apple silicon. Intel Mac builds haven’t been tested on hardware yet. Windows and Linux builds have automated checks only.</p>
+      </details>
+    </div>
+  </section>
 </main>
 
 <footer class="foot">
   <div class="wrap foot__in">
-    <p class="brand"><img src="img/icon.svg" width="36" height="36" alt="">Re-Hub <span data-foot-version></span></p>
+    <div><a class="brand" href="#top" aria-label="Re-Hub, back to top"><svg class="i" aria-hidden="true"><use href="#i-star"/></svg>Re-Hub</a> <span data-foot-version></span></div>
     <nav aria-label="Footer">
-      <a href="https://github.com/re-hub-app/re-hub-app.github.io/releases" data-release-link>Release notes</a>
+      <a href="https://github.com/re-hub-app/re-hub-app.github.io/releases" data-release-link>Release notes ↗</a>
       <a href="#files">Your files</a>
       <a href="#status">Download</a>
       <button type="button" data-motion-toggle aria-pressed="false" hidden>Reduce motion</button>
     </nav>
-    <p class="foot__fine">Fonts: <a href="fonts/OFL-Inter.txt">Inter</a> and trimmed, renamed copies of <a href="fonts/OFL-Lora.txt">Lora</a> and <a href="fonts/OFL-CascadiaMono.txt">Cascadia Mono</a>, SIL Open Font License 1.1. Icons: <a href="licenses/phosphor-icons.txt">Phosphor Icons</a>, MIT. Tux by Larry Ewing (lewing@isc.tamu.edu) and The GIMP. Apple and macOS are trademarks of Apple Inc. Windows is a trademark of Microsoft. Linux is a trademark of Linus Torvalds.</p>
+    <p class="foot__fine">Fonts include <a href="fonts/OFL-Inter.txt">Inter</a> and trimmed, renamed copies of <a href="fonts/OFL-Lora.txt">Lora</a> and <a href="fonts/OFL-CascadiaMono.txt">Cascadia Mono</a>, SIL Open Font License 1.1. Icons by <a href="licenses/phosphor-icons.txt">Phosphor Icons</a>, MIT. Tux by Larry Ewing (lewing@isc.tamu.edu) and The GIMP. Apple and macOS are trademarks of Apple Inc. Windows is a trademark of Microsoft. Linux is a trademark of Linus Torvalds.</p>
   </div>
 </footer>
 
-<script src="script.js?v=demo" defer></script>
+<dialog class="player" aria-label="Re-Hub video demo">
+  <header>
+    <svg class="i" aria-hidden="true"><use href="#i-star"/></svg>Re-Hub demo
+    <button type="button" aria-label="Close video" autofocus><svg class="i" aria-hidden="true"><use href="#i-close"/></svg></button>
+  </header>
+  <video controls playsinline preload="none" aria-label="Re-Hub demo with Comet NEOWISE">
+    <track kind="captions" srclang="en" label="English" src="media/rehub.en.vtt" default>
+  </video>
+</dialog>
+
+<script src="script.js" defer></script>
+<script src="motion.js" defer></script>
 <script src="sketch.js" defer onerror="document.documentElement.classList.remove('js')"></script>
 <script src="library.js" defer onerror="document.documentElement.classList.remove('js')"></script>
 <script src="demo.js" defer onerror="document.documentElement.classList.remove('js')"></script>

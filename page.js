@@ -16,8 +16,8 @@
 
   hero.removeAttribute('role');
   hero.removeAttribute('aria-label');
-  const first = R.mount(hero, { start: { view: 'reader', path: NOTE }, label: 'Re-Hub, working demo window' });
-  const second = R.mount(work, { start: { view: 'library' }, label: 'Re-Hub, second demo window' });
+  const first = R.mount(hero, { start: { view: 'reader', path: lib.resolve('Comet NEOWISE').path }, label: 'Re-Hub, working demo window' });
+  const second = R.mount(work, { start: { view: 'topics' }, label: 'Re-Hub, second demo window' });
 
   // Scrolls just far enough to see the whole window under the page header.
   function bring(app) {
@@ -49,24 +49,46 @@
 
   // ---- Themes ----------------------------------------------------------------------
 
-  const looks = $$('[data-set-theme]');
-  const checkLook = name => looks.forEach(button => {
-    button.setAttribute('aria-checked', String(button.dataset.setTheme === name));
-    button.tabIndex = button.dataset.setTheme === name ? 0 : -1;
+  const root = document.documentElement, menu = $('.appearance'), dark = matchMedia('(prefers-color-scheme: dark)');
+  const choices = [['system', 'System'], ...R.THEMES].map(([name, label]) => {
+    const swatch = h('i', { 'data-look': name, 'aria-hidden': 'true' });
+    return h('button', { type: 'button', role: 'radio', 'data-set-theme': name, onclick: () => {
+      choose(name);
+      menu.open = false;
+      $('summary', menu).focus({ preventScroll: true });
+    } }, swatch, label, ic('check'));
   });
-  looks.forEach(button => button.addEventListener('click', () => R.setTheme(button.dataset.setTheme)));
-  arrows(looks, button => R.setTheme(button.dataset.setTheme));
-  document.addEventListener('rehub:theme', event => checkLook(event.detail));
-  checkLook(R.prefs.theme);
+  $('#appearance').append(...choices);
+  function syncAppearance() {
+    choices.forEach(button => {
+      const active = button.dataset.setTheme === root.dataset.appearance;
+      button.tabIndex = active ? 0 : -1;
+      button.setAttribute('aria-checked', String(active));
+    });
+    $('meta[name="theme-color"]').content = getComputedStyle(root).getPropertyValue('--bg').trim();
+  }
+  function choose(name) {
+    if (name === 'system') R.setTheme(dark.matches ? 'dark' : 'light', true);
+    else R.setTheme(name);
+  }
+  arrows(choices, button => choose(button.dataset.setTheme));
+  dark.addEventListener('change', () => { if (root.dataset.appearance === 'system') choose('system'); });
+  document.addEventListener('rehub:theme', () => {
+    syncAppearance();
+    try { localStorage.setItem('rehub-theme', root.dataset.appearance); } catch (_) {}
+  });
+  syncAppearance();
 
   // ---- Six things to try -------------------------------------------------------------
 
   // Each does the first step and says what comes next. What was done anywhere on
   // the page counts, so a visitor who explores alone collects the ticks too.
   const TRY = {
-    find: ['', () => first.palette('parked cars', true), 'Press Enter. The note opens at the sentence.'],
+    find: ['', () => first.palette('ion tail', true), 'Press Enter. The note opens at the sentence.'],
     link: ['reader', () => {
-      first.go('reader', { path: (lib.get(NOTE) || lib.all()[0]).path });
+      const item = lib.resolve('Comet NEOWISE') || lib.get(NOTE) || lib.all()[0];
+      if (!item) return first.go('library');
+      first.go('reader', { path: item.path });
       const link = $('.md a:not(.is-lost)', first.view);
       if (link) { link.classList.add('is-next'); first.view.scrollTop = 0; }
     }, 'Click a coloured link in the text. The page it opens lists what links back.'],
@@ -96,6 +118,12 @@
     if (event.detail.app === first && first.at().view !== 'reader') first.hint('');
   });
   $('[data-start-over]').addEventListener('click', () => { bring(first); first.resetSample(); });
+  lib.on(event => {
+    if (event.type !== 'reset') return;
+    done.clear();
+    tries.forEach(button => { button.classList.remove('is-done'); button.removeAttribute('aria-label'); });
+    count.textContent = '6 things to try';
+  });
 
   // ---- One file, four ways in --------------------------------------------------------
 
@@ -296,7 +324,9 @@
   fill(panes[2], log, prompt, termChips);
   panes[3].replaceChildren(h('div', { class: 'way__head' }, $('h3', panes[3]), lock), answer, agentChips);
   drawWays();
-  reveal(file);
+  ways.closest('details').addEventListener('toggle', event => {
+    if (event.target.open) [page, file, log, answer].forEach(reveal);
+  });
   command(`researchhub search '"east side"'`);
   ask('rh_read', { path });
 
@@ -354,17 +384,26 @@
   lib.on(search);
   search();
 
-  // ---- Collect, read, write, sketch: the tabs drive the second window --------------------
+  // ---- The tabs drive the second window ---------------------------------------------
 
   const tabs = $$('[data-mode]'), sheet = $('#work'), words = $$('[data-mode-say]');
-  const some = title => (lib.resolve(title) || lib.all().find(item => item.kind === 'note') || lib.all()[0]).path;
+  const sampleNote = title => lib.resolve(title) || lib.all().find(item => item.kind === 'note');
   const MODE = {
+    topics: () => second.go('topics'),
     collect: () => second.go('library'),
-    read: () => second.go('reader', { path: some('What counts as shade'), mode: 'focus' }),
-    write: () => second.go('editor', { path: some(TITLE) }),
+    read: () => {
+      const item = sampleNote('What counts as shade') || lib.all()[0];
+      if (item) second.go('reader', { path: item.path, mode: 'focus' });
+      else second.go('library');
+    },
+    write: () => {
+      const item = sampleNote(TITLE);
+      if (item) second.go('editor', { path: item.path });
+      else second.write('note');
+    },
     sketch: () => { const item = lib.resolve('Shade loop'); second.go('studio', item && item.doc ? { path: item.path } : {}); }
   };
-  const SHOWS = { reader: 'read', editor: 'write', studio: 'sketch', sketchbook: 'sketch' };
+  const SHOWS = { topics: 'topics', reader: 'read', editor: 'write', studio: 'sketch', sketchbook: 'sketch' };
   function select(mode) {
     tabs.forEach(tab => {
       const on = tab.dataset.mode === mode;
@@ -380,7 +419,7 @@
   document.addEventListener('rehub:view', event => { if (event.detail.app === second) select(SHOWS[event.detail.view] || 'collect'); });
   sheet.setAttribute('role', 'tabpanel');
   $('[data-modes]').classList.add('is-tabbed');
-  select('collect');
+  select(SHOWS[second.at().view]);
 
   const chosen = h('input', { type: 'file', multiple: true, accept: '.md,.markdown,.txt,.svg', hidden: true, onchange: () => { if (chosen.files.length) { bring(second); second.bring([...chosen.files]); } chosen.value = ''; } });
   $('[data-bring]').after(chosen);

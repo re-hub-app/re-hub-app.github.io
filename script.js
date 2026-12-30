@@ -32,7 +32,7 @@
     var value = hint || navigator.userAgent;
     if (/android|iphone|ipad|ipod|cros/i.test(value)) return '';
     // iPadOS introduces itself as a Mac, but a Mac has no touch screen.
-    if (/macintosh/i.test(value) && navigator.maxTouchPoints > 1) return '';
+    if (/macintosh|macos/i.test(value) && navigator.maxTouchPoints > 1) return '';
     if (/windows/i.test(value)) return 'windows';
     if (/macos|macintosh|mac os/i.test(value)) return 'macos';
     if (/linux/i.test(value)) return 'linux';
@@ -41,21 +41,68 @@
   var os = platform();
   var osNames = { macos: 'macOS', windows: 'Windows', linux: 'Linux' };
   if (os === 'macos') $$('[data-mod]').forEach(function (key) { key.textContent = '⌘ ' + key.dataset.mod; });
-  if (os) $$('[data-hero-get]').forEach(function (link) { link.textContent = 'Get Re-Hub for ' + osNames[os]; });
+  function targetPlatform(id) {
+    $('[data-hero-get]').textContent = id ? 'Download for ' + osNames[id] : 'Download Re-Hub';
+    $('[data-download]').dataset.download = id;
+  }
+  targetPlatform(os);
+
+  // Keep both cuts off the network until the visitor starts the film.
+  var player = $('.player'), video = $('video', player);
+  if (player.showModal) {
+    $$('[data-play]').forEach(function (link) {
+      link.addEventListener('click', function (event) {
+        if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+        event.preventDefault();
+        var portrait = matchMedia('(max-width: 700px) and (orientation: portrait)').matches;
+        player.classList.toggle('portrait', portrait);
+        video.poster = portrait ? 'media/cover-portrait.webp' : 'media/cover.webp';
+        video.src = portrait ? 'media/rehub-portrait.mp4' : link.href;
+        player.showModal();
+        video.play().catch(function () { /* Native controls remain available. */ });
+      });
+    });
+    $('button', player).addEventListener('click', function () { player.close(); });
+    player.addEventListener('click', function (event) { if (event.target === player) player.close(); });
+    player.addEventListener('close', function () {
+      video.pause();
+      video.removeAttribute('src');
+      video.load();
+    });
+  }
 
   // ---- Header line, phone menu, motion switch -------------------------------
 
-  var nav = $('.nav');
-  function stuck() { nav.classList.toggle('is-stuck', window.scrollY > 8); }
+  var nav = $('.nav'), links = $$('nav a', nav), current = '';
+  var sections = $$('#demo, main > .section');
+  function stuck() {
+    var next = '';
+    for (var i = sections.length - 1; i >= 0; i--) {
+      if (sections[i].getBoundingClientRect().top > 120) continue;
+      next = '#' + sections[i].id;
+      break;
+    }
+    nav.classList.toggle('is-stuck', window.scrollY > 8);
+    if (next === current) return;
+    current = next;
+    links.forEach(function (link) {
+      if (link.hash === next) link.setAttribute('aria-current', 'location');
+      else link.removeAttribute('aria-current');
+    });
+  }
   stuck();
   window.addEventListener('scroll', stuck, { passive: true });
+  window.addEventListener('resize', stuck);
 
-  var menu = $('.menu');
-  if (menu) {
+  $$('.nav details').forEach(function (menu) {
     menu.addEventListener('keydown', function (event) {
       if (event.key === 'Escape' && menu.open) { menu.open = false; $('summary', menu).focus(); }
     });
-    document.addEventListener('click', function (event) { if (menu.open && !menu.contains(event.target)) menu.open = false; });
+    function dismiss(event) {
+      if (menu.open && !menu.contains(event.target)) menu.open = false;
+    }
+    document.addEventListener('click', dismiss);
+    document.addEventListener('focusin', dismiss);
     $$('a', menu).forEach(function (link) {
       link.addEventListener('click', function () {
         menu.open = false;
@@ -63,7 +110,7 @@
         if (section) { section.tabIndex = -1; section.focus({ preventScroll: true }); }
       });
     });
-  }
+  });
 
   var toggle = $('[data-motion-toggle]');
   function syncToggle() {
@@ -139,7 +186,7 @@
     var files = el('div', 'get__files');
     item.assets.forEach(function (asset, i) {
       var format = formats[asset.key];
-      var link = el('a', 'btn ' + (featured && i === 0 ? 'btn--solid' : 'btn--quiet'));
+      var link = el('a', featured && i === 0 ? 'btn btn--solid' : 'btn');
       link.href = asset.url;
       link.append(icon('download-simple'), el('span', '', item.assets.length > 1 ? format[1] : 'Download'));
       link.setAttribute('aria-label', 'Download ' + (item.assets.length > 1 ? format[1] + ' ' : '') + 'for ' + osNames[item.id] + ', ' + format[0]);
@@ -180,7 +227,7 @@
     var names = available.map(function (item) { return osNames[item.id]; }).sort();
     var said = names.length > 1 ? names.slice(0, -1).join(', ') + ' and ' + names[names.length - 1] : names[0];
     said = said.replace('Linux, Windows and macOS', 'macOS, Windows and Linux');
-    $('[data-version-badge]').textContent = 'Version ' + version + ' for ' + said;
+    $('[data-version-badge]').textContent = 'v' + version + ' · ' + said;
     $('[data-get-version]').textContent = version;
     $('[data-foot-version]').textContent = version;
 
@@ -198,11 +245,7 @@
       intro.append(notes, '.');
     }
 
-    var mine = available[0].id === os && available[0];
-    if (mine) {
-      var note = $('[data-hero-note]'), size = mine.assets[0].size;
-      note.textContent = [size, 'no account', mine.warning && mine.warning[0].replace('.', '').toLowerCase().replace('apple', 'Apple')].filter(Boolean).join(' · ');
-    }
+    targetPlatform(available[0].id === os ? os : '');
   }
 
   if (window.fetch && window.AbortController) {

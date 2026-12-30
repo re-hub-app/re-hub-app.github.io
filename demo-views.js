@@ -9,7 +9,7 @@
   const caps = (text, count) => h('p', { class: 'caps' }, text, count !== undefined && h('small', { text: ' ' + count }));
   const facts = list => list.filter(Boolean).join('  ·  ');
   const kindPill = (icon, text) => h('span', { class: 'kind' }, ic(icon), text);
-  const tagButtons = (app, item) => item.tags.map(tag => h('button', { type: 'button', class: 'tag', 'data-key': `tag:${item.path}${tag}`, onclick: () => app.go('library', { tag }), text: '#' + tag }));
+  const tagButtons = (app, item) => item.tags.map(tag => h('button', { type: 'button', class: 'tag', title: '#' + tag, 'data-key': `tag:${item.path}${tag}`, onclick: () => app.go('library', { tag }), text: '#' + tag }));
   const bigTitle = (first, second) => h('h3', { class: 'big' }, first, second && h('span', { text: second }));
   // An answer or note text shows links; following one is worth a tick on the page.
   const links = (app, task) => ({
@@ -68,7 +68,7 @@
         const row = hit => {
           const item = hit.item;
           return h('div', { class: 'item' + (at.dense ? ' is-dense' : ''), 'data-path': item.path }, ic(item.kind),
-            h('div', { class: 'item__in' }, h('button', { type: 'button', class: 'item__go', 'data-key': 'item:' + item.path, onclick: () => { app.open(item, asked ? { find: asked } : null); if (asked) R.did('find', app); } }, marked('span', '', item.title, asked)), item.pinned && ic('pin', 'ic--pin'),
+            h('div', { class: 'item__in' }, h('button', { type: 'button', class: 'item__go', title: item.title, 'data-key': 'item:' + item.path, onclick: () => { app.open(item, asked ? { find: asked } : null); if (asked) R.did('find', app); } }, marked('span', '', item.title, asked)), item.pinned && ic('pin', 'ic--pin'),
               hit.snippet && asked ? marked('p', '', hit.snippet, asked) : !at.dense && h('p', { text: meta(item) })),
             h('div', { class: 'item__do' }, iconButton(item.pinned ? 'unpin' : 'pin', (item.pinned ? 'Unpin ' : 'Pin ') + item.title, () => app.pinItem(item)), iconButton('trash', 'Move to the trash: ' + item.title, () => app.trashItem(item))),
             h('div', { class: 'item__tags' }, tagButtons(app, item)), h('small', { text: R.shortDate(item.date) }));
@@ -124,19 +124,221 @@
 
   // ---- Topics ----------------------------------------------------------------------
 
+  // A sketch of the continents in six-degree latitude bands. The tags have
+  // no geographical meaning. They share the same camera as the surface.
+  function topicSurface() {
+    const land = [
+      [], [-86,-19], [-125,-65,-56,-20,54,142], [-166,-68,-50,-32,13,176],
+      [-155,-98,-80,-65,6,18,22,165], [-132,-59,-7,0,7,158], [-125,-63,-6,1,4,138],
+      [-124,-71,-9,38,41,132,139,144], [-121,-76,-9,4,12,16,25,120,130,140],
+      [-116,-95,-85,-79,-11,33,37,58,60,122], [-110,-95,-84,-77,-15,36,40,58,66,117],
+      [-102,-85,-17,40,42,54,71,84,93,110], [-87,-82,-74,-63,-16,44,76,81,97,107,120,125],
+      [-80,-52,-10,10,12,48,99,104,112,119], [-80,-50,8,43,101,104,109,119,127,132],
+      [-80,-35,12,40,105,117,134,150], [-77,-38,13,39,128,135,141,145],
+      [-73,-40,12,37,46,50,117,147], [-70,-44,15,34,44,48,114,152],
+      [-72,-52,17,28,116,127,133,152], [-74,-56,19,24,137,150,173,178],
+      [-75,-63,145,147,169,176], [-75,-65,166,171], [-74,-65], [], [],
+      [-75,-60,50,63,103,143], [-115,-62,-22,164], [-180,180]
+    ];
+    const cells = [];
+    land.forEach((row, i) => {
+      const lat = (14 - i) * Math.PI / 30, r = Math.cos(lat), n = Math.round(136 * r);
+      for (let j = 0; j < n; j++) {
+        const lon = j * 360 / n - 180, angle = lon * Math.PI / 180;
+        const solid = row.some((west, k) => !(k % 2) && lon >= west && lon <= row[k + 1]);
+        const seed = (j * j * 13 + i * 173 + j * i * 17) % 97;
+        const glyph = !solid ? '' : seed < 3 ? '#' : seed < 13 ? '+' : seed < 49 ? '1' : '0';
+        cells.push([Math.sin(angle) * r, Math.sin(lat), Math.cos(angle) * r, glyph]);
+      }
+    });
+    return cells;
+  }
+  let surface;
+
   views.topics = {
     root: true,
     crumbs: () => [['Topics']],
     draw(app, at) {
-      const all = lib.topics(), most = Math.max(1, ...all.map(t => t[1])), list = h('div', { class: 'topics' });
-      const fill = () => {
-        const found = all.filter(t => lib.fold(t[0]).includes(lib.fold(at.query || '').replace(/^#/, '')));
-        list.replaceChildren(...found.map(t => h('button', { type: 'button', class: 'topic', 'data-key': 'topic:' + t[0], onclick: () => app.go('library', { tag: t[0] }) }, h('span', { text: '#' + t[0] }), h('i', { style: `--part:${t[1] / most}` }), h('small', { text: t[1] }))));
-        if (!found.length) list.append(h('p', { class: 'none', text: 'No tag matches.' }));
+      const all = lib.topics(), tagged = lib.all().filter(item => item.tags.length).length;
+      const count = h('small', { role: 'status' }), list = h('div', { class: 'topics' });
+      const input = h('input', { type: 'search', value: at.query || '', placeholder: 'Filter tags', 'aria-label': 'Filter tags', autocomplete: 'off', spellcheck: 'false', 'data-key': 'topicq', oninput: fill });
+      const clear = iconButton('x', 'Clear filter', () => { input.value = ''; fill(); input.focus(); });
+      const mode = button('List view', () => { at.list = !at.list; layout(); }, '', 'bullets');
+      const canvas = h('canvas', { 'aria-hidden': 'true' }), ctx = canvas.getContext('2d');
+      const pause = iconButton('pause', 'Pause rotation', () => { at.paused = !at.paused; playback(); });
+      const reset = iconButton('undo', 'Reset globe', () => { at.yaw = 0; at.pitch = tilt; paint(); });
+      const controls = h('div', { class: 'topics__controls' }, h('span', { text: 'Drag to rotate' }), R.kbd('← →'), 'Browse tags', R.kbd('Enter'), 'Open', pause, reset);
+      const page = h('div', { class: 'page page--list topics__page' },
+        h('header', { class: 'topics__head' }, h('h3', null, 'Topics ', count), h('div', { class: 'field' }, ic('search'), input, clear), mode), list, controls);
+      const tilt = .46, motion = matchMedia('(prefers-reduced-motion: reduce)');
+      let pins, globe, drag, radius, width, height, ink, accent, visible = true, frame, last;
+      at.yaw ??= 0;
+      at.pitch ??= tilt;
+
+      function fill() {
+        at.query = input.value;
+        clear.hidden = !at.query;
+        const filter = lib.fold(at.query.trim().replace(/^#+/, ''));
+        const found = all.filter(([tag]) => lib.fold(tag).includes(filter));
+        count.textContent = (found.length < all.length ? found.length + ' of ' : '') + some(all.length, 'tag') +
+          (found.length < all.length ? '' : ' on ' + some(tagged, 'item'));
+        // Start with the top tags in view, then space the rest around the back.
+        const face = found.length === 2 ? [[-.38,.2],[.38,-.2]]
+          : found.length === 3 ? [[0,.43],[-.52,-.27],[.5,-.34]]
+          : [[0,.02],[-.48,.48],[.53,-.4],[.48,.54],[-.57,-.35],[-.08,-.74],[.8,.08],[-.81,.02]];
+        pins = found.map(([tag, n], i) => {
+          const node = h('button', { type: 'button', class: 'topic', title: '#' + tag, 'data-key': 'topic:' + tag, onclick: () => app.go('library', { tag }) },
+            h('span', { text: '#' + tag }), h('i', { style: '--part:' + n / all[0][1] }), h('small', { text: n }));
+          let [x, y] = face[i] || [0, 0], z = Math.sqrt(1 - x * x - y * y);
+          if (i >= face.length) {
+            z = (2 * (i - face.length) + 1) / found.length - 1;
+            x = Math.sqrt(1 - z * z) * Math.cos(i * 2.4);
+            y = Math.sqrt(1 - z * z) * Math.sin(i * 2.4);
+          }
+          return { node, x, y: y * Math.cos(tilt) + z * Math.sin(tilt), z: z * Math.cos(tilt) - y * Math.sin(tilt) };
+        });
+        list.replaceChildren(canvas, ...pins.map(pin => pin.node));
+        if (!pins.length) list.append(h('p', { class: 'none', text: all.length ? 'No tags match.' : 'No tags yet. Add a tag when saving a note.' }));
+        layout();
+      }
+
+      function layout() {
+        const canSpin = ctx && window.ResizeObserver && list.clientWidth >= 390 && page.clientHeight >= 380;
+        mode.hidden = !canSpin;
+        mode.replaceChildren(ic(at.list ? 'hash' : 'bullets'), at.list ? 'Globe view' : 'List view');
+        globe = canSpin && !at.list && pins.length > 0;
+        controls.hidden = canvas.hidden = !globe;
+        list.classList.toggle('is-globe', !!globe);
+        pins.forEach(({ node }) => { node.hidden = false; node.style.transform = ''; });
+        if (globe) {
+          surface ||= topicSurface();
+          width = list.clientWidth;
+          height = list.clientHeight;
+          radius = Math.min(width, height) / 2 - 16;
+          const scale = Math.min(devicePixelRatio, 2), style = getComputedStyle(canvas);
+          ink = style.color;
+          accent = style.getPropertyValue('--t-accent');
+          canvas.width = width * scale;
+          canvas.height = height * scale;
+          ctx.scale(scale, scale);
+          ctx.font = '500 ' + Math.max(8, radius / 19) + 'px ' + style.getPropertyValue('--mono');
+          ctx.textAlign = 'center';
+          ctx.textBaseline = 'middle';
+          pins.forEach(pin => { pin.width = pin.node.offsetWidth; });
+          paint();
+        }
+        playback();
+      }
+
+      function paint() {
+        if (!globe) return;
+        const c = Math.cos(at.yaw), s = Math.sin(at.yaw), a = Math.cos(at.pitch), b = Math.sin(at.pitch);
+        const cx = width / 2, cy = height / 2 + 6;
+        ctx.clearRect(0, 0, width, height);
+        for (const [x, y, z, glyph] of surface) {
+          const back = x * s + z * c, depth = y * b + back * a;
+          if (depth < .04) continue;
+          const u = cx + radius * (x * c - z * s), v = cy - radius * (y * a - back * b);
+          ctx.globalAlpha = Math.sqrt(depth) * (glyph ? .74 : .48);
+          ctx.fillStyle = glyph === '#' ? accent : ink;
+          if (glyph) {
+            const size = .24 + .76 * depth;
+            ctx.save();
+            ctx.scale(size, size);
+            ctx.fillText(glyph, u / size, v / size);
+            ctx.restore();
+          } else ctx.fillRect(u, v, 1.25, 1.25);
+        }
+        // Reserve space for the focused tag first, then nearer labels.
+        const used = [];
+        pins.map(pin => {
+          const { x, y, z, node } = pin, back = x * s + z * c;
+          const left = Math.max(4, Math.min(width - pin.width - 4, cx + radius * (x * c - z * s) - pin.width / 2));
+          const top = Math.max(4, cy - radius * (y * a - back * b) - 44);
+          return { node, left, top, right: left + pin.width, depth: node === document.activeElement ? 2 : y * b + back * a };
+        }).sort((p, q) => q.depth - p.depth).forEach(p => {
+          p.node.hidden = (pins.length > 8 && p.depth < .18 && used.length > 0) ||
+            used.some(q => Math.abs(p.top - q.top) < 51 && p.left < q.right + 9 && p.right + 9 > q.left);
+          if (!p.node.hidden) {
+            p.node.style.transform = 'translate(' + p.left + 'px,' + p.top + 'px)';
+            used.push(p);
+          }
+        });
+      }
+
+      function tick(now) {
+        if (now - last >= 32) {
+          if (!drag && !list.contains(document.activeElement) && !list.querySelector('.topic:hover')) {
+            at.yaw += Math.min(100, now - last) * Math.PI / 30000;
+            paint();
+          }
+          last = now;
+        }
+        frame = requestAnimationFrame(tick);
+      }
+      function playback() {
+        cancelAnimationFrame(frame);
+        pause.hidden = R.calm();
+        pause.title = at.paused ? 'Start rotation' : 'Pause rotation';
+        pause.setAttribute('aria-label', pause.title);
+        pause.replaceChildren(ic(at.paused ? 'play' : 'pause'));
+        last = performance.now();
+        if (page.isConnected && globe && visible && !pause.hidden && !at.paused) frame = requestAnimationFrame(tick);
+      }
+      canvas.onpointerdown = e => {
+        if (e.button || !e.isPrimary) return;
+        canvas.setPointerCapture(e.pointerId);
+        drag = e;
       };
-      const input = h('input', { type: 'search', value: at.query || '', placeholder: 'Filter tags', 'aria-label': 'Filter tags', autocomplete: 'off', autocapitalize: 'off', spellcheck: 'false', 'data-key': 'topicq', oninput: () => { at.query = input.value; fill(); } });
+      canvas.onpointermove = e => {
+        if (!drag || drag.pointerId !== e.pointerId) return;
+        at.yaw -= (e.clientX - drag.clientX) / radius;
+        at.pitch = Math.max(-1.57, Math.min(1.57, at.pitch + (e.clientY - drag.clientY) / radius));
+        drag = e;
+        paint();
+      };
+      canvas.onlostpointercapture = () => { drag = null; };
+
+      const keys = event => {
+        if (event.isComposing || event.metaKey || event.ctrlKey || event.altKey || !pins.length) return;
+        if (event.target === input) {
+          if (event.key === 'Enter') {
+            event.preventDefault();
+            event.stopPropagation(); // The Library also handles Enter in its search field.
+            pins[0].node.click();
+          }
+          return;
+        }
+        const step = { ArrowRight: 1, ArrowDown: 1, ArrowLeft: -1, ArrowUp: -1 }[event.key];
+        if (!step) return;
+        event.preventDefault();
+        const i = pins.findIndex(pin => pin.node === event.target);
+        const next = pins[((i < 0 && step < 0 ? 0 : i) + step + pins.length) % pins.length];
+        if (globe) { at.yaw = Math.atan2(next.x, next.z); at.pitch = Math.asin(next.y); }
+        next.node.hidden = false;
+        next.node.focus({ preventScroll: globe });
+        paint();
+      };
+      // The demo replaces the entire view on navigation, reset and theme changes.
+      const resize = window.ResizeObserver && new ResizeObserver(layout);
+      const watch = window.IntersectionObserver && new IntersectionObserver(([entry]) => { visible = entry.isIntersecting; playback(); });
+      const changes = new MutationObserver(() => {
+        if (page.isConnected) return playback();
+        changes.disconnect();
+        resize?.disconnect();
+        watch?.disconnect();
+        motion.removeEventListener('change', playback);
+        app.view.removeEventListener('keydown', keys);
+        cancelAnimationFrame(frame);
+      });
+      changes.observe(app.view, { childList: true });
+      changes.observe(document.documentElement, { attributes: true, attributeFilter: ['class'] });
+      motion.addEventListener('change', playback);
+      app.view.addEventListener('keydown', keys);
+      resize?.observe(page);
+      watch?.observe(page);
       fill();
-      return h('div', { class: 'page page--list' }, h('header', { class: 'lib__top' }, h('h3', null, 'Topics ', h('small', { text: `${some(all.length, 'tag')} on ${some(lib.all().filter(i => i.tags.length).length, 'item')}` })), h('label', { class: 'field' }, ic('search'), input)), list);
+      return page;
     }
   };
 
@@ -306,7 +508,7 @@
       follow(app, at);
     },
     close(app, at) { at.auto = false; cancelAnimationFrame(at.frame); app.view.onscroll = null; },
-    heard(app, at) { requestAnimationFrame(() => { if (app.at() === at) follow(app, at); }); },
+    redrawn: follow,
     keys(app, at, event, typing) {
       const item = lib.get(at.path), low = event.key.toLowerCase();
       if (typing || event.metaKey || event.ctrlKey || event.altKey || !item) return false;
@@ -351,7 +553,7 @@
         if (button && group) button.focus({ preventScroll: true });
       } }, rows.map(row => h('button', { type: 'button', role: 'radio', 'aria-checked': String(row[0] === now), tabindex: row[0] === now ? '0' : '-1', 'data-key': label + row[0], onclick: () => run(row[0]) }, draw(row))));
       return h('div', { class: 'page page--mid' }, h('h3', { text: 'Settings' }),
-        h('section', { class: 'set' }, h('h4', { text: 'Appearance' }), h('p', { class: 'say', text: 'Five themes. In this demo the whole page follows.' }),
+        h('section', { class: 'set' }, h('h4', { text: 'Appearance' }), h('p', { class: 'say', text: 'The theme applies to both windows and this page.' }),
           pick('Theme', R.THEMES, R.prefs.theme, R.setTheme, row => [h('span', { class: 'swatch', 'data-look': row[0], 'aria-hidden': 'true' }, h('i'), h('span', null, h('b', { text: 'Aa' }), h('u'), h('u'))), row[1]], 'looks')),
         h('section', { class: 'set' }, h('h4', { text: 'Reading' }), h('p', { class: 'say', text: 'How a note looks while you read it.' }),
           pick('Reading font', R.FONTS, R.prefs.font, font => R.setReading({ font }), row => h('span', { class: 'face face--' + row[0], text: row[1] }), 'faces'),

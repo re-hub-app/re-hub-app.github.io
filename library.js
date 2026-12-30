@@ -8,13 +8,18 @@
 })(this, function (sketch) {
   'use strict';
 
-  const TODAY = '2026-12-11';     // the day it is in the sample
+  const TODAY = '2026-12-29';     // the day it is in the sample
   const FOLDERS = { note: 'notes', chat: 'chats', source: 'sources', sketch: 'diagrams' };
   const KINDS = { notes: 'note', chats: 'chat', sources: 'source', diagrams: 'sketch' };
   const ACCENTS = /[\u0300-\u036f]/g;
 
   const NOTE = (title, date, kind, tags, body, more) => [title, date, kind, tags, body, more || {}];
   const SAMPLE = [
+    NOTE('Comet NEOWISE', TODAY, 'note', ['astronomy', 'field-notes'],
+      '![Comet NEOWISE with a blue ion tail and a curved dust tail](media/comet.webp)\n\nI drew one tail in my first sketch. Looking again at the [[NASA photo]], I can see two. The **ion tail** points away from the Sun. The **dust tail** curves.\n\n## Open questions\n\n- [x] Which tail did I draw? — The dust tail.\n- [ ] How did the angle between the tails change over the week?\n',
+      { pinned: true }),
+    NOTE('NASA photo', TODAY, 'source', ['astronomy'],
+      'Source: https://apod.nasa.gov/apod/ap200722.html\n\n**Comet NEOWISE** · 22 July 2020\n\nPhotograph by Zixuan Lin, published by NASA Astronomy Picture of the Day. Compare the trails with [[Comet NEOWISE]].\n'),
     NOTE('Arguing with the draft', '2026-12-10', 'chat', ['argument', 'review'],
       '**Me:** What is the weakest part of the draft?\n\n**Assistant:** The cloudy day. You claim people cross for shade, but you only watched them in full sun.\n\nAdded as an open question in [[Plant for the 3 pm walk]].\n'),
     NOTE('Plant for the 3 pm walk', '2026-12-09', 'note', ['shade', 'streets', 'argument'],
@@ -487,7 +492,7 @@
     const text = value => String(value || '').replace(/\\n/g, '\n');
     const tags = () => flags.tags === undefined ? undefined : flags.tags.split(',').map(tag => tag.trim().replace(/^#/, '')).filter(Boolean);
     switch (name) {
-      case 'stats': { const n = stats(); return `root Documents/Shade study\nitems ${list().length} (notes ${n.note}, chats ${n.chat}, sources ${n.source}, sketches ${n.sketch})\ntrash ${bin.length}`; }
+      case 'stats': { const n = stats(); return `root Documents/ResearchHub\nitems ${list().length} (notes ${n.note}, chats ${n.chat}, sources ${n.source}, sketches ${n.sketch})\ntrash ${bin.length}`; }
       case 'list': {
         const kind = flags.kind && kindOf(flags.kind);
         return list().filter(i => !kind || i.kind === kind).map(i => `${i.pinned ? '* ' : '  '}${i.date}  ${i.kind.padEnd(8)}  ${i.title}  ${i.path}`).join('\n');
@@ -534,7 +539,7 @@
     if (!name) return { out: '', reads: true };
     if (name === 'clear') return { out: '', clear: true, reads: true };
     if (name === 'help') return { out: HELP, reads: true };
-    if (name === 'pwd') return { out: 'Documents/Shade study', reads: true };
+    if (name === 'pwd') return { out: 'Documents/ResearchHub', reads: true };
     if (name === 'ls') {
       const folder = (words[1] || '').replace(/^\.?\/|\/$/g, ''), all = everything();
       const inside = all.filter(path => path.startsWith(folder + '/')).map(path => path.slice(folder.length + 1)).sort();
