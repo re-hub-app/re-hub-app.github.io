@@ -26,18 +26,6 @@ URLs: publish and verify the release page, checksums and all assets anonymously
 The macOS and Windows install warnings are written twice, in `index.html` and in
 `script.js`. Review both if signing or notarisation changes in a later release.
 
-## Opting in to prereleases
-
-The app can check `https://re-hub-app.github.io/prerelease.json` independently
-of the website and stable updater. Paste this address into **Settings → Updates
-→ Manifest URL** and choose **Check now**. Clear the field to resume stable
-updates. The Linux x86-64 AppImage downloads the update, verifies its signature
-and offers **Restart to update**. Other packages open the release page.
-
-Use the same schema and signing process as for `updates.json`. Publish a
-prerelease feed only after verifying the files on GitHub. When the stable
-release catches up, keep this feed current for people who remain opted in.
-
 ## Mac install command
 
 `install.sh` is served at `https://re-hub-app.github.io/install.sh`. The page
